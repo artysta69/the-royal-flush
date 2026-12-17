@@ -2034,20 +2034,34 @@ function getFunnyPool() {
   return { pool: FUNNY_IDEAS[langKey][divKey], key: `${langKey}_${divKey}` };
 }
 
-$("#randomTitleBtn").addEventListener("click", () => {
+function getNextFunnyTitle() {
   const { pool, key } = getFunnyPool();
-  $("#titleInput").value = pickNoRepeat(`${key}_t`, pool.titles);
+  // Mix 50% hand-crafted classics (no-repeat deck) + 50% infinite combinatorial comedy generator!
+  if (window.ROYAL_COMEDY && Math.random() < 0.55) {
+    return window.ROYAL_COMEDY.makeRandomTitle(state.lang, state.uploadDivision);
+  }
+  return pickNoRepeat(`${key}_t`, pool.titles);
+}
+
+function getNextFunnyCaption() {
+  const { pool, key } = getFunnyPool();
+  if (window.ROYAL_COMEDY && Math.random() < 0.55) {
+    return window.ROYAL_COMEDY.makeRandomCaption(state.lang, state.uploadDivision);
+  }
+  return pickNoRepeat(`${key}_c`, pool.captions);
+}
+
+$("#randomTitleBtn").addEventListener("click", () => {
+  $("#titleInput").value = getNextFunnyTitle();
 });
 
 $("#randomCaptionBtn").addEventListener("click", () => {
-  const { pool, key } = getFunnyPool();
-  $("#captionInput").value = pickNoRepeat(`${key}_c`, pool.captions);
+  $("#captionInput").value = getNextFunnyCaption();
 });
 
 $("#randomBothBtn").addEventListener("click", () => {
-  const { pool, key } = getFunnyPool();
-  $("#titleInput").value = pickNoRepeat(`${key}_t`, pool.titles);
-  $("#captionInput").value = pickNoRepeat(`${key}_c`, pool.captions);
+  $("#titleInput").value = getNextFunnyTitle();
+  $("#captionInput").value = getNextFunnyCaption();
 });
 
 // Persona dropdown, Multi-select Fuel dropdown & Company Time Yes/No toggle

@@ -515,6 +515,12 @@
     const combined = `${title} ${caption}`.toLowerCase();
     const outInTheWild = wildWords.some((w) => combined.includes(w));
 
+    // Blend curated classics (35%) with mega-massive combinatorial judge lines (65%) for 2,000+ unique verdicts!
+    const useCombo = window.ROYAL_COMEDY && (digest[19] % 100) >= 35;
+    const line = useCombo
+      ? window.ROYAL_COMEDY.makeJudgeComment(persona, lKey, digest)
+      : personaPool[digest[11] % personaPool.length];
+
     return {
       engine: "royal-ai",
       bristol_type: bristol,
@@ -522,7 +528,7 @@
       scores,
       total_score: totalScore,
       title_award: awards[digest[12] % awards.length],
-      commentary: `[${tag}] ${personaPool[digest[11] % personaPool.length]}`,
+      commentary: `[${tag}] ${line}`,
     };
   }
 
