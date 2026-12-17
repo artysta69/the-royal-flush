@@ -1540,6 +1540,249 @@ window.getDrFlushDiagnosis = function (bristolType, lang, seedStr = "") {
   };
 };
 
+const DR_FLUSH_WIND_DIAGNOSIS = {
+  en: {
+    1: {
+      status: "Stealth Vapor / Low-PSI",
+      level: "warn",
+      dx: [
+        "Whisper-quiet release with suspiciously high sulfur density. Classic Silent-But-Deadly syndrome.",
+        "Acoustic output was barely a mouse sneeze, yet every houseplant in the room just wilted.",
+        "Sub-audible pressure leak detected. Nobody heard it, everybody is already blaming the dog.",
+        "Low-decibel stealth emission. Your sphincter has a built-in military-grade suppressor.",
+        "Deceptively polite puff of wind. Scientifically, the quiet ones are always the most criminal.",
+        "Minimal bass, maximum emotional betrayal. You definitely tried to walk away from this one.",
+      ],
+      rx: [
+        "Rx: Blame the nearest pet, open a window, and avoid eye contact for 4 minutes.",
+        "Rx: Step away from the elevator immediately. Do not return to the crime scene.",
+        "Rx: Light a match — actually, on second thought, DO NOT light a match. Just leave.",
+        "Rx: Ease off the boiled eggs and protein shakes before you violate the Geneva Convention.",
+        "Rx: Activate the bathroom fan and pretend you were just checking your phone.",
+        "Rx: Drink peppermint tea and issue a formal apology to anyone within a 10-foot radius.",
+      ],
+    },
+    2: {
+      status: "Healthy Brass Resonance",
+      level: "ok",
+      dx: [
+        "Clean, dry, textbook aerodynamic release. Your digestive exhaust system is running like a Swiss watch.",
+        "Crisp acoustic tone with zero structural risk. A medically boring — yet spiritually uplifting — toot.",
+        "Balanced bass, zero moisture detected, healthy gut flora confirmed. Carry on, citizen.",
+        "Textbook pressure equalization. Your colon just let out a polite sigh of relief.",
+        "Dry, confident, and well-ventilated. This is the exact sound of a functioning adult digestive tract.",
+        "Zero turbulence, crisp exit velocity. An orthopedic surgeon couldn't have timed that better.",
+      ],
+      rx: [
+        "Rx: No treatment required. Smile proudly and mark it down as a healthy gut day.",
+        "Rx: Maintain current fiber-to-bean ratio. Your exhaust valves are in peak condition.",
+        "Rx: Hydrate, stretch, and save the big brass solos for when the room goes quiet.",
+        "Rx: Keep doing what you're doing — just maybe not during a wedding ceremony.",
+        "Rx: Take a bow and log it for science. Your microbiome sends its regards.",
+        "Rx: Cleared for normal seating, elevators, and polite company.",
+      ],
+    },
+    3: {
+      status: "Symphonic High-PSI",
+      level: "good",
+      dx: [
+        "Concert-hall brass acoustics! Your lower GI tract just auditioned for the Vienna Philharmonic.",
+        "Impressive lung-to-colon pressure differential. That harmonic vibrato could shatter cheap wine glasses.",
+        "Multi-octave trombone solo detected. The sheer sustain on this release deserves a Grammy.",
+        "High-pressure aerodynamic blast with a crisp flutter finish. Olympic-level wind control.",
+        "Remarkable pitch bend! Halfway through, it actually changed musical keys.",
+        "Industrial-grade air compressor performance. The chair cushion absorbed 40% of that shockwave.",
+      ],
+      rx: [
+        "Rx: Register your glutes as a licensed brass instrument and hydrate generously.",
+        "Rx: Check the wooden chair for hairline fractures before sitting down again.",
+        "Rx: Whatever bean-and-garlic combo fueled this symphony — write down the recipe.",
+        "Rx: Take a deep breath (somewhere else) and bask in your acoustic supremacy.",
+        "Rx: Avoid libraries, quiet churches, and job interviews for the next 6 hours.",
+        "Rx: Prescription: 1 glass of water and a well-earned standing ovation.",
+      ],
+    },
+    4: {
+      status: "SHART ALERT / High Risk!",
+      level: "warn",
+      dx: [
+        "DANGEROUSLY WET ACOUSTICS! That flutter had suspiciously thick undertones — you gambled and barely survived.",
+        "Code Brown proximity warning! Your Wind Division entry was 0.2 seconds away from a Throne Division transfer.",
+        "High-viscosity acoustic turbulence detected. Never trust a fart that sounds like a wet flip-flop.",
+        "Severe moisture risk! That wasn't pure air — there was definitely cargo knocking on the bay doors.",
+        "Bubbling resonance detected on the stethoscope. You just played Russian Roulette with your underwear.",
+        "Critical structural gamble! That sounded suspiciously like starting an outboard motor in a mud puddle.",
+      ],
+      rx: [
+        "Rx: DO NOT PUSH AGAIN. Proceed calmly and immediately to the nearest porcelain facility.",
+        "Rx: Conduct an emergency underwear inspection before making any sudden movements.",
+        "Rx: Pack a spare pair of pants in your car and rethink last night's spicy street food.",
+        "Rx: Cancel all squats, sneezes, and heavy lifting for the next 12 hours.",
+        "Rx: Eat plain toast, sip electrolytes, and never trust a second rumble today.",
+        "Rx: Immediate transfer to the Throne Division recommended. Godspeed.",
+      ],
+    },
+    5: {
+      status: "Category 5 Methane Event",
+      level: "alert",
+      dx: [
+        "SEISMIC FLATULENCE! Local weather radar just picked up a localized pressure front over your zip code.",
+        "Nuclear-grade colonic detonation. The shockwave rearranged the furniture and woke the neighbors.",
+        "Tectonic bass output! Your digestive tract just violated three municipal noise ordinances at once.",
+        "Biohazard Level 4 acoustic event. Even the smoke detector is considering filing a complaint.",
+        "Catastrophic methane discharge! Scientists are studying this audio clip to understand jet propulsion.",
+        "Absolute sonic boom from the nether regions. That wasn't a fart — that was a cry for help from your intestines.",
+      ],
+      rx: [
+        "Rx: Evacuate the room, open every window, and quarantine the couch for 48 hours.",
+        "Rx: Put down the refried beans, cabbage, and draft beer — your gut is waving a white flag.",
+        "Rx: Take two simethicone tablets, drink warm water, and notify the local EPA office.",
+        "Rx: Do not operate open flames, lighters, or gas stoves within 50 feet of your current location.",
+        "Rx: Give your digestive tract a quiet spa day of rice, bananas, and herbal tea.",
+        "Rx: Formally apologize to the ozone layer and step outside for fresh air immediately.",
+      ],
+    },
+    header: "🩺 Dr. Flush's Wind Checkup",
+    disclaimer: "For laughs only — not actual medical advice.",
+  },
+  es: {
+    1: {
+      status: "Vapor Sigiloso / Baja Presión",
+      level: "warn",
+      dx: [
+        "Escape ultrasilencioso con densidad sospechosa de azufre. Síndrome clásico de 'silencioso pero letal'.",
+        "El sonido apenas fue el estornudo de un ratón, pero todas las plantas del cuarto acaban de marchitarse.",
+        "Fuga subaudible detectada. Nadie lo oyó, pero todos ya están culpando al perro.",
+        "Emisión sigilosa de bajos decibelios. Tu esfínter trae silenciador de grado militar de fábrica.",
+        "Brisa engañosamente educada. Científicamente, los calladitos siempre son los más criminales.",
+        "Cero graves, máxima traición emocional. Seguro intentaste caminar rápido para disimular.",
+      ],
+      rx: [
+        "Receta: Culpa a la mascota más cercana, abre una ventana y evita contacto visual 4 minutos.",
+        "Receta: Sal del ascensor de inmediato. No vuelvas a la escena del crimen.",
+        "Receta: Enciende una cerilla — espera, mejor NO enciendas nada. Solo huye.",
+        "Receta: Bájale a los huevos duros y batidos de proteína antes de violar la Convención de Ginebra.",
+        "Receta: Enciende el extractor del baño y finge que solo estabas mirando el móvil.",
+        "Receta: Toma té de menta y pide disculpas formales a cualquiera en un radio de 3 metros.",
+      ],
+    },
+    2: {
+      status: "Resonancia Saludable",
+      level: "ok",
+      dx: [
+        "Liberación limpia, seca y aerodinámica de manual. Tu tubo de escape digestivo funciona como reloj suizo.",
+        "Tono acústico nítido con cero riesgo estructural. Un pedo médicamente aburrido pero espiritualmente liberador.",
+        "Graves equilibrados, cero humedad detectada, flora intestinal en forma. Siga adelante, ciudadano.",
+        "Ecualización de presión perfecta. Tu colon acaba de soltar un educado suspiro de alivio.",
+        "Seco, seguro y bien ventilado. Exactamente así suena un aparato digestivo adulto funcional.",
+        "Cero turbulencia y salida limpia. Ni un ingeniero aeroespacial lo habría calibrado mejor.",
+      ],
+      rx: [
+        "Receta: Sin tratamiento necesario. Sonríe con orgullo y anótalo como un día intestinal sano.",
+        "Receta: Mantén esa proporción de fibra y frijoles. Tus válvulas están en plena forma.",
+        "Receta: Hidrátate, estira y guarda los solos de trompeta para cuando haya silencio incómodo.",
+        "Receta: Sigue así — solo procura no repetirlo en medio de una boda.",
+        "Receta: Haz una reverencia y regístralo para la ciencia. Tu microbioma te manda saludos.",
+        "Receta: Apto para sillones, ascensores y reuniones familiares sin peligro.",
+      ],
+    },
+    3: {
+      status: "Sinfonía de Alta Presión",
+      level: "good",
+      dx: [
+        "¡Acústica de sala de conciertos! Tu intestino acaba de audicionar para la Filarmónica de Viena.",
+        "Impresionante diferencial de presión. Ese vibrato armónico podría romper copas de cristal barato.",
+        "Solo de trombón multi-octava detectado. La duración de esta pieza merece un Grammy.",
+        "Ráfaga aerodinámica de alta presión con remate vibrante. Control de vientos de nivel olímpico.",
+        "¡Cambio de tono magistral! A mitad de camino hasta cambió de escala musical.",
+        "Rendimiento de compresor industrial. El cojín de la silla absorbió el 40% de la onda expansiva.",
+      ],
+      rx: [
+        "Receta: Registra tus glúteos como instrumento de viento metal e hidrátate bien.",
+        "Receta: Revisa si la silla de madera tiene grietas antes de volver a sentarte.",
+        "Receta: Sea cual sea el combo de frijoles y ajo que inspiró esta sinfonía, anota la receta.",
+        "Receta: Respira hondo (en otra habitación) y disfruta de tu supremacía acústica.",
+        "Receta: Evita bibliotecas, iglesias en silencio y entrevistas de trabajo por 6 horas.",
+        "Receta: Prescripción: 1 vaso de agua y una merecida ovación de pie.",
+      ],
+    },
+    4: {
+      status: "¡ALERTA DE PREMIO! / Alto Riesgo",
+      level: "warn",
+      dx: [
+        "¡ACÚSTICA PELIGROSAMENTE HÚMEDA! Ese burbujeo sonó demasiado espeso — apostaste fuerte y sobreviviste de milagro.",
+        "¡Alerta Código Marrón! Tu entrada de División Viento estuvo a 0.2 segundos de pasarse a División Trono.",
+        "Turbulencia acústica de alta viscosidad. Nunca confíes en un pedo que suena a chancla mojada.",
+        "¡Riesgo severo de humedad! Eso no era solo aire — había carga llamando a la puerta.",
+        "Resonancia burbujeante en el estetoscopio. Acabas de jugar a la ruleta rusa con tu ropa interior.",
+        "¡Apuesta estructural crítica! Eso sonó sospechosamente a encender una lancha en un charco de lodo.",
+      ],
+      rx: [
+        "Receta: NO VUELVAS A EMPUJAR. Camina con calma e inmediatamente hacia el inodoro más cercano.",
+        "Receta: Realiza una inspección de emergencia de tu ropa interior antes de moverte rápido.",
+        "Receta: Guarda pantalones de repuesto en el coche y replantéate esa comida callejera picante.",
+        "Receta: Cancela sentadillas, estornudos y levantar peso durante las próximas 12 horas.",
+        "Receta: Pan tostado, suero oral y prohibido confiar en el siguiente rugido hoy.",
+        "Receta: Traslado inmediato a la División Trono recomendado. Que la fuerza te acompañe.",
+      ],
+    },
+    5: {
+      status: "Evento de Metano Categoría 5",
+      level: "alert",
+      dx: [
+        "¡FLATULENCIA SÍSMICA! El radar meteorológico acaba de detectar un frente de presión sobre tu código postal.",
+        "Detonación colónica de grado nuclear. La onda expansiva movió los muebles y despertó a los vecinos.",
+        "¡Graves tectónicos! Tu aparato digestivo acaba de violar tres ordenanzas municipales de ruido a la vez.",
+        "Evento acústico Biohazard Nivel 4. Hasta el detector de humo está pensando en poner una queja.",
+        "¡Descarga catastrófica de metano! La NASA está estudiando este audio para mejorar sus cohetes.",
+        "Estampido sónico absoluto desde las profundidades. Eso no fue un pedo — fue un grito de auxilio de tus tripas.",
+      ],
+      rx: [
+        "Receta: Evacua la habitación, abre todas las ventanas y pon el sofá en cuarentena 48 horas.",
+        "Receta: Suelta los frijoles refritos, la col y la cerveza — tu estómago ya sacó bandera blanca.",
+        "Receta: Toma simeticona, agua tibia y avisa a protección civil por si acaso.",
+        "Receta: Prohibido encender mecheros, velas o la estufa a menos de 15 metros de ti.",
+        "Receta: Dale a tus intestinos un día de spa con arroz blanco, plátano y manzanilla.",
+        "Receta: Pide disculpas formales a la capa de ozono y sal a respirar aire fresco ya.",
+      ],
+    },
+    header: "🩺 Chequeo de Viento del Dr. Flush",
+    disclaimer: "Solo para reír — no es consejo médico real.",
+  },
+};
+
+window.getDrFlushWindDiagnosis = function (aiScores, totalScore, lang, seedStr = "") {
+  let hash = 0;
+  const s = String(seedStr || totalScore || "wind");
+  for (let i = 0; i < s.length; i++) {
+    hash = (hash * 33 + s.charCodeAt(i)) >>> 0;
+  }
+  const scores = aiScores || {};
+  let tier = 2;
+  if (Number(scores.risk_factor || 0) >= 8) {
+    tier = 4; // Shart Alert!
+  } else if (Number(totalScore || 0) >= 88 || Number(scores.volume_power || 0) >= 18) {
+    tier = hash % 2 === 0 ? 5 : 3; // Category 5 or Symphonic
+  } else if (Number(scores.brass_realism || 0) >= 8 || Number(scores.musicality_tone || 0) >= 15) {
+    tier = 3; // Symphonic
+  } else {
+    const pool = [1, 2, 3, 4, 5];
+    tier = pool[hash % pool.length];
+  }
+  const pack = DR_FLUSH_WIND_DIAGNOSIS[lang === "es" ? "es" : "en"] || DR_FLUSH_WIND_DIAGNOSIS.en;
+  const entry = pack[tier] || pack[2];
+  const dx = entry.dx[hash % entry.dx.length];
+  const rx = entry.rx[((hash >>> 4) + tier) % entry.rx.length];
+  return {
+    status: entry.status,
+    level: entry.level,
+    dx,
+    rx,
+    header: pack.header,
+    disclaimer: pack.disclaimer,
+  };
+};
+
 window.translateSavedText = function (text, lang) {
   if (!text) return "";
   const str = String(text).trim();

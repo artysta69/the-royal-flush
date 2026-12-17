@@ -457,9 +457,15 @@ function getCategoryLabel(cat) {
   return dict[trKey] || cat.name;
 }
 
-function renderDrFlushBox(bristolType, seedStr = "") {
-  if (!window.getDrFlushDiagnosis || !bristolType) return "";
-  const d = window.getDrFlushDiagnosis(bristolType, state.lang, seedStr);
+function renderDrFlushBox(bristolType, seedStr = "", isFart = false, aiScores = null, totalScore = 0) {
+  let d = null;
+  if (isFart) {
+    if (!window.getDrFlushWindDiagnosis) return "";
+    d = window.getDrFlushWindDiagnosis(aiScores, totalScore, state.lang, seedStr);
+  } else {
+    if (!window.getDrFlushDiagnosis || !bristolType) return "";
+    d = window.getDrFlushDiagnosis(bristolType, state.lang, seedStr);
+  }
   return `
     <div class="dr-flush-box">
       <div class="dr-flush-head">
@@ -565,7 +571,7 @@ function renderFeed() {
               <div class="score-bars">${renderScoreBars(s.ai_scores, rubric)}</div>
             </div>
 
-            ${!isFart ? renderDrFlushBox(s.ai_bristol_type, `${s.id}:${s.title}:${s.created_at}`) : ""}
+            ${renderDrFlushBox(s.ai_bristol_type, `${s.id}:${s.title}:${s.created_at}`, isFart, s.ai_scores, s.ai_total_score)}
 
             ${
               bonusChips.length
@@ -1706,7 +1712,7 @@ $("#uploadForm").addEventListener("submit", async (e) => {
       <div class="score-bars" style="margin-bottom:12px;">
         ${renderScoreBars(sub.ai_scores, activeRubric)}
       </div>
-      ${!isFart ? `<div style="margin-bottom:12px;">${renderDrFlushBox(sub.ai_bristol_type, `${sub.id}:${sub.title}:${sub.created_at}`)}</div>` : ""}
+      <div style="margin-bottom:12px;">${renderDrFlushBox(sub.ai_bristol_type, `${sub.id}:${sub.title}:${sub.created_at}`, isFart, sub.ai_scores, sub.ai_total_score)}</div>
       <div class="bonus-chips">
         <span class="bonus-chip">${t("engineWord")} ${escapeHtml(sub.ai_engine)}</span>
         ${isFart ? `<span class="bonus-chip">${t("windBadge")}</span>` : `<span class="bonus-chip">${t("bristolWord")} ${sub.ai_bristol_type}</span>`}
