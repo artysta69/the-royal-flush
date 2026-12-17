@@ -1241,5 +1241,9 @@ window.translateSavedText = function (text, lang) {
       return prefix + pair[targetIdx];
     }
   }
+  if (window.ROYAL_COMEDY && window.ROYAL_COMEDY.translateText) {
+    const tr = window.ROYAL_COMEDY.translateText(body, lang);
+    if (tr) return prefix + tr;
+  }
   return prefix + body;
 };

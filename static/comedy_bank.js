@@ -613,9 +613,65 @@ window.ROYAL_COMEDY = (() => {
     return `${o} ${m} ${c}`;
   }
 
+  // Index-matched bidirectional translator for ALL combinatorial judge reviews + registered classic banks
+  let _extraBanks = null;
+  function registerBanks(banks) {
+    _extraBanks = banks;
+  }
+
+  function translateText(body, targetLang) {
+    const tgt = targetLang === "es" ? "es" : "en";
+    const src = tgt === "es" ? "en" : "es";
+
+    // 1) Check registered index-aligned banks (PERSONA_LINES, FART_LINES, POOP_AWARDS, FART_AWARDS)
+    if (_extraBanks) {
+      const { PERSONA_LINES, FART_LINES, POOP_AWARDS, FART_AWARDS } = _extraBanks;
+      if (PERSONA_LINES && PERSONA_LINES[src] && PERSONA_LINES[tgt]) {
+        for (const p of Object.keys(PERSONA_LINES[src])) {
+          const sArr = PERSONA_LINES[src][p] || [];
+          const tArr = PERSONA_LINES[tgt][p] || [];
+          const idx = sArr.indexOf(body);
+          if (idx !== -1 && tArr[idx]) return tArr[idx];
+        }
+      }
+      for (const bank of [FART_LINES, POOP_AWARDS, FART_AWARDS]) {
+        if (bank && bank[src] && bank[tgt]) {
+          const idx = bank[src].indexOf(body);
+          if (idx !== -1 && bank[tgt][idx]) return bank[tgt][idx];
+        }
+      }
+    }
+
+    // 2) Check all 2,160+ combinatorial JUDGE_COMBOS (open + mid + close)
+    const srcCombos = JUDGE_COMBOS[src];
+    const tgtCombos = JUDGE_COMBOS[tgt];
+    for (const p of Object.keys(srcCombos)) {
+      const sb = srcCombos[p];
+      const tb = tgtCombos[p];
+      if (!tb) continue;
+      for (let oi = 0; oi < sb.open.length; oi++) {
+        const op = sb.open[oi];
+        if (!body.startsWith(op + " ")) continue;
+        const rest = body.slice(op.length + 1);
+        for (let mi = 0; mi < sb.mid.length; mi++) {
+          const md = sb.mid[mi];
+          if (!rest.startsWith(md + " ")) continue;
+          const tail = rest.slice(md.length + 1);
+          const ci = sb.close.indexOf(tail);
+          if (ci !== -1 && tb.open[oi] && tb.mid[mi] && tb.close[ci]) {
+            return `${tb.open[oi]} ${tb.mid[mi]} ${tb.close[ci]}`;
+          }
+        }
+      }
+    }
+    return null;
+  }
+
   return {
     makeRandomTitle,
     makeRandomCaption,
     makeJudgeComment,
+    registerBanks,
+    translateText,
   };
 })();

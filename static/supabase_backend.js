@@ -318,6 +318,10 @@
     ],
   };
 
+  if (window.ROYAL_COMEDY && window.ROYAL_COMEDY.registerBanks) {
+    window.ROYAL_COMEDY.registerBanks({ PERSONA_LINES, FART_LINES, POOP_AWARDS, FART_AWARDS });
+  }
+
   // --- Supabase REST helpers ---
   function sbHeaders(extra = {}) {
     const h = {
