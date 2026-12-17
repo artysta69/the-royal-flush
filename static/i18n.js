@@ -1233,37 +1233,308 @@ window.translateMedal = function (key, fallbackName, fallbackDesc, lang) {
   return { name: fallbackName, desc: fallbackDesc || "" };
 };
 
-// Dr. Flush's Bristol Scale Checkup (Types 1–7, EN & ES — comedy + real Bristol basics)
+// Dr. Flush's Bristol Scale Checkup (Types 1–7, EN & ES — hundreds of unique Dx × Rx combos!)
 const DR_FLUSH_DIAGNOSIS = {
   en: {
-    1: { status: "🪨 Desert Dry", level: "warn", dx: "Separate hard lumps. Your colon is currently operating in Drought Mode.", rx: "Rx: Drink two tall glasses of water and make peace with leafy greens." },
-    2: { status: "🧱 Slightly Stubborn", level: "mid", dx: "Lumpy and firm. Solid effort, though things moved a bit slowly in traffic.", rx: "Rx: Add a morning glass of water, oats, or a piece of fruit." },
-    3: { status: "✅ Healthy Contender", level: "good", dx: "Well-formed with light surface cracks. Strong, reliable gut performance!", rx: "Rx: Great balance—one extra glass of water will push you to mythical Type 4." },
-    4: { status: "🏆 Peak Gut Perfection", level: "good", dx: "Smooth, soft, cohesive Type 4. Textbooks literally use this as the gold standard.", rx: "Rx: Keep doing whatever you're doing—maybe teach a wellness masterclass." },
-    5: { status: "⚡ Soft & Speedy", level: "mid", dx: "Soft blobs with clear edges. Slightly fast transit—coffee may have hit the turbo button.", rx: "Rx: A little extra soluble fiber (oats, bananas, rice) will tighten up form." },
-    6: { status: "🌊 Express Transit", level: "warn", dx: "Fluffy and chaotic. Spicy tacos, dairy, or iced coffee staged a coup.", rx: "Rx: Hydrate, rest the stomach, and go easy on the extra-hot salsa tonight." },
-    7: { status: "🚨 Code Liquid", level: "warn", dx: "Full-speed liquid express. Zero structural integrity, maximum drama.", rx: "Rx: Electrolytes, bland foods, and a respectful pause from street tacos." },
+    1: {
+      status: "🪨 Desert Dry", level: "warn",
+      dx: [
+        "Separate hard lumps. Your colon is currently operating in Sahara Drought Mode.",
+        "Certified gravel quarry. Pretty sure those clinked against the porcelain like marbles.",
+        "Geological sample detected. Archaeologists just asked to carbon-date this specimen.",
+        "Bone-dry pebbles. Your digestive tract has filed an official water-shortage emergency.",
+        "Classic rabbit-pellet formation. Hydration levels are critically low, captain!",
+        "Dense, stubborn marbles. Zero splash, maximum effort—your abs got a full workout.",
+      ],
+      rx: [
+        "Rx: Drink two tall glasses of water and make peace with leafy greens.",
+        "Rx: Immediate hydration IV (or just a giant bottle of water) + 1 apple.",
+        "Rx: Befriend a bowl of oatmeal and step away from the cheese platter.",
+        "Rx: 500ml water now, a brisk walk, and zero dry crackers for 24 hours.",
+        "Rx: Prune juice shot on the rocks and a sincere apology to your colon.",
+        "Rx: Eat something green that didn't come out of a candy bag.",
+      ],
+    },
+    2: {
+      status: "🧱 Slightly Stubborn", level: "mid",
+      dx: [
+        "Lumpy and firm. Solid effort, though things moved a bit slowly in rush-hour traffic.",
+        "Cobblestone architecture. Respectable determination, slightly low on moisture.",
+        "Built like a brick wall. Your intestines worked overtime on this construction project.",
+        "A bit on the dense side—like a protein bar that refused to negotiate.",
+        "Bumpy terrain detected. Not quite drought territory, just a minor traffic jam.",
+        "Heavy-duty firmness. Clearly you've been skipping water for extra espresso.",
+      ],
+      rx: [
+        "Rx: Add a morning glass of water, oats, or a piece of fruit.",
+        "Rx: One big glass of water before your next coffee—your gut will thank you.",
+        "Rx: Chia seeds, berries, and 10 minutes of stretching.",
+        "Rx: Swap one snack today for a pear or a handful of almonds.",
+        "Rx: Hydrate like an athlete and let gravity do the heavy lifting tomorrow.",
+        "Rx: A warm cup of tea and a side salad to smooth out the highway.",
+      ],
+    },
+    3: {
+      status: "✅ Healthy Contender", level: "good",
+      dx: [
+        "Well-formed with light surface cracks. Strong, reliable gut performance!",
+        "Textbook runner-up! Firm, confident, and clearly backed by solid dietary choices.",
+        "Artisanal sourdough crust vibes—healthy, cohesive, and deeply respectable.",
+        "Strong structural integrity with just a hint of rustic texture. Great work!",
+        "Your microbiome is humming along like a well-tuned engine today.",
+        "Solid Type 3 energy. Clean exit, zero drama, and strong championship form.",
+      ],
+      rx: [
+        "Rx: Great balance—one extra glass of water will push you to mythical Type 4.",
+        "Rx: Keep the fiber flowing and stay hydrated—you're inches from perfection!",
+        "Rx: No intervention needed. Give yourself a proud pat on the back.",
+        "Rx: One more glass of water today and you'll unlock textbook Type 4 glory.",
+        "Rx: Whatever you ate yesterday, put it back on the weekly menu.",
+        "Rx: Maintain current coffee-to-water ratio and enjoy your victory lap.",
+      ],
+    },
+    4: {
+      status: "🏆 Peak Gut Perfection", level: "good",
+      dx: [
+        "Smooth, soft, cohesive Type 4. Textbooks literally use this as the gold standard.",
+        "Clinical perfection! Gastroenterologists across three continents just shed a tear of joy.",
+        "Flawless hydration, elite fiber balance, effortless delivery. Hall of Fame gut health.",
+        "A mythical Type 4 specimen—smooth as velvet, graceful as an Olympic swan dive.",
+        "Zero strain, zero chaos, 100% digestive harmony. Your microbiome deserves a raise.",
+        "Pure biomechanical poetry. If there were a Nobel Prize for regularity, you'd win.",
+        "Smooth, unified, and radiantly healthy. Your gut bacteria are throwing a parade.",
+        "Peak human physiology achieved. Scientists want to study your breakfast routine.",
+      ],
+      rx: [
+        "Rx: Keep doing whatever you're doing—maybe teach a wellness masterclass.",
+        "Rx: Zero notes. Frame this chart and brag to your primary care doctor.",
+        "Rx: Prescribed 1 victory coffee and eternal bragging rights.",
+        "Rx: Do not change a single ingredient in your diet. You cracked the code.",
+        "Rx: Take a bow, wash your hands, and inspire the rest of the league.",
+        "Rx: Certified Golden Colon status—continue living your best high-fiber life.",
+        "Rx: No medication required, only a standing ovation.",
+        "Rx: Drink a celebratory glass of water and defend your title tomorrow.",
+      ],
+    },
+    5: {
+      status: "⚡ Soft & Speedy", level: "mid",
+      dx: [
+        "Soft blobs with clear edges. Slightly fast transit—coffee may have hit the turbo button.",
+        "Express lane delivery! Everything arrived ahead of schedule with minimal packaging.",
+        "A little light on fiber today—soft, segmented, and clearly in a hurry.",
+        "Turbo-charged digestion detected. Did an iced latte cut in line this morning?",
+        "Soft clouds drifting peacefully—healthy enough, just a tiny bit rushed.",
+        "Quick-release formulation. Smooth getaway, though slightly lacking structural unity.",
+      ],
+      rx: [
+        "Rx: A little extra soluble fiber (oats, bananas, rice) will tighten up form.",
+        "Rx: Add a banana or toast to your morning and slow down the caffeine turbo.",
+        "Rx: Oats, brown rice, or applesauce will bring back championship cohesion.",
+        "Rx: Pair your next espresso with actual food—your gut will appreciate it.",
+        "Rx: One bowl of oatmeal away from a legendary Type 4 comeback.",
+        "Rx: Easy on the cold brew; add a handful of fiber-rich carbs today.",
+      ],
+    },
+    6: {
+      status: "🌊 Express Transit", level: "warn",
+      dx: [
+        "Fluffy and chaotic. Spicy tacos, dairy, or iced coffee staged a coup.",
+        "High-velocity turbulence! Your stomach clearly disagreed with last night's menu.",
+        "Abstract expressionism in the bowl. Zero structure, maximum adrenaline.",
+        "Emergency evacuation protocol engaged! The extra-hot salsa sends its regards.",
+        "Mushy mayhem detected. Your gut hit the eject button three stops early.",
+        "Chaotic neutral energy. Bold of you to trust that midnight kebab.",
+      ],
+      rx: [
+        "Rx: Hydrate, rest the stomach, and go easy on the extra-hot salsa tonight.",
+        "Rx: Bananas, rice, toast, and a temporary restraining order on spicy wings.",
+        "Rx: Sip water with electrolytes and let your digestive system cool off.",
+        "Rx: Plain foods today, zero dairy gambles, and gentle thoughts for your belly.",
+        "Rx: Ginger tea, hydration, and a solemn vow to skip 2 AM street food.",
+        "Rx: Rest, fluids, and maybe sit near the aisle seat for the next 12 hours.",
+      ],
+    },
+    7: {
+      status: "🚨 Code Liquid", level: "warn",
+      dx: [
+        "Full-speed liquid express. Zero structural integrity, maximum drama.",
+        "Pure hydro-propulsion! Your intestines just broke the sound barrier.",
+        "Category 5 storm warning in the porcelain basin. Hold onto the handrails!",
+        "100% velocity, 0% solids. Whatever you ate last night owes you a formal apology.",
+        "Emergency waterfall protocol. Even the bathroom fan looks concerned.",
+        "Turbo-flush territory. Your stomach declared martial law and cleared the building.",
+      ],
+      rx: [
+        "Rx: Electrolytes, bland foods, and a respectful pause from street tacos.",
+        "Rx: Hydrate immediately, stick to crackers/rice, and stay close to home base.",
+        "Rx: Sports drink, ginger tea, and a strict 48-hour ban on questionable buffets.",
+        "Rx: Rest up, sip fluids slowly, and maybe don't trust a fart until tomorrow.",
+        "Rx: Toast, bananas, water—and if this keeps up, see a real doctor (not Dr. Flush)!",
+        "Rx: Full recovery mode: fluids, rest, and zero spicy dares.",
+      ],
+    },
     header: "🩺 Dr. Flush's Checkup",
     disclaimer: "For laughs only — not real medical advice.",
   },
   es: {
-    1: { status: "🪨 Modo Desierto", level: "warn", dx: "Bolitas duras separadas. Tu colon está operando actualmente en modo sequía.", rx: "Receta: Dos vasos grandes de agua y haz las paces con la verdura." },
-    2: { status: "🧱 Algo Terco", level: "mid", dx: "Firme y con bultos. Buen esfuerzo, aunque hubo un poco de atasco.", rx: "Receta: Un vaso de agua al despertar, avena o una pieza de fruta." },
-    3: { status: "✅ Nivel Saludable", level: "good", dx: "Bien formado con ligeras grietas. ¡Rendimiento intestinal muy sólido!", rx: "Receta: Gran equilibrio; un vaso extra de agua te lleva al mítico Tipo 4." },
-    4: { status: "🏆 Perfección Intestinal", level: "good", dx: "Suave, liso y cohesivo (Tipo 4). Los libros de medicina usan esto como estándar de oro.", rx: "Receta: Sigue exactamente así y considera dar una charla sobre fibra." },
-    5: { status: "⚡ Tránsito Rápido", level: "mid", dx: "Trozos blandos de bordes claros. El café posiblemente pulsó el botón turbo.", rx: "Receta: Un poco de fibra soluble (avena, plátano, arroz) afina la forma." },
-    6: { status: "🌊 Vía Exprés", level: "warn", dx: "Esponjoso y caótico. Los tacos picantes o los lácteos dieron un golpe de estado.", rx: "Receta: Hidrátate bien y dale una tregua a la salsa extra picante hoy." },
-    7: { status: "🚨 Código Líquido", level: "warn", dx: "Expreso líquido a toda velocidad. Cero integridad estructural, máximo drama.", rx: "Receta: Suero/agua, comida suave y pausa obligatoria de kebabs nocturnos." },
+    1: {
+      status: "🪨 Modo Desierto", level: "warn",
+      dx: [
+        "Bolitas duras separadas. Tu colon está operando actualmente en modo sequía del Sáhara.",
+        "Cantera certificada. Seguro que sonaron contra la porcelana como canicas.",
+        "Muestra geológica detectada. Un equipo de arqueólogos quiere estudiar esto.",
+        "Piedrecitas secas. Tu aparato digestivo ha declarado emergencia hídrica oficial.",
+        "Formación clásica de conejito. ¡Niveles de hidratación bajo mínimos, capitán!",
+        "Duras y rebeldes. Cero salpicaduras, pero tus abdominales hicieron gimnasio completo.",
+      ],
+      rx: [
+        "Receta: Dos vasos grandes de agua y haz las paces con la verdura.",
+        "Receta: Hidratación urgente (un buen litro de agua) + una manzana.",
+        "Receta: Hazte amigo de la avena y aléjate un poco de la tabla de quesos.",
+        "Receta: 500 ml de agua ya mismo, un paseo y algo de fruta fresca.",
+        "Receta: Un kiwi, agua abundante y una disculpa sincera a tu intestino.",
+        "Receta: Come algo verde que no venga dentro de una bolsa de golosinas.",
+      ],
+    },
+    2: {
+      status: "🧱 Algo Terco", level: "mid",
+      dx: [
+        "Firme y con bultos. Buen esfuerzo, aunque hubo un poco de atasco en hora punta.",
+        "Arquitectura empedrada. Determinación admirable, pero falta un toque de agua.",
+        "Construido como un muro de ladrillos. Tus intestinos hicieron horas extra hoy.",
+        "Un pelín denso, como una barrita energética que se negó a negociar.",
+        "Terreno con baches. No es sequía total, solo un pequeño embotellamiento.",
+        "Firmeza industrial. Se nota que cambiaste el agua por un café extra.",
+      ],
+      rx: [
+        "Receta: Un vaso de agua al despertar, avena o una pieza de fruta.",
+        "Receta: Un vaso grande de agua antes del próximo café; tu tripa lo agradecerá.",
+        "Receta: Semillas de chía, fruta y un poco de movimiento hoy.",
+        "Receta: Cambia un snack por una pera o un puñado de almendras.",
+        "Receta: Hidrátate como un atleta y deja que la gravedad trabaje mañana.",
+        "Receta: Una infusión calentita y una ensalada para despejar la autopista.",
+      ],
+    },
+    3: {
+      status: "✅ Nivel Saludable", level: "good",
+      dx: [
+        "Bien formado con ligeras grietas. ¡Rendimiento intestinal muy sólido!",
+        "Subcampeón de manual. Firme, seguro y respaldado por buenas decisiones.",
+        "Estilo pan artesanal con corteza ligera: sano, cohesivo y muy respetable.",
+        "Gran integridad estructural con un toque rústico. ¡Excelente trabajo!",
+        "Tu microbiota ronronea hoy como un motor recién afinado.",
+        "Energía Tipo 3 impecable: salida limpia, cero drama y forma de campeonato.",
+      ],
+      rx: [
+        "Receta: Gran equilibrio; un vaso extra de agua te lleva al mítico Tipo 4.",
+        "Receta: Sigue con esa fibra e hidratación: estás a milímetros de la perfección.",
+        "Receta: Sin receta necesaria. Date una palmadita orgullosa en la espalda.",
+        "Receta: Un vaso más de agua hoy y desbloqueas la gloria del Tipo 4.",
+        "Receta: Lo que hayas comido ayer, repítelo en el menú semanal.",
+        "Receta: Mantén esa proporción café/agua y disfruta tu vuelta de honor.",
+      ],
+    },
+    4: {
+      status: "🏆 Perfección Intestinal", level: "good",
+      dx: [
+        "Suave, liso y cohesivo (Tipo 4). Los libros de medicina usan esto como estándar de oro.",
+        "¡Perfección clínica! Gastroenterólogos en tres continentes acaban de aplaudir.",
+        "Hidratación de élite, fibra magistral y entrega sin esfuerzo. Salud de Salón de la Fama.",
+        "Un mítico espécimen Tipo 4: suave como el terciopelo y digno de salto olímpico.",
+        "Cero esfuerzo, cero caos, 100% armonía digestiva. Tu flora intestinal merece un aumento.",
+        "Pura poesía biomecánica. Si hubiera Premio Nobel de regularidad, sería tuyo.",
+        "Liso, unido y radiante. Tus bacterias intestinales están montando una fiesta.",
+        "Fisiología humana en su punto máximo. La ciencia quiere estudiar tu desayuno.",
+      ],
+      rx: [
+        "Receta: Sigue exactamente así y considera dar una charla sobre fibra.",
+        "Receta: Cero correcciones. Enmarca esta tarjeta y presúmela a tu médico.",
+        "Receta: Se receta 1 café de celebración y derecho eterno a presumir.",
+        "Receta: No cambies ni un ingrediente de tu dieta. Has descifrado el código.",
+        "Receta: Haz una reverencia, lávate las manos e inspira al resto de la liga.",
+        "Receta: Estatus Colon de Oro certificado: sigue viviendo tu mejor vida.",
+        "Receta: Sin medicamentos, solo una ovación cerrada de pie.",
+        "Receta: Bebe un vaso de agua triunfal y defiende tu título mañana.",
+      ],
+    },
+    5: {
+      status: "⚡ Tránsito Rápido", level: "mid",
+      dx: [
+        "Trozos blandos de bordes claros. El café posiblemente pulsó el botón turbo.",
+        "¡Envío exprés! Todo llegó antes de tiempo y con poco envoltorio.",
+        "Un pelín corto de fibra hoy: blando, dividido y claramente con prisa.",
+        "Digestión con turbo detectada. ¿Un café con hielo se coló en la fila?",
+        "Nubes suaves a la deriva: bastante sano, solo un poco apresurado.",
+        "Salida rápida. Despegue limpio, aunque le faltó un poco de cohesión.",
+      ],
+      rx: [
+        "Receta: Un poco de fibra soluble (avena, plátano, arroz) afina la forma.",
+        "Receta: Añade un plátano o tostada y baja un punto el turbo de cafeína.",
+        "Receta: Avena, arroz integral o manzana para recuperar solidez campeona.",
+        "Receta: Acompaña el próximo espresso con algo sólido.",
+        "Receta: Estás a un bol de avena de volver al legendario Tipo 4.",
+        "Receta: Suave con el café frío y suma algo de fibra hoy.",
+      ],
+    },
+    6: {
+      status: "🌊 Vía Exprés", level: "warn",
+      dx: [
+        "Esponjoso y caótico. Los tacos picantes o los lácteos dieron un golpe de estado.",
+        "¡Turbulencias a alta velocidad! Tu estómago no aprobó el menú de anoche.",
+        "Expresionismo abstracto en la taza. Cero estructura, máxima adrenalina.",
+        "¡Protocolo de evacuación de emergencia! La salsa extra picante te manda saludos.",
+        "Caos blando detectado. Tu tripa pulsó el botón de eyección tres paradas antes.",
+        "Energía caótica pura. Qué valiente confiar en ese kebab de madrugada.",
+      ],
+      rx: [
+        "Receta: Hidrátate bien y dale una tregua a la salsa extra picante hoy.",
+        "Receta: Plátano, arroz blanco, tostadas y orden de alejamiento al picante.",
+        "Receta: Agua con electrolitos y deja que tu estómago descanse.",
+        "Receta: Comida suave hoy, cero apuestas con lácteos y paz para tu barriga.",
+        "Receta: Infusión de jengibre, agua y promesa solemne de evitar kebabs a las 2 AM.",
+        "Receta: Descanso, líquidos y mejor sentarse cerca del pasillo las próximas horas.",
+      ],
+    },
+    7: {
+      status: "🚨 Código Líquido", level: "warn",
+      dx: [
+        "Expreso líquido a toda velocidad. Cero integridad estructural, máximo drama.",
+        "¡Hidropropulsión pura! Tus intestinos acaban de romper la barrera del sonido.",
+        "Alerta de tormenta categoría 5 en la porcelana. ¡Agárrate a las barandillas!",
+        "100% velocidad, 0% sólidos. Lo que cenaste anoche te debe una disculpa formal.",
+        "Protocolo cascada activado. Hasta el extractor del baño está preocupado.",
+        "Territorio turbo-descarga. Tu estómago declaró ley marcial y evacuó el edificio.",
+      ],
+      rx: [
+        "Receta: Suero/agua, comida suave y pausa obligatoria de kebabs nocturnos.",
+        "Receta: Hidrátate de inmediato, arroz/tostadas y no te alejes mucho de casa.",
+        "Receta: Bebida isotónica, manzanilla y veto de 48 horas a buffets sospechosos.",
+        "Receta: Descansa, bebe a sorbos y no te fíes de ningún pedo hasta mañana.",
+        "Receta: Tostada, plátano, agua... ¡y si sigue así, ve a un médico de verdad!",
+        "Receta: Modo recuperación total: líquidos, calma y cero retos picantes.",
+      ],
+    },
     header: "🩺 Chequeo del Dr. Flush",
     disclaimer: "Solo para reír — no es consejo médico real.",
   },
 };
 
-window.getDrFlushDiagnosis = function (bristolType, lang) {
+window.getDrFlushDiagnosis = function (bristolType, lang, seedStr = "") {
   const b = Math.max(1, Math.min(7, Number(bristolType) || 4));
   const pack = DR_FLUSH_DIAGNOSIS[lang === "es" ? "es" : "en"] || DR_FLUSH_DIAGNOSIS.en;
+  const entry = pack[b];
+  let hash = 0;
+  const s = String(seedStr || b);
+  for (let i = 0; i < s.length; i++) {
+    hash = (hash * 33 + s.charCodeAt(i)) >>> 0;
+  }
+  const dx = Array.isArray(entry.dx) ? entry.dx[hash % entry.dx.length] : entry.dx;
+  const rx = Array.isArray(entry.rx) ? entry.rx[((hash >>> 4) + b) % entry.rx.length] : entry.rx;
   return {
-    ...pack[b],
+    status: entry.status,
+    level: entry.level,
+    dx,
+    rx,
     header: pack.header,
     disclaimer: pack.disclaimer,
   };
