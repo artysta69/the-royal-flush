@@ -417,7 +417,7 @@ function renderHero() {
                 </div>`
               : ""
           }
-          ${renderCelebQuoteBox(potd, 2)}
+          ${renderCelebQuoteBox(potd, 1)}
           ${renderThemeSongBox(potd)}
         </div>
       </div>
