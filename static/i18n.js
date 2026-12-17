@@ -231,6 +231,7 @@ const TRANSLATIONS = {
     commentPlaceholder: "Drop a roast or comment...",
     sendWord: "Send",
     noCommentsYet: "No comments yet. Be the first to roast!",
+    profileHintText: "👆 Tap here to set your name!",
     arenaAnyDiv: "🌐 Any Division",
   },
   es: {
@@ -465,6 +466,7 @@ const TRANSLATIONS = {
     commentPlaceholder: "Escribe un comentario o troleo...",
     sendWord: "Enviar",
     noCommentsYet: "Sin comentarios aún. ¡Sé el primero!",
+    profileHintText: "👆 ¡Toca aquí para poner tu nombre!",
     arenaAnyDiv: "🌐 Cualquier División",
   },
   fr: {

@@ -24,10 +24,10 @@
   <meta name="twitter:title" content="👑 The Royal Flush — Competitive League" />
   <meta name="twitter:description" content="The Greatest Competition Game of the Century!" />
   <meta name="twitter:image" content="https://artysta69.github.io/the-royal-flush/static/og-logo.jpg" />
-  <link rel="manifest" href="static/manifest.webmanifest?v=2026.12.17.3" />
+  <link rel="manifest" href="static/manifest.webmanifest?v=2026.12.17.4" />
   <link rel="icon" type="image/jpeg" href="static/logo.jpg" />
   <link rel="apple-touch-icon" href="static/logo.jpg" />
-  <link rel="stylesheet" href="static/styles.css?v=2026.12.17.3" />
+  <link rel="stylesheet" href="static/styles.css?v=2026.12.17.4" />
 </head>
 <body>
   <!-- STARTUP SPLASH ANIMATION -->
@@ -72,10 +72,15 @@
         <button id="blurToggleBtn" class="pill-btn active" title="Blur real uploaded photos until clicked">
           🙈 Safe Blur: ON
         </button>
-        <button id="profileBtn" class="pill-btn user-pill" title="Change player profile">
-          <span id="currentAvatar">🚽</span>
-          <span id="currentUsername">PlayerOne</span>
-        </button>
+        <div class="profile-btn-wrap">
+          <button id="profileBtn" class="pill-btn user-pill" title="Change player profile">
+            <span id="currentAvatar">🚽</span>
+            <span id="currentUsername">PlayerOne</span>
+          </button>
+          <div id="profileHintBubble" class="profile-hint-bubble hidden" role="button" tabindex="0">
+            <span id="profileHintText">👆 Tap here to set your name!</span>
+          </div>
+        </div>
         <button id="adminToggleBtn" class="pill-btn" title="Admin Control Panel">
           🔐 Admin
         </button>
@@ -534,16 +539,16 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="static/comedy_bank.js?v=2026.12.17.3"></script>
-  <script src="static/supabase_config.js?v=2026.12.17.3"></script>
-  <script src="static/supabase_backend.js?v=2026.12.17.3"></script>
-  <script src="static/i18n.js?v=2026.12.17.3"></script>
-  <script src="static/extras.js?v=2026.12.17.3"></script>
-  <script src="static/app.js?v=2026.12.17.3"></script>
+  <script src="static/comedy_bank.js?v=2026.12.17.4"></script>
+  <script src="static/supabase_config.js?v=2026.12.17.4"></script>
+  <script src="static/supabase_backend.js?v=2026.12.17.4"></script>
+  <script src="static/i18n.js?v=2026.12.17.4"></script>
+  <script src="static/extras.js?v=2026.12.17.4"></script>
+  <script src="static/app.js?v=2026.12.17.4"></script>
   <script>
     // Auto-update checker for iPhone / Android Home Screen PWAs
     (function checkForAppUpdate() {
-      const CURRENT = "2026.12.17.3";
+      const CURRENT = "2026.12.17.4";
       async function poll() {
         try {
           const res = await fetch("static/version.json?t=" + Date.now(), { cache: "no-store" });

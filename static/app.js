@@ -305,6 +305,13 @@ function renderProfileHeader() {
       : (on ? t("sfxOn") : t("sfxOff"));
     $("#sfxToggleBtn").classList.toggle("active", on);
   }
+  if ($("#profileHintText")) $("#profileHintText").textContent = t("profileHintText");
+  const needsName =
+    !localStorage.getItem("tr_username_set") &&
+    (!state.profile.username || state.profile.username === "PlayerOne");
+  if ($("#profileHintBubble")) {
+    $("#profileHintBubble").classList.toggle("hidden", !needsName);
+  }
   const isAdmin = Boolean(state.adminToken);
   $("#adminTabBtn").classList.toggle("hidden", !isAdmin);
   $("#adminToggleBtn").textContent = mobile
@@ -1779,7 +1786,7 @@ $("#testOllamaBtn").addEventListener("click", async () => {
 // Profile Modal
 let selectedEmoji = state.profile.avatar;
 $("#profileBtn").addEventListener("click", () => {
-  $("#profileUsernameInput").value = state.profile.username;
+  $("#profileUsernameInput").value = state.profile.username === "PlayerOne" ? "" : state.profile.username;
   $("#profileAgeInput").value = state.profile.age || "";
   $("#profilePinInput").value = "";
   selectedEmoji = state.profile.avatar;
@@ -1788,6 +1795,10 @@ $("#profileBtn").addEventListener("click", () => {
   );
   $("#profileModal").classList.remove("hidden");
 });
+
+if ($("#profileHintBubble")) {
+  $("#profileHintBubble").addEventListener("click", () => $("#profileBtn").click());
+}
 
 $("#emojiPicker").addEventListener("click", (e) => {
   const btn = e.target.closest(".emoji-opt");
@@ -1833,10 +1844,12 @@ $("#saveProfileBtn").addEventListener("click", async () => {
     localStorage.setItem("tr_player_token", out.player_token);
   }
   localStorage.setItem("tr_username", uname);
+  localStorage.setItem("tr_username_set", "1");
   localStorage.setItem("tr_avatar", selectedEmoji);
   localStorage.setItem("tr_age", rawAge);
 
   $("#profileModal").classList.add("hidden");
+  if ($("#profileHintBubble")) $("#profileHintBubble").classList.add("hidden");
   showToast(`Signed in as ${selectedEmoji} ${uname}${out.user && out.user.has_pin ? " 🔐" : ""}`);
   fetchState();
 });
