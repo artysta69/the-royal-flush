@@ -178,12 +178,15 @@
 
   // --- Supabase REST helpers ---
   function sbHeaders(extra = {}) {
-    return {
+    const h = {
       apikey: SB_KEY,
-      Authorization: `Bearer ${SB_KEY}`,
       "Content-Type": "application/json",
       ...extra,
     };
+    if (SB_KEY.startsWith("eyJ")) {
+      h.Authorization = `Bearer ${SB_KEY}`;
+    }
+    return h;
   }
 
   async function sbRest(path, opts = {}) {
@@ -217,14 +220,17 @@
     const blob = new Blob([bytes], { type: mime });
     const fname = `${division}_${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
 
+    const uploadHeaders = {
+      apikey: SB_KEY,
+      "Content-Type": mime,
+      "x-upsert": "true",
+    };
+    if (SB_KEY.startsWith("eyJ")) {
+      uploadHeaders.Authorization = `Bearer ${SB_KEY}`;
+    }
     const res = await REAL_FETCH(`${SB_URL}/storage/v1/object/${BUCKET}/${fname}`, {
       method: "POST",
-      headers: {
-        apikey: SB_KEY,
-        Authorization: `Bearer ${SB_KEY}`,
-        "Content-Type": mime,
-        "x-upsert": "true",
-      },
+      headers: uploadHeaders,
       body: blob,
     });
     if (!res.ok) {
