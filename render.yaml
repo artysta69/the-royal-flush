@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: the-royal-flush
+    runtime: python
+    buildCommand: ""
+    startCommand: python3 server.py
+    healthCheckPath: /health
+    envVars:
+      - key: SEED_DEMO
+        value: "0"
+      - key: ADMIN_PASSWORD
+        value: royal123

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <radialGradient id="bowl" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="80%" stop-color="#e2e8f0"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="#0f172a"/>
+  <ellipse cx="200" cy="150" rx="145" ry="118" fill="url(#bowl)" stroke="#94a3b8" stroke-width="6"/>
+  <ellipse cx="200" cy="155" rx="95" ry="72" fill="#e0f2fe" opacity="0.65"/>
+  <path d="M150 185 C135 160, 170 140, 200 142 C230 144, 265 160, 250 185 C235 205, 165 205, 150 185 Z" fill="#5c3317"/>
+  <path d="M168 152 C160 132, 185 118, 202 120 C222 122, 240 135, 232 152 Z" fill="#78350f"/>
+  <path d="M188 124 C192 104, 212 100, 214 122 Z" fill="#5c3317"/>
+  <rect x="16" y="16" width="128" height="28" rx="14" fill="#0f172a" opacity="0.82"/>
+  <text x="80" y="34" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#fbbf24" text-anchor="middle">BRISTOL TYPE 5</text>
+  <text x="200" y="286" font-family="system-ui, sans-serif" font-size="12" fill="#94a3b8" text-anchor="middle">Demo Illustration • Midnight Drop</text>
+</svg>

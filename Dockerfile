@@ -1,0 +1,11 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+COPY . .
+
+ENV PYTHONUNBUFFERED=1
+ENV SEED_DEMO=0
+ENV PORT=8088
+
+EXPOSE 8088
+CMD ["python3", "server.py"]
