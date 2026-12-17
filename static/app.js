@@ -1841,7 +1841,7 @@ $("#saveProfileBtn").addEventListener("click", async () => {
   fetchState();
 });
 
-// Funny random title & backstory generator (division- & language-aware)
+// Funny random title & backstory generator (division- & language-aware, zero repeats until exhausted!)
 const FUNNY_IDEAS = {
   es: {
     poop: {
@@ -1858,6 +1858,20 @@ const FUNNY_IDEAS = {
         "La Espiral de Fibonacci",
         "Expedición sin Wi-Fi",
         "El Jefe Paga Esta Pausa",
+        "Crónica de un Kebab Anunciado",
+        "El Titanic de Cerámica",
+        "Gloria Matutina en 4K",
+        "La Torre Inclinada de Pisa",
+        "Desembarco en Normandía",
+        "El Regreso del Rey",
+        "Misión Secreta en el Baño 2",
+        "Obra Sin Salpicaduras",
+        "El Legado del Espresso",
+        "Aventura Post-Buffet Libre",
+        "El Último Samurái del Trono",
+        "Arquitectura Moderna Pura",
+        "Campeón de Peso Pesado",
+        "El Misterio de las 3 AM",
       ],
       captions: [
         "Dos cafés, un croissant y pura fuerza de voluntad.",
@@ -1868,6 +1882,16 @@ const FUNNY_IDEAS = {
         "El departamento de fontanería ya está en alerta amarilla.",
         "Inspirado por la gravedad, patrocinado por el espresso de la mañana.",
         "Un momento de paz espiritual lejos del mundo.",
+        "El kebab de las 2 AM acaba de presentar su renuncia oficial.",
+        "Llevaba tres horas aguantando en el tráfico. Victoria total.",
+        "Ni una gota fuera de sitio. Precisión suiza certificada.",
+        "Mi abuela estaría orgullosa de esta regularidad.",
+        "Entré como ciudadano normal, salí como candidato al trono.",
+        "Diez minutos leyendo etiquetas de champú valieron la pena.",
+        "Patrocinado por la ensalada que comí para compensar la pizza.",
+        "Si esto no gana la Elección del Día, pido recuento de votos.",
+        "El jefe cree que estoy preparando un informe importantísimo.",
+        "Se escuchó el aplauso silencioso de los dioses de la porcelana.",
       ],
     },
     fart: {
@@ -1880,6 +1904,16 @@ const FUNNY_IDEAS = {
         "Concierto de Metales 4K",
         "El Eco del Baño de Azulejos",
         "Motor Diésel Arrancando",
+        "El Llamado de las Alubias",
+        "Batería de Cohetes Acústicos",
+        "Réquiem de la Fabada",
+        "El Rugido del Dragón",
+        "Solo de Jazz Improvisado",
+        "Terremoto Escala 4.5",
+        "Sirena de Barco en el Salón",
+        "El Último Suspiro del Queso",
+        "Concierto Privado Sin Entrada",
+        "Viento Huracanado Categoría 5",
       ],
       captions: [
         "Grabado en acústica de baño para máximo reverb de concierto.",
@@ -1888,6 +1922,14 @@ const FUNNY_IDEAS = {
         "Control de respiración digno de la Filarmónica de Viena.",
         "Mi perro me miró con decepción absoluta tras este solo.",
         "Potencia de graves certificada para despertar al vecindario.",
+        "Las alubias hicieron horas extra hoy.",
+        "Sin autotune, 100% acústico y en una sola toma.",
+        "Se activó la alarma de un coche en la calle.",
+        "El silencio incómodo después de esto duró 45 segundos.",
+        "Puro arte sonoro con final sorpresa.",
+        "Apto solo para auriculares con buenos graves.",
+        "Ni Beethoven compuso un crescendo así.",
+        "Dedicado con cariño a todos los presentes en la sala.",
       ],
     },
   },
@@ -1904,6 +1946,21 @@ const FUNNY_IDEAS = {
         "The 7 AM Rocket Launch",
         "Throne Room Earthquake",
         "No Wi-Fi Survival Story",
+        "The Leaning Tower of Ceramic",
+        "Return of the King",
+        "Buffet Reckoning",
+        "The Splashless Miracle",
+        "Midnight Kebab Aftermath",
+        "Olympic Gold Regularity",
+        "Project Flush Protocol",
+        "The Espresso Express",
+        "Architect of the Bowl",
+        "Heavyweight Title Defense",
+        "Zen Garden Edition",
+        "The 3 AM Mystery",
+        "Mission Impossible: Stall 2",
+        "Pure Structural Glory",
+        "The Grand Finale",
       ],
       captions: [
         "Two espressos, a bagel, and pure championship focus.",
@@ -1912,6 +1969,16 @@ const FUNNY_IDEAS = {
         "Olympic-level fiber intake. Zero splash, maximum poise.",
         "Walked in at 4% battery, walked out a Hall of Famer.",
         "Plumbing department is officially on high alert.",
+        "Held it through 45 minutes of rush-hour traffic. Worth it.",
+        "Swiss-watch precision. Not a single ripple out of place.",
+        "The boss thinks I'm reviewing Q4 spreadsheets right now.",
+        "Ten minutes reading shampoo bottles paid off big time.",
+        "Sponsored by yesterday's questionable late-night kebab.",
+        "If this doesn't win Pick of the Day, I demand a recount.",
+        "Walked in a mortal, walked out a porcelain sovereign.",
+        "Powered by cold brew and sheer determination.",
+        "A peaceful five-minute vacation from adult responsibilities.",
+        "My personal best of the entire fiscal quarter.",
       ],
     },
     fart: {
@@ -1922,38 +1989,65 @@ const FUNNY_IDEAS = {
         "Acoustic Thunderclap",
         "Diesel Engine Cold Start",
         "Tiled Bathroom Reverb Special",
+        "Revenge of the Beans",
+        "Carnegie Hall Brass Section",
+        "Category 5 Gust",
+        "The Foghorn Chronicles",
+        "Midnight Cheese Concerto",
+        "Richter Scale 4.2",
+        "Improvised Jazz Riff",
+        "The Chair-Shaker",
+        "One-Take Wonder",
+        "Sub-Bass Earthquake",
+        "The Neighbour Wake-Up Call",
+        "Velvet Trumpet Encore",
       ],
       captions: [
         "Recorded with natural bathroom reverb for Carnegie Hall acoustics.",
         "Rattled the chair legs and startled the neighbor's cat.",
         "Yesterday's cheese platter demanded a live concert.",
         "Breath control worthy of a professional brass section.",
+        "No autotune, 100% raw acoustic power in a single take.",
+        "Beans put in serious overtime for this performance.",
+        "My dog left the room in sheer disbelief.",
+        "Pretty sure a car alarm went off outside after this one.",
+        "Headphones strongly recommended for maximum bass depth.",
+        "Beethoven himself couldn't write a crescendo like that.",
+        "Short, punchy, and guaranteed to ruin a quiet elevator.",
+        "The dramatic pause at the end really sealed the deal.",
       ],
     },
   },
 };
 
-function pickRandom(arr) {
-  return arr[Math.floor(Math.random() * arr.length)];
+const _deckCache = {};
+function pickNoRepeat(deckKey, arr) {
+  if (!_deckCache[deckKey] || _deckCache[deckKey].length === 0) {
+    _deckCache[deckKey] = [...arr].sort(() => Math.random() - 0.5);
+  }
+  return _deckCache[deckKey].pop();
 }
 
 function getFunnyPool() {
-  const langPool = FUNNY_IDEAS[state.lang === "es" ? "es" : "en"];
-  return state.uploadDivision === "fart" ? langPool.fart : langPool.poop;
+  const langKey = state.lang === "es" ? "es" : "en";
+  const divKey = state.uploadDivision === "fart" ? "fart" : "poop";
+  return { pool: FUNNY_IDEAS[langKey][divKey], key: `${langKey}_${divKey}` };
 }
 
 $("#randomTitleBtn").addEventListener("click", () => {
-  $("#titleInput").value = pickRandom(getFunnyPool().titles);
+  const { pool, key } = getFunnyPool();
+  $("#titleInput").value = pickNoRepeat(`${key}_t`, pool.titles);
 });
 
 $("#randomCaptionBtn").addEventListener("click", () => {
-  $("#captionInput").value = pickRandom(getFunnyPool().captions);
+  const { pool, key } = getFunnyPool();
+  $("#captionInput").value = pickNoRepeat(`${key}_c`, pool.captions);
 });
 
 $("#randomBothBtn").addEventListener("click", () => {
-  const pool = getFunnyPool();
-  $("#titleInput").value = pickRandom(pool.titles);
-  $("#captionInput").value = pickRandom(pool.captions);
+  const { pool, key } = getFunnyPool();
+  $("#titleInput").value = pickNoRepeat(`${key}_t`, pool.titles);
+  $("#captionInput").value = pickNoRepeat(`${key}_c`, pool.captions);
 });
 
 // Persona dropdown, Multi-select Fuel dropdown & Company Time Yes/No toggle
