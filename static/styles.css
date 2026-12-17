@@ -683,6 +683,47 @@ input[type="text"], input[type="number"], input[type="password"], textarea, sele
   gap: 6px;
 }
 
+/* DR. FLUSH MEDICAL CHECKUP BOX */
+.dr-flush-box {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 12px;
+  padding: 9px 11px;
+  font-size: 0.78rem;
+}
+
+.dr-flush-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.dr-status {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.dr-status.good { background: rgba(52, 211, 153, 0.16); color: var(--green); border: 1px solid rgba(52, 211, 153, 0.4); }
+.dr-status.mid { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.4); }
+.dr-status.warn { background: rgba(248, 113, 113, 0.16); color: #fca5a5; border: 1px solid rgba(248, 113, 113, 0.4); }
+
+.dr-flush-rx {
+  color: #7dd3fc;
+  margin-top: 3px;
+  font-weight: 600;
+}
+
+.dr-flush-disclaimer {
+  font-size: 0.66rem;
+  color: var(--muted);
+  font-style: italic;
+  margin-top: 4px;
+}
+
 .award-pill {
   background: var(--gold-dim);
   color: var(--gold);

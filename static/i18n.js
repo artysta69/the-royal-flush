@@ -1231,6 +1231,42 @@ window.translateMedal = function (key, fallbackName, fallbackDesc, lang) {
   return { name: fallbackName, desc: fallbackDesc || "" };
 };
 
+// Dr. Flush's Bristol Scale Checkup (Types 1–7, EN & ES — comedy + real Bristol basics)
+const DR_FLUSH_DIAGNOSIS = {
+  en: {
+    1: { status: "🪨 Desert Dry", level: "warn", dx: "Separate hard lumps. Your colon is currently operating in Drought Mode.", rx: "Rx: Drink two tall glasses of water and make peace with leafy greens." },
+    2: { status: "🧱 Slightly Stubborn", level: "mid", dx: "Lumpy and firm. Solid effort, though things moved a bit slowly in traffic.", rx: "Rx: Add a morning glass of water, oats, or a piece of fruit." },
+    3: { status: "✅ Healthy Contender", level: "good", dx: "Well-formed with light surface cracks. Strong, reliable gut performance!", rx: "Rx: Great balance—one extra glass of water will push you to mythical Type 4." },
+    4: { status: "🏆 Peak Gut Perfection", level: "good", dx: "Smooth, soft, cohesive Type 4. Textbooks literally use this as the gold standard.", rx: "Rx: Keep doing whatever you're doing—maybe teach a wellness masterclass." },
+    5: { status: "⚡ Soft & Speedy", level: "mid", dx: "Soft blobs with clear edges. Slightly fast transit—coffee may have hit the turbo button.", rx: "Rx: A little extra soluble fiber (oats, bananas, rice) will tighten up form." },
+    6: { status: "🌊 Express Transit", level: "warn", dx: "Fluffy and chaotic. Spicy tacos, dairy, or iced coffee staged a coup.", rx: "Rx: Hydrate, rest the stomach, and go easy on the extra-hot salsa tonight." },
+    7: { status: "🚨 Code Liquid", level: "warn", dx: "Full-speed liquid express. Zero structural integrity, maximum drama.", rx: "Rx: Electrolytes, bland foods, and a respectful pause from street tacos." },
+    header: "🩺 Dr. Flush's Checkup",
+    disclaimer: "For laughs only — not real medical advice.",
+  },
+  es: {
+    1: { status: "🪨 Modo Desierto", level: "warn", dx: "Bolitas duras separadas. Tu colon está operando actualmente en modo sequía.", rx: "Receta: Dos vasos grandes de agua y haz las paces con la verdura." },
+    2: { status: "🧱 Algo Terco", level: "mid", dx: "Firme y con bultos. Buen esfuerzo, aunque hubo un poco de atasco.", rx: "Receta: Un vaso de agua al despertar, avena o una pieza de fruta." },
+    3: { status: "✅ Nivel Saludable", level: "good", dx: "Bien formado con ligeras grietas. ¡Rendimiento intestinal muy sólido!", rx: "Receta: Gran equilibrio; un vaso extra de agua te lleva al mítico Tipo 4." },
+    4: { status: "🏆 Perfección Intestinal", level: "good", dx: "Suave, liso y cohesivo (Tipo 4). Los libros de medicina usan esto como estándar de oro.", rx: "Receta: Sigue exactamente así y considera dar una charla sobre fibra." },
+    5: { status: "⚡ Tránsito Rápido", level: "mid", dx: "Trozos blandos de bordes claros. El café posiblemente pulsó el botón turbo.", rx: "Receta: Un poco de fibra soluble (avena, plátano, arroz) afina la forma." },
+    6: { status: "🌊 Vía Exprés", level: "warn", dx: "Esponjoso y caótico. Los tacos picantes o los lácteos dieron un golpe de estado.", rx: "Receta: Hidrátate bien y dale una tregua a la salsa extra picante hoy." },
+    7: { status: "🚨 Código Líquido", level: "warn", dx: "Expreso líquido a toda velocidad. Cero integridad estructural, máximo drama.", rx: "Receta: Suero/agua, comida suave y pausa obligatoria de kebabs nocturnos." },
+    header: "🩺 Chequeo del Dr. Flush",
+    disclaimer: "Solo para reír — no es consejo médico real.",
+  },
+};
+
+window.getDrFlushDiagnosis = function (bristolType, lang) {
+  const b = Math.max(1, Math.min(7, Number(bristolType) || 4));
+  const pack = DR_FLUSH_DIAGNOSIS[lang === "es" ? "es" : "en"] || DR_FLUSH_DIAGNOSIS.en;
+  return {
+    ...pack[b],
+    header: pack.header,
+    disclaimer: pack.disclaimer,
+  };
+};
+
 window.translateSavedText = function (text, lang) {
   if (!text) return "";
   const str = String(text).trim();
