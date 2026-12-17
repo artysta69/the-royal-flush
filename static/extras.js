@@ -369,6 +369,8 @@ window.RoyalExtras = (() => {
       { paper: "The Flush Street Journal", quote: "Markets surged 4% upon witnessing this level of structural integrity." },
       { paper: "Toilet Times", quote: "Rarely does modern digestion achieve such effortless cinematic drama." },
       { paper: "Vogue Porcelain", quote: "Daring, sculptural, and unapologetically chic. This season's must-see drop." },
+      { paper: "The New York Flush", quote: "A towering achievement in ceramic realism. Five stars without hesitation." },
+      { paper: "National Plunger", quote: "Scientists are baffled. Plumbers are humbled. Humanity peaks right here." },
     ],
     es: [
       { paper: "El Diario del Trono", quote: "Un triunfo audaz de la gravedad y la fibra. Reirás, llorarás y tirarás dos veces de la cadena." },
@@ -377,17 +379,34 @@ window.RoyalExtras = (() => {
       { paper: "Financial Flush", quote: "Los mercados subieron un 4% al presenciar semejante nivel de integridad estructural." },
       { paper: "El País de la Fibra", quote: "Pocas veces la digestión moderna alcanza semejante drama cinematográfico." },
       { paper: "Rolling Stool España", quote: "Atrevido, escultural y con un aura irrepetible. Imprescindible de la temporada." },
+      { paper: "The New York Flush", quote: "Un logro colosal del realismo cerámico. Cinco estrellas sin dudarlo." },
+      { paper: "La Vanguardia del Trono", quote: "Los científicos están perplejos y los fontaneros aplauden de pie." },
     ],
   };
 
   function pickPressQuote(sub, lang) {
-    const pool = PRESS_QUOTES[lang] || PRESS_QUOTES.en;
+    return getPressQuotes(sub, lang, 1)[0];
+  }
+
+  function getPressQuotes(sub, lang, count = 3) {
+    const pool = PRESS_QUOTES[lang === "es" ? "es" : "en"] || PRESS_QUOTES.en;
     const seedStr = `${sub.id || 0}:${sub.title || ""}`;
     let hash = 0;
     for (let i = 0; i < seedStr.length; i++) {
       hash = (hash * 31 + seedStr.charCodeAt(i)) >>> 0;
     }
-    return pool[hash % pool.length];
+    const stars =
+      (sub.total_points || 0) >= 95
+        ? "★★★★★"
+        : (sub.total_points || 0) >= 78
+        ? "★★★★☆"
+        : "★★★☆☆";
+    const out = [];
+    for (let k = 0; k < Math.min(count, pool.length); k++) {
+      const item = pool[(hash + k * 3) % pool.length];
+      out.push({ ...item, stars });
+    }
+    return out;
   }
 
   function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
@@ -478,6 +497,7 @@ window.RoyalExtras = (() => {
     playFlush,
     playFanfare,
     playStartupJingle,
+    getPressQuotes,
     renderTradingCard,
   };
 })();

@@ -391,6 +391,24 @@ function renderHero() {
             <button type="button" class="card-export-btn" style="padding:4px 10px;font-size:0.76rem;" data-card-id="${potd.id}">${t("exportCard")}</button>
           </div>
           <p style="font-size:0.84rem;color:#cbd5e1;">"${escapeHtml(trSaved(potd.ai_commentary))}"</p>
+          ${
+            window.RoyalExtras && window.RoyalExtras.getPressQuotes
+              ? `<div class="potd-press-list">
+                  ${window.RoyalExtras.getPressQuotes(potd, state.lang, 3)
+                    .map(
+                      (p) => `
+                      <div class="potd-press-item">
+                        <div class="potd-press-head">
+                          <span>📰 ${escapeHtml(p.paper)}</span>
+                          <span class="potd-press-stars">${p.stars}</span>
+                        </div>
+                        <div class="potd-press-quote">"${escapeHtml(p.quote)}"</div>
+                      </div>`
+                    )
+                    .join("")}
+                </div>`
+              : ""
+          }
         </div>
       </div>
     `;
