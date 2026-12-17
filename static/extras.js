@@ -413,6 +413,145 @@ window.RoyalExtras = (() => {
     return out;
   }
 
+  const CELEB_QUOTES = {
+    poop: {
+      en: [
+        { who: "Luke Skywalker", emoji: "⚔️", quote: "You really blew that thing home!" },
+        { who: "Darth Vader", emoji: "🖤", quote: "I find your lack of fiber disturbing." },
+        { who: "Yoda", emoji: "🟢", quote: "Flush or flush not. There is no try." },
+        { who: "Batman", emoji: "🦇", quote: "It's not the turd Gotham deserves, but the one it needs right now." },
+        { who: "The Terminator", emoji: "🤖", quote: "I'll be back... right after my second cup of coffee." },
+        { who: "Gandalf", emoji: "🧙", quote: "YOU SHALL NOT PASS! ...Wait, somehow it passed." },
+        { who: "Tony Stark", emoji: "🦾", quote: "I am... Iron Colon." },
+        { who: "Thanos", emoji: "🧤", quote: "Perfectly coiled, as all things should be." },
+        { who: "Spider-Man", emoji: "🕷️", quote: "With great fiber comes great responsibility." },
+        { who: "The Hulk", emoji: "💚", quote: "HULK FLUSH! ...Why handle break?!" },
+        { who: "Deadpool", emoji: "🗡️", quote: "Maximum effort! Seriously, I think I pulled a hamstring." },
+        { who: "Captain America", emoji: "🛡️", quote: "I can sit on this toilet all day." },
+        { who: "Thor", emoji: "⚡", quote: "Bring me the Plunger! That thing is worthy of Mjolnir." },
+        { who: "Shrek", emoji: "🧅", quote: "Better out than in, I always say!" },
+        { who: "Buzz Lightyear", emoji: "🚀", quote: "To the sewer... and beyond!" },
+        { who: "Rocky Balboa", emoji: "🥊", quote: "Yo Adrian, I dropped it!" },
+        { who: "Forrest Gump", emoji: "🏃", quote: "Life is like a box of chocolates... wait, no, definitely NOT a chocolate." },
+        { who: "Capt. Jack Sparrow", emoji: "🏴‍☠️", quote: "This is the day you will always remember as the day you almost clogged the bowl." },
+        { who: "Morpheus", emoji: "🕶️", quote: "What if I told you... you didn't even need to wipe?" },
+        { who: "Doc Brown", emoji: "⚡", quote: "Great Scott! 1.21 gigawatts of pure porcelain impact!" },
+        { who: "Homer Simpson", emoji: "🍩", quote: "D'oh! ...Wait, woo-hoo! That's a personal record!" },
+        { who: "Obi-Wan Kenobi", emoji: "🌌", quote: "It's over, plunger! I have the high porcelain!" },
+        { who: "Vin Diesel", emoji: "🏎️", quote: "I don't have friends. I have fiber." },
+        { who: "Samuel L. Jackson", emoji: "🕶️", quote: "I've had it with these colossal snakes in this porcelain bowl!" },
+        { who: "Chuck Norris", emoji: "🥋", quote: "I don't flush the toilet. I stare at the poop until it runs down the drain." },
+        { who: "Maximus (Gladiator)", emoji: "⚔️", quote: "Are you not entertained?! Look upon my masterpiece!" },
+        { who: "Gollum", emoji: "💍", quote: "My preciousss... wait, flush it! Cast it into the sewer!" },
+        { who: "Sherlock Holmes", emoji: "🔍", quote: "Elementary, my dear Watson — clearly fueled by midnight tacos." },
+      ],
+      es: [
+        { who: "Luke Skywalker", emoji: "⚔️", quote: "¡De verdad volaste esa cosa hasta la meta!" },
+        { who: "Darth Vader", emoji: "🖤", quote: "Encuentro tu falta de fibra... perturbadora." },
+        { who: "Yoda", emoji: "🟢", quote: "Jalar la cadena o no jalar. No existe el intentar." },
+        { who: "Batman", emoji: "🦇", quote: "No es el mojón que Gotham merece, sino el que necesita ahora." },
+        { who: "Terminator", emoji: "🤖", quote: "Volveré... justo después de mi segunda taza de café." },
+        { who: "Gandalf", emoji: "🧙", quote: "¡NO PUEDES PASAR! ...Espera, de algún modo sí pasó." },
+        { who: "Tony Stark", emoji: "🦾", quote: "Yo soy... Colon de Hierro." },
+        { who: "Thanos", emoji: "🧤", quote: "Perfectamente enrollado, como todo debe estar." },
+        { who: "Spider-Man", emoji: "🕷️", quote: "Un gran consumo de fibra conlleva una gran responsabilidad." },
+        { who: "Hulk", emoji: "💚", quote: "¡HULK JALA CADENA! ...¿Por qué palanca romper?!" },
+        { who: "Deadpool", emoji: "🗡️", quote: "¡Máximo esfuerzo! En serio, creo que me desgarré un músculo." },
+        { who: "Capitán América", emoji: "🛡️", quote: "Puedo estar sentado en este inodoro todo el día." },
+        { who: "Thor", emoji: "⚡", quote: "¡Traedme el destapacaños! Esa bestia es digna del Mjolnir." },
+        { who: "Shrek", emoji: "🧅", quote: "¡Mejor afuera que adentro, siempre lo digo!" },
+        { who: "Buzz Lightyear", emoji: "🚀", quote: "¡Al alcantarillado... y más allá!" },
+        { who: "Rocky Balboa", emoji: "🥊", quote: "¡Ey Adrian, lo solté!" },
+        { who: "Forrest Gump", emoji: "🏃", quote: "La vida es como una caja de bombones... espera, no, eso NO es un bombón." },
+        { who: "Cap. Jack Sparrow", emoji: "🏴‍☠️", quote: "Este es el día que siempre recordarás como el día que casi atascas el trono." },
+        { who: "Morfeo", emoji: "🕶️", quote: "¿Y si te dijera... que ni siquiera necesitaste papel?" },
+        { who: "Doc Brown", emoji: "⚡", quote: "¡Santo cielo! ¡1.21 gigavatios de puro impacto en porcelana!" },
+        { who: "Homer Simpson", emoji: "🍩", quote: "¡D'oh! ...Espera, ¡yuju! ¡Es un récord personal!" },
+        { who: "Obi-Wan Kenobi", emoji: "🌌", quote: "¡Se acabó, destapacaños! ¡Tengo la porcelana alta!" },
+        { who: "Vin Diesel", emoji: "🏎️", quote: "No tengo amigos. Tengo fibra." },
+        { who: "Samuel L. Jackson", emoji: "🕶️", quote: "¡Estoy harto de estas serpientes gigantes en esta taza!" },
+        { who: "Chuck Norris", emoji: "🥋", quote: "Yo no tiro de la cadena. Miro fijo al mojón hasta que huye por el desagüe." },
+        { who: "Máximo (Gladiador)", emoji: "⚔️", quote: "¿Acaso no os entretenéis?! ¡Contemplad mi obra maestra!" },
+        { who: "Gollum", emoji: "💍", quote: "Mi tesssoro... espera, ¡tíralo por el desagüe del Monte del Destino!" },
+        { who: "Sherlock Holmes", emoji: "🔍", quote: "Elemental, mi querido Watson — claramente impulsado por tacos de medianoche." },
+      ],
+    },
+    wind: {
+      en: [
+        { who: "Vin Diesel", emoji: "🏎️", quote: "Now that was fast and furious." },
+        { who: "Luke Skywalker", emoji: "⚔️", quote: "You really blew that thing home!" },
+        { who: "Han Solo", emoji: "🚀", quote: "She may not sound like much, kid, but she's got it where it counts." },
+        { who: "Darth Vader", emoji: "🖤", quote: "I sense a great disturbance in the atmosphere." },
+        { who: "Yoda", emoji: "🟢", quote: "Strong with the gas, this one is. Open a window, we must." },
+        { who: "Batman", emoji: "🦇", quote: "I'm the hero this room needs, because nobody else can breathe in here." },
+        { who: "The Terminator", emoji: "🤖", quote: "Come with me if you want to breathe." },
+        { who: "Tony Stark", emoji: "🦾", quote: "JARVIS, activate maximum ventilation and seal the blast doors." },
+        { who: "Thanos", emoji: "🧤", quote: "With one rip, half the room's oxygen ceased to exist." },
+        { who: "Thor", emoji: "⚡", quote: "By Odin's beard! That thunder rivaled Mjolnir itself!" },
+        { who: "Spider-Man", emoji: "🕷️", quote: "My Spidey-Sense is tingling... wait, no, that's just my eyes watering." },
+        { who: "Deadpool", emoji: "🗡️", quote: "Did someone step on a duck, or did your soul just leave your body?" },
+        { who: "Gandalf", emoji: "🧙", quote: "Fly, you fools! Before the cloud reaches the hallway!" },
+        { who: "Doc Brown", emoji: "⚡", quote: "When this baby hits 88 decibels, you're gonna see some serious sh*t!" },
+        { who: "Buzz Lightyear", emoji: "🚀", quote: "That wasn't farting — that was propulsive thrusting with style!" },
+        { who: "Shrek", emoji: "🧅", quote: "Whoa! Even my swamp doesn't smell like that — respect!" },
+        { who: "Capt. Jack Sparrow", emoji: "🏴‍☠️", quote: "Why is all the fresh air always gone?!" },
+        { who: "Rocky Balboa", emoji: "🥊", quote: "It ain't about how hard you rip it — it's about how long you hold the note." },
+        { who: "Captain America", emoji: "🛡️", quote: "Language! ...Actually, I think that violated the Geneva Convention." },
+        { who: "The Hulk", emoji: "💚", quote: "HULK SMASH... sound barrier!" },
+        { who: "Obi-Wan Kenobi", emoji: "🌌", quote: "That's no trumpet... that's a methane station." },
+        { who: "Homer Simpson", emoji: "🍩", quote: "Mmm... silent but deadly. *sniff* D'OH!" },
+        { who: "Arnold (Predator)", emoji: "🚁", quote: "GET TO THE WINDOW!! NOW!!" },
+        { who: "Samuel L. Jackson", emoji: "🕶️", quote: "Say 'excuse me' again! I dare you, I double dare you!" },
+        { who: "Forrest Gump", emoji: "🏃", quote: "Mama always said that one was gonna peel the paint off the walls." },
+        { who: "Morpheus", emoji: "🕶️", quote: "Do you think that's air you're breathing right now?" },
+      ],
+      es: [
+        { who: "Vin Diesel", emoji: "🏎️", quote: "Eso sí que fue rápido y furioso." },
+        { who: "Luke Skywalker", emoji: "⚔️", quote: "¡De verdad volaste esa cosa hasta la meta!" },
+        { who: "Han Solo", emoji: "🚀", quote: "Puede que no suene gran cosa, chico, pero tiene potencia donde importa." },
+        { who: "Darth Vader", emoji: "🖤", quote: "Siento una gran perturbación en la atmósfera." },
+        { who: "Yoda", emoji: "🟢", quote: "Fuerte con el gas, este es. Abrir una ventana, debemos." },
+        { who: "Batman", emoji: "🦇", quote: "Soy el héroe que esta habitación necesita, porque nadie más puede respirar aquí." },
+        { who: "Terminator", emoji: "🤖", quote: "Ven conmigo si quieres respirar." },
+        { who: "Tony Stark", emoji: "🦾", quote: "JARVIS, activa la ventilación máxima y sella las puertas blindadas." },
+        { who: "Thanos", emoji: "🧤", quote: "Con un solo tronido, la mitad del oxígeno de la sala desapareció." },
+        { who: "Thor", emoji: "⚡", quote: "¡Por las barbas de Odín! ¡Ese trueno rivalizó con el mismísimo Mjolnir!" },
+        { who: "Spider-Man", emoji: "🕷️", quote: "Mi sentido arácnido se activó... espera, no, solo me lloran los ojos." },
+        { who: "Deadpool", emoji: "🗡️", quote: "¿Alguien pisó un pato o tu alma acaba de abandonar tu cuerpo?" },
+        { who: "Gandalf", emoji: "🧙", quote: "¡Corred, insensatos! ¡Antes de que la nube llegue al pasillo!" },
+        { who: "Doc Brown", emoji: "⚡", quote: "¡Cuando esta belleza alcance los 88 decibelios, vas a ver algo serio!" },
+        { who: "Buzz Lightyear", emoji: "🚀", quote: "¡Eso no fue un pedo — fue propulsión a chorro con estilo!" },
+        { who: "Shrek", emoji: "🧅", quote: "¡Guau! Ni mi pantano huele así — ¡mis respetos!" },
+        { who: "Cap. Jack Sparrow", emoji: "🏴‍☠️", quote: "¿Por qué siempre se acaba el aire fresco?!" },
+        { who: "Rocky Balboa", emoji: "🥊", quote: "No se trata de cuán fuerte lo sueltes, sino de cuánto aguantes la nota." },
+        { who: "Capitán América", emoji: "🛡️", quote: "¡Ese lenguaje! ...De hecho, creo que eso violó la Convención de Ginebra." },
+        { who: "Hulk", emoji: "💚", quote: "¡HULK ROMPER... barrera del sonido!" },
+        { who: "Obi-Wan Kenobi", emoji: "🌌", quote: "Eso no es una trompeta... es una estación de metano." },
+        { who: "Homer Simpson", emoji: "🍩", quote: "Mmm... silencioso pero letal. *snif* ¡D'OH!" },
+        { who: "Arnold (Depredador)", emoji: "🚁", quote: "¡¡CORRAN A LA VENTANA!! ¡¡AHORA!!" },
+        { who: "Samuel L. Jackson", emoji: "🕶️", quote: "¡Di 'perdón' otra vez! ¡Te reto, te reto dos veces!" },
+        { who: "Forrest Gump", emoji: "🏃", quote: "Mamá siempre decía que uno así despegaría la pintura de las paredes." },
+        { who: "Morfeo", emoji: "🕶️", quote: "¿De verdad crees que eso que respiras ahora es aire?" },
+      ],
+    },
+  };
+
+  function getCelebQuotes(sub, lang, count = 1) {
+    const isFart = (sub && sub.division) === "wind";
+    const div = isFart ? "wind" : "poop";
+    const pool = (CELEB_QUOTES[div] && CELEB_QUOTES[div][lang === "es" ? "es" : "en"]) || CELEB_QUOTES[div].en;
+    const seedStr = `celeb:${sub.id || 0}:${sub.title || ""}:${sub.created_at || ""}`;
+    let hash = 0;
+    for (let i = 0; i < seedStr.length; i++) {
+      hash = (hash * 37 + seedStr.charCodeAt(i)) >>> 0;
+    }
+    const out = [];
+    for (let k = 0; k < Math.min(count, pool.length); k++) {
+      out.push(pool[(hash + k * 7) % pool.length]);
+    }
+    return out;
+  }
+
   function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
     const words = text.split(/\s+/);
     let line = "";
@@ -502,6 +641,7 @@ window.RoyalExtras = (() => {
     playFanfare,
     playStartupJingle,
     getPressQuotes,
+    getCelebQuotes,
     renderTradingCard,
   };
 })();

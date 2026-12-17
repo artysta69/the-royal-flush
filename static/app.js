@@ -417,6 +417,7 @@ function renderHero() {
                 </div>`
               : ""
           }
+          ${renderCelebQuoteBox(potd, 2)}
         </div>
       </div>
     `;
@@ -475,6 +476,25 @@ function renderDrFlushBox(bristolType, seedStr = "", isFart = false, aiScores = 
       <div style="color:#e2e8f0;">${escapeHtml(d.dx)}</div>
       <div class="dr-flush-rx">${escapeHtml(d.rx)}</div>
       <div class="dr-flush-disclaimer">${escapeHtml(d.disclaimer)}</div>
+    </div>
+  `;
+}
+
+function renderCelebQuoteBox(sub, count = 1) {
+  if (!window.RoyalExtras || !window.RoyalExtras.getCelebQuotes || !sub) return "";
+  const quotes = window.RoyalExtras.getCelebQuotes(sub, state.lang, count);
+  if (!quotes.length) return "";
+  return `
+    <div class="celeb-quote-list">
+      ${quotes
+        .map(
+          (q) => `
+          <div class="celeb-quote-box">
+            <div class="celeb-quote-who"><span>${q.emoji}</span><span>${escapeHtml(q.who)}</span></div>
+            <div class="celeb-quote-text">"${escapeHtml(q.quote)}"</div>
+          </div>`
+        )
+        .join("")}
     </div>
   `;
 }
@@ -572,6 +592,7 @@ function renderFeed() {
             </div>
 
             ${renderDrFlushBox(s.ai_bristol_type, `${s.id}:${s.title}:${s.created_at}`, isFart, s.ai_scores, s.ai_total_score)}
+            ${renderCelebQuoteBox(s, 1)}
 
             ${
               bonusChips.length
@@ -1713,6 +1734,7 @@ $("#uploadForm").addEventListener("submit", async (e) => {
         ${renderScoreBars(sub.ai_scores, activeRubric)}
       </div>
       <div style="margin-bottom:12px;">${renderDrFlushBox(sub.ai_bristol_type, `${sub.id}:${sub.title}:${sub.created_at}`, isFart, sub.ai_scores, sub.ai_total_score)}</div>
+      <div style="margin-bottom:12px;">${renderCelebQuoteBox(sub, 1)}</div>
       <div class="bonus-chips">
         <span class="bonus-chip">${t("engineWord")} ${escapeHtml(sub.ai_engine)}</span>
         ${isFart ? `<span class="bonus-chip">${t("windBadge")}</span>` : `<span class="bonus-chip">${t("bristolWord")} ${sub.ai_bristol_type}</span>`}

@@ -527,6 +527,37 @@ input[type="text"], input[type="number"], input[type="password"], textarea, sele
   line-height: 1.35;
 }
 
+.celeb-quote-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.celeb-quote-box {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(168, 85, 247, 0.12));
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+.celeb-quote-who {
+  font-weight: 700;
+  color: #fcd34d;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+}
+
+.celeb-quote-text {
+  color: #f1f5f9;
+  font-style: italic;
+}
+
 .section-header {
   display: flex;
   justify-content: space-between;
