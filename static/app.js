@@ -418,6 +418,7 @@ function renderHero() {
               : ""
           }
           ${renderCelebQuoteBox(potd, 2)}
+          ${renderThemeSongBox(potd)}
         </div>
       </div>
     `;
@@ -495,6 +496,21 @@ function renderCelebQuoteBox(sub, count = 1) {
           </div>`
         )
         .join("")}
+    </div>
+  `;
+}
+
+function renderThemeSongBox(sub) {
+  if (!window.RoyalExtras || !window.RoyalExtras.getThemeSong || !sub) return "";
+  const s = window.RoyalExtras.getThemeSong(sub, state.lang);
+  if (!s) return "";
+  return `
+    <div class="theme-song-box">
+      <div class="theme-song-head">
+        <span class="theme-song-label">${escapeHtml(s.label)}</span>
+        <span class="theme-song-artist">🎤 ${escapeHtml(s.artist)}</span>
+      </div>
+      <div class="theme-song-line">"${escapeHtml(s.line)}"</div>
     </div>
   `;
 }
@@ -593,6 +609,7 @@ function renderFeed() {
 
             ${renderDrFlushBox(s.ai_bristol_type, `${s.id}:${s.title}:${s.created_at}`, isFart, s.ai_scores, s.ai_total_score)}
             ${renderCelebQuoteBox(s, 1)}
+            ${renderThemeSongBox(s)}
 
             ${
               bonusChips.length
@@ -1735,6 +1752,7 @@ $("#uploadForm").addEventListener("submit", async (e) => {
       </div>
       <div style="margin-bottom:12px;">${renderDrFlushBox(sub.ai_bristol_type, `${sub.id}:${sub.title}:${sub.created_at}`, isFart, sub.ai_scores, sub.ai_total_score)}</div>
       <div style="margin-bottom:12px;">${renderCelebQuoteBox(sub, 1)}</div>
+      <div style="margin-bottom:12px;">${renderThemeSongBox(sub)}</div>
       <div class="bonus-chips">
         <span class="bonus-chip">${t("engineWord")} ${escapeHtml(sub.ai_engine)}</span>
         ${isFart ? `<span class="bonus-chip">${t("windBadge")}</span>` : `<span class="bonus-chip">${t("bristolWord")} ${sub.ai_bristol_type}</span>`}
