@@ -299,14 +299,12 @@ window.RoyalExtras = (() => {
       ctx.font = "italic 12px Georgia, serif";
       drawWrappedText(ctx, `"${press.quote}"`, bx + 14, divY + 41, bw - 28, 17, 3);
 
-      // Footer
+      // Footer with live game URL
       ctx.fillStyle = "#fbbf24";
       ctx.font = "700 10.5px system-ui, sans-serif";
       ctx.textAlign = "center";
       ctx.fillText(
-        isEs
-          ? "COLECCIONABLE OFICIAL • LIGA THE ROYAL FLUSH"
-          : "OFFICIAL COLLECTIBLE • THE ROYAL FLUSH LEAGUE",
+        "👑 THE ROYAL FLUSH • artysta69.github.io/the-royal-flush",
         W / 2,
         590
       );
@@ -537,7 +535,7 @@ window.RoyalExtras = (() => {
   };
 
   function getCelebQuotes(sub, lang, count = 1) {
-    const isFart = (sub && sub.division) === "wind";
+    const isFart = Boolean(sub && (sub.division === "fart" || sub.media_type === "audio"));
     const div = isFart ? "wind" : "poop";
     const pool = (CELEB_QUOTES[div] && CELEB_QUOTES[div][lang === "es" ? "es" : "en"]) || CELEB_QUOTES[div].en;
     const seedStr = `celeb:${sub.id || 0}:${sub.title || ""}:${sub.created_at || ""}`;
@@ -748,7 +746,7 @@ window.RoyalExtras = (() => {
   };
 
   function getThemeSong(sub, lang) {
-    const isFart = (sub && sub.division) === "wind";
+    const isFart = Boolean(sub && (sub.division === "fart" || sub.media_type === "audio"));
     const div = isFart ? "wind" : "poop";
     const pool = (THEME_SONGS[div] && THEME_SONGS[div][lang === "es" ? "es" : "en"]) || THEME_SONGS[div].en;
     const seedStr = `theme:${sub.id || 0}:${sub.title || ""}:${sub.created_at || ""}`;
@@ -761,6 +759,41 @@ window.RoyalExtras = (() => {
       ...item,
       label: lang === "es" ? "🎵 Canción Oficial" : "🎵 Official Theme Song",
     };
+  }
+
+  function getChallengeText(sub, lang) {
+    const isEs = lang === "es";
+    const isFart = Boolean(sub && (sub.division === "fart" || sub.media_type === "audio"));
+    const pts = sub?.total_points ?? sub?.ai_total_score ?? 85;
+    const url = "https://artysta69.github.io/the-royal-flush/";
+    const pool = isFart
+      ? isEs
+        ? [
+            `💨⚔️ RETO OFICIAL EN THE ROYAL FLUSH: Mi tronido sacó ${pts} pts en la División Viento. ¿Crees que puedes superarlo? Graba el tuyo y deja que Chef Ramsay y Karen te juzguen 👉 ${url}`,
+            `🎺🔥 Acabo de soltar una sinfonía de ${pts} pts en The Royal Flush. Apuesto a que no tienes pulmones ni intestinos para ganarme — demuéstralo aquí 👉 ${url}`,
+            `💨👑 ¡ATENCIÓN! Mi carta de la División Viento alcanzó ${pts} pts. Sube tu mejor gas y entra a la liga más absurda del siglo (100% anónimo) 👉 ${url}`,
+            `🏆💨 ${pts} puntos de puro metano certificado por IA. ¿Te atreves a desafiar mi récord en The Royal Flush? 👉 ${url}`,
+          ]
+        : [
+            `💨⚔️ OFFICIAL FLUSH-OFF CHALLENGE: My Wind Division rip just scored ${pts} pts! Think you can beat it? Record yours & let Chef Ramsay and Karen judge you 👉 ${url}`,
+            `🎺🔥 I just dropped a ${pts}-pt symphony on The Royal Flush. Bet you don't have the guts to top this score — prove me wrong 👉 ${url}`,
+            `💨👑 CALLING ALL CONTENDERS: My fart trading card hit ${pts} pts. Step up to the dumbest, greatest competitive game of the century (100% anonymous) 👉 ${url}`,
+            `🏆💨 ${pts} points of AI-certified methane power. Think your wind is stronger? Take the Throne here 👉 ${url}`,
+          ]
+      : isEs
+      ? [
+          `💩⚔️ RETO OFICIAL EN THE ROYAL FLUSH: Mi obra maestra sacó ${pts} pts en la División Trono. ¿Crees que puedes superarlo? Sube el tuyo y deja que la IA te juzgue (100% anónimo) 👉 ${url}`,
+          `🚽🔥 Acabo de soltar una leyenda de ${pts} pts en The Royal Flush. ¡Apuesto a que no mejoras esta puntuación! (Modo Seguro activado por defecto) 👉 ${url}`,
+          `👑💩 ¡DESAFÍO REAL! Mi carta coleccionable alcanzó ${pts} pts con chequeo médico del Dr. Flush incluido. ¿Tienes lo necesario para el Trono? 👉 ${url}`,
+          `🏆🚽 ${pts} puntazos en la Liga de Porcelana. Entra, ponte un apodo falso y demuestra si puedes vencer mi carta 👉 ${url}`,
+        ]
+      : [
+          `💩⚔️ OFFICIAL FLUSH-OFF CHALLENGE: My Throne masterpiece just scored ${pts} pts! Think you can beat it? Drop yours & get roasted by 10 AI Judges (100% anonymous) 👉 ${url}`,
+          `🚽🔥 I just dropped a ${pts}-pt legend on The Royal Flush. Bet you can't top this score — step up to the porcelain throne (Safe Blur is on by default!) 👉 ${url}`,
+          `👑💩 ROYAL CHALLENGE: My gold trading card hit ${pts} pts with a Dr. Flush medical diagnosis. Think you've got what it takes? 👉 ${url}`,
+          `🏆🚽 ${pts} points in the Porcelain League! Pick a fake username and see if you can beat my card on The Royal Flush 👉 ${url}`,
+        ];
+    return pool[Math.floor(Math.random() * pool.length)];
   }
 
   function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
@@ -854,6 +887,7 @@ window.RoyalExtras = (() => {
     getPressQuotes,
     getCelebQuotes,
     getThemeSong,
+    getChallengeText,
     renderTradingCard,
   };
 })();

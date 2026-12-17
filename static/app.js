@@ -236,6 +236,8 @@ function applyStaticTranslations() {
   if ($("#medalsSub")) $("#medalsSub").textContent = t("medalsSub");
   if ($("#myDropsTitle")) $("#myDropsTitle").textContent = t("myDropsTitle");
   if ($("#copyCardBtn")) $("#copyCardBtn").textContent = t("copyCardBtn");
+  if ($("#waShareCardBtn")) $("#waShareCardBtn").textContent = t("waShareCardBtn");
+  if ($("#waChallengeCardBtn")) $("#waChallengeCardBtn").textContent = t("waChallengeCardBtn");
   if ($("#wildTitle")) $("#wildTitle").textContent = t("wildTitle");
   if ($("#wildSub")) $("#wildSub").textContent = t("wildSub");
   if ($("#cardModalTitle")) $("#cardModalTitle").textContent = t("cardModalTitle");
@@ -2357,6 +2359,64 @@ $("#downloadCardBtn").addEventListener("click", () => {
   a.click();
   showToast("💾 Royal Trading Card downloaded!");
 });
+
+function shareCardViaWhatsApp(withChallenge) {
+  const canvas = $("#tradingCardCanvas");
+  const sub = state.activeCardSub;
+  const slug = (sub?.title || "royal-card").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+  const challengeText =
+    withChallenge && window.RoyalExtras && window.RoyalExtras.getChallengeText
+      ? window.RoyalExtras.getChallengeText(sub, state.lang)
+      : "";
+
+  canvas.toBlob(async (blob) => {
+    if (!blob) return;
+    const file = new File([blob], `the-royal-flush-${slug}.png`, { type: "image/png" });
+
+    // Mobile iOS / Android native share sheet (sends actual PNG card into WhatsApp!)
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        const shareData = withChallenge
+          ? { files: [file], text: challengeText, title: "The Royal Flush Challenge" }
+          : { files: [file] };
+        await navigator.share(shareData);
+        if (window.RoyalExtras) window.RoyalExtras.playFanfare(true);
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+
+    // Desktop / fallback: copy or download the PNG card + open WhatsApp directly
+    let copied = false;
+    if (navigator.clipboard && window.ClipboardItem) {
+      try {
+        await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+        copied = true;
+      } catch (e) {}
+    }
+    if (!copied) {
+      const a = document.createElement("a");
+      a.download = `the-royal-flush-${slug}.png`;
+      a.href = canvas.toDataURL("image/png");
+      a.click();
+    }
+    if (withChallenge) {
+      window.open(`https://wa.me/?text=${encodeURIComponent(challengeText)}`, "_blank", "noopener");
+      showToast(t("waChallengeFallbackToast"));
+    } else {
+      window.open("https://wa.me/", "_blank", "noopener");
+      showToast(t("waShareFallbackToast"));
+    }
+  }, "image/png");
+}
+
+if ($("#waShareCardBtn")) {
+  $("#waShareCardBtn").addEventListener("click", () => shareCardViaWhatsApp(false));
+}
+if ($("#waChallengeCardBtn")) {
+  $("#waChallengeCardBtn").addEventListener("click", () => shareCardViaWhatsApp(true));
+}
 
 // Admin Login / Logout / Password Change
 $("#adminToggleBtn").addEventListener("click", () => {

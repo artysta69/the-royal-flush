@@ -593,6 +593,47 @@ input[type="text"], input[type="number"], input[type="password"], textarea, sele
   font-style: italic;
 }
 
+.card-wa-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+  width: 100%;
+  margin-top: 2px;
+}
+
+.btn-wa-share,
+.btn-wa-challenge {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 10px;
+  font-weight: 800;
+  font-size: 0.82rem;
+  cursor: pointer;
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+
+.btn-wa-share {
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  box-shadow: 0 4px 14px rgba(37, 211, 102, 0.32);
+}
+
+.btn-wa-challenge {
+  background: linear-gradient(135deg, #f59e0b, #16a34a);
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+}
+
+.btn-wa-share:hover,
+.btn-wa-challenge:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
 .section-header {
   display: flex;
   justify-content: space-between;
