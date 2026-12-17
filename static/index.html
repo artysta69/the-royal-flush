@@ -8,16 +8,16 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Royal Flush" />
   <title>The Royal Flush — Competitive Poop League</title>
-  <link rel="manifest" href="/static/manifest.webmanifest" />
-  <link rel="icon" type="image/jpeg" href="/static/logo.jpg" />
-  <link rel="apple-touch-icon" href="/static/logo.jpg" />
-  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="manifest" href="static/manifest.webmanifest" />
+  <link rel="icon" type="image/jpeg" href="static/logo.jpg" />
+  <link rel="apple-touch-icon" href="static/logo.jpg" />
+  <link rel="stylesheet" href="static/styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <img src="/static/logo.jpg" alt="The Royal Flush Logo" class="brand-logo" />
+        <img src="static/logo.jpg" alt="The Royal Flush Logo" class="brand-logo" />
         <div>
           <h1>The Royal Flush</h1>
           <span class="brand-sub">AI-Judged Porcelain League</span>
@@ -457,7 +457,7 @@
   <div id="ageGateModal" class="modal hidden">
     <div class="modal-backdrop"></div>
     <div class="modal-content" style="text-align:center;">
-      <img src="/static/logo.jpg" alt="The Royal Flush" style="width:76px;height:76px;border-radius:16px;margin:0 auto;border:2px solid var(--gold);" />
+      <img src="static/logo.jpg" alt="The Royal Flush" style="width:76px;height:76px;border-radius:16px;margin:0 auto;border:2px solid var(--gold);" />
       <h3 id="gateTitle">🔞 Welcome to The Royal Flush (18+)</h3>
       <p class="muted" id="gateBody">This is a lighthearted 18+ comedy &amp; novelty competition app. By entering, you confirm you are at least 18 years old and agree to keep uploads playful, consensual, and respectful.</p>
       <button type="button" id="acceptAgeGateBtn" class="btn-primary btn-lg">👑 I am 18+ — Enter the League</button>
@@ -501,8 +501,10 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="/static/i18n.js"></script>
-  <script src="/static/extras.js"></script>
-  <script src="/static/app.js"></script>
+  <script src="static/supabase_config.js"></script>
+  <script src="static/supabase_backend.js"></script>
+  <script src="static/i18n.js"></script>
+  <script src="static/extras.js"></script>
+  <script src="static/app.js"></script>
 </body>
 </html>
