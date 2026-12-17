@@ -224,7 +224,7 @@ window.RoyalExtras = (() => {
       // Title & Player below the split row
       ctx.fillStyle = "#f8fafc";
       ctx.font = "800 21px system-ui, sans-serif";
-      ctx.fillText(truncate(sub.title, 30), 30, 346);
+      ctx.fillText(truncate(trText(sub.title), 30), 30, 346);
 
       ctx.fillStyle = "#94a3b8";
       ctx.font = "600 13px system-ui, sans-serif";

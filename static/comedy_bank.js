@@ -613,19 +613,19 @@ window.ROYAL_COMEDY = (() => {
     return `${o} ${m} ${c}`;
   }
 
-  // Index-matched bidirectional translator for ALL combinatorial judge reviews + registered classic banks
-  let _extraBanks = null;
+  // Index-matched bidirectional translator for ALL combinatorial judge reviews, titles, captions & registered classic banks
+  let _extraBanks = {};
   function registerBanks(banks) {
-    _extraBanks = banks;
+    _extraBanks = { ..._extraBanks, ...banks };
   }
 
   function translateText(body, targetLang) {
     const tgt = targetLang === "es" ? "es" : "en";
     const src = tgt === "es" ? "en" : "es";
 
-    // 1) Check registered index-aligned banks (PERSONA_LINES, FART_LINES, POOP_AWARDS, FART_AWARDS)
+    // 1) Check registered index-aligned banks (PERSONA_LINES, FART_LINES, POOP_AWARDS, FART_AWARDS, FUNNY_IDEAS)
     if (_extraBanks) {
-      const { PERSONA_LINES, FART_LINES, POOP_AWARDS, FART_AWARDS } = _extraBanks;
+      const { PERSONA_LINES, FART_LINES, POOP_AWARDS, FART_AWARDS, FUNNY_IDEAS } = _extraBanks;
       if (PERSONA_LINES && PERSONA_LINES[src] && PERSONA_LINES[tgt]) {
         for (const p of Object.keys(PERSONA_LINES[src])) {
           const sArr = PERSONA_LINES[src][p] || [];
@@ -640,9 +640,51 @@ window.ROYAL_COMEDY = (() => {
           if (idx !== -1 && bank[tgt][idx]) return bank[tgt][idx];
         }
       }
+      if (FUNNY_IDEAS && FUNNY_IDEAS[src] && FUNNY_IDEAS[tgt]) {
+        for (const div of ["poop", "fart"]) {
+          for (const field of ["titles", "captions"]) {
+            const sArr = (FUNNY_IDEAS[src][div] && FUNNY_IDEAS[src][div][field]) || [];
+            const tArr = (FUNNY_IDEAS[tgt][div] && FUNNY_IDEAS[tgt][div][field]) || [];
+            const idx = sArr.indexOf(body);
+            if (idx !== -1 && tArr[idx]) return tArr[idx];
+          }
+        }
+      }
     }
 
-    // 2) Check all 2,160+ combinatorial JUDGE_COMBOS (open + mid + close)
+    // 2) Check combinatorial CAPTION_PARTS (fuel + " " + punch)
+    for (const div of ["poop", "fart"]) {
+      const sc = CAPTION_PARTS[src][div];
+      const tc = CAPTION_PARTS[tgt][div];
+      for (let fi = 0; fi < sc.fuel.length; fi++) {
+        if (!body.startsWith(sc.fuel[fi] + " ")) continue;
+        const rest = body.slice(sc.fuel[fi].length + 1);
+        const pi = sc.punch.indexOf(rest);
+        if (pi !== -1 && tc.fuel[fi] && tc.punch[pi]) {
+          return `${tc.fuel[fi]} ${tc.punch[pi]}`;
+        }
+      }
+    }
+
+    // 3) Check combinatorial TITLE_PARTS (adj + " " + noun + suffix)
+    for (const div of ["poop", "fart"]) {
+      const st = TITLE_PARTS[src][div];
+      const tt = TITLE_PARTS[tgt][div];
+      for (let ai = 0; ai < st.adj.length; ai++) {
+        if (!body.startsWith(st.adj[ai] + " ")) continue;
+        const rest = body.slice(st.adj[ai].length + 1);
+        for (let ni = 0; ni < st.noun.length; ni++) {
+          if (!rest.startsWith(st.noun[ni])) continue;
+          const tail = rest.slice(st.noun[ni].length);
+          const si = st.suffix.indexOf(tail);
+          if (si !== -1 && tt.adj[ai] && tt.noun[ni] !== undefined) {
+            return `${tt.adj[ai]} ${tt.noun[ni]}${tt.suffix[si] || ""}`.trim();
+          }
+        }
+      }
+    }
+
+    // 4) Check all 2,160+ combinatorial JUDGE_COMBOS (open + mid + close)
     const srcCombos = JUDGE_COMBOS[src];
     const tgtCombos = JUDGE_COMBOS[tgt];
     for (const p of Object.keys(srcCombos)) {

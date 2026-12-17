@@ -382,7 +382,7 @@ function renderHero() {
       <div class="potd-body">
         ${mediaHtml}
         <div>
-          <h3>${escapeHtml(potd.title)}</h3>
+          <h3>${escapeHtml(trSaved(potd.title))}</h3>
           <p class="muted" style="margin:4px 0 8px;">${t("byWord")} <strong>${potd.avatar_emoji} ${escapeHtml(potd.username)}</strong> • ${timeAgo(potd.created_at)}</p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;align-items:center;">
             <span class="badge-pill gold">⭐ ${potd.total_points} ${t("totalPts")}</span>
@@ -529,8 +529,8 @@ function renderFeed() {
               <span>${timeAgo(s.created_at)}</span>
             </div>
 
-            <div class="sub-title">${escapeHtml(s.title)}</div>
-            ${s.caption ? `<div class="sub-caption">${escapeHtml(s.caption)}</div>` : ""}
+            <div class="sub-title">${escapeHtml(trSaved(s.title))}</div>
+            ${s.caption ? `<div class="sub-caption">${escapeHtml(trSaved(s.caption))}</div>` : ""}
 
             <div class="ai-box">
               <div class="ai-box-header">
@@ -2070,6 +2070,10 @@ const FUNNY_IDEAS = {
   },
 };
 
+if (window.ROYAL_COMEDY && window.ROYAL_COMEDY.registerBanks) {
+  window.ROYAL_COMEDY.registerBanks({ FUNNY_IDEAS });
+}
+
 const _deckCache = {};
 function pickNoRepeat(deckKey, arr) {
   if (!_deckCache[deckKey] || _deckCache[deckKey].length === 0) {
@@ -2195,7 +2199,7 @@ async function loadBattleMatchup() {
             <strong>${sub.avatar_emoji} ${escapeHtml(sub.username)}</strong>
             <span class="badge-pill">⚔️ ELO ${sub.elo_rating || 1200}</span>
           </div>
-          <h3>${escapeHtml(sub.title)}</h3>
+          <h3>${escapeHtml(trSaved(sub.title))}</h3>
           <p class="muted">"${escapeHtml(trSaved(sub.ai_commentary))}"</p>
           <div class="bonus-chips">
             <span class="bonus-chip">⭐ ${sub.total_points} ${t("pts")}</span>
