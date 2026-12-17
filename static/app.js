@@ -312,6 +312,13 @@ function renderProfileHeader() {
   if ($("#profileHintBubble")) {
     $("#profileHintBubble").classList.toggle("hidden", !needsName);
   }
+  const showDropHint = !needsName && localStorage.getItem("tr_drop_hint_seen") !== "1";
+  if ($("#dropHintText")) {
+    $("#dropHintText").textContent = mobile ? t("dropHintMobile") : t("dropHintDesktop");
+  }
+  if ($("#dropHintBubble")) {
+    $("#dropHintBubble").classList.toggle("hidden", !showDropHint);
+  }
   const isAdmin = Boolean(state.adminToken);
   $("#adminTabBtn").classList.toggle("hidden", !isAdmin);
   $("#adminToggleBtn").textContent = mobile
@@ -1058,9 +1065,21 @@ $$(".tab").forEach((btn) => {
     $$(".tab-panel").forEach((p) => p.classList.remove("active"));
     btn.classList.add("active");
     $(`#tab-${btn.dataset.tab}`).classList.add("active");
+    if (btn.dataset.tab === "upload") {
+      localStorage.setItem("tr_drop_hint_seen", "1");
+      if ($("#dropHintBubble")) $("#dropHintBubble").classList.add("hidden");
+    }
     if (btn.dataset.tab === "arena") loadBattleMatchup();
   });
 });
+
+if ($("#dropHintBubble")) {
+  $("#dropHintBubble").addEventListener("click", () => {
+    localStorage.setItem("tr_drop_hint_seen", "1");
+    $("#dropHintBubble").classList.add("hidden");
+    switchToTab("upload");
+  });
+}
 
 $$(".chip-btn[data-sort]").forEach((btn) => {
   btn.addEventListener("click", () => {

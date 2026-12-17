@@ -312,6 +312,52 @@ input[type="text"], input[type="number"], input[type="password"], textarea, sele
   50% { transform: translateY(5px); }
 }
 
+.drop-hint-bubble {
+  position: fixed;
+  z-index: 55;
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 8px 14px;
+  border-radius: 12px;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.45);
+  animation: hintBounce 1.2s ease-in-out infinite;
+  /* Desktop: positioned near top tabs */
+  top: 126px;
+  left: 220px;
+}
+
+.drop-hint-bubble::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 24px;
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 8px solid #10b981;
+}
+
+@media (max-width: 768px) {
+  .drop-hint-bubble {
+    top: auto;
+    bottom: calc(68px + env(safe-area-inset-bottom, 0px));
+    left: 22%;
+  }
+
+  .drop-hint-bubble::before {
+    top: auto;
+    bottom: -7px;
+    left: 28px;
+    border-bottom: none;
+    border-top: 8px solid #059669;
+  }
+}
+
 .tabs {
   max-width: 1080px;
   margin: 14px auto 0;
