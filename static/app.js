@@ -175,6 +175,7 @@ function applyStaticTranslations() {
   if (aiOpts[2]) aiOpts[2].textContent = t("aiModeDemo");
   $("#addCategoryBtn").textContent = t("addCategory");
   $("#resetRubricBtn").textContent = t("resetDefaults");
+  if ($("#reevaluateAllBtn")) $("#reevaluateAllBtn").textContent = t("reevaluateAllBtn");
   $("#saveSettingsBtn").textContent = t("saveSettings");
 
   const modalH3 = $("#profileModal h3");
@@ -1797,6 +1798,32 @@ $("#resetRubricBtn").addEventListener("click", async () => {
   }
   showToast(t("toastResetRubric"));
   await fetchState();
+});
+
+$("#reevaluateAllBtn").addEventListener("click", async () => {
+  const btn = $("#reevaluateAllBtn");
+  btn.disabled = true;
+  btn.textContent = "⏳ Re-evaluating...";
+  try {
+    const res = await fetch("/api/admin/reevaluate-all", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Admin-Token": state.adminToken,
+      },
+      body: JSON.stringify({}),
+    });
+    const out = await res.json();
+    if (res.ok) {
+      showToast(`🔄 Re-evaluated ${out.updated_count} entries with the current rubric!`);
+      await fetchState();
+    } else {
+      showToast(out.error || "Re-evaluation failed");
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = t("reevaluateAllBtn");
+  }
 });
 
 $("#saveSettingsBtn").addEventListener("click", async () => {

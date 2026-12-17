@@ -1137,6 +1137,60 @@
         return jsonResp({ ok: true });
       }
 
+      if (path === "/api/admin/reevaluate-all" && method === "POST") {
+        const [subs, settings] = await Promise.all([
+          sbRest("rf_submissions?select=*"),
+          getSettingsMap(),
+        ]);
+        const upPts = Number(settings.points_upvote || 2);
+        const gpPts = Number(settings.points_golden_plunger || 5);
+        let updatedCount = 0;
+
+        for (const s of subs || []) {
+          const isFart = s.division === "fart" || s.media_type === "audio";
+          const rubric = isFart ? settings.fart_rubric : settings.rubric;
+          const oldScores =
+            typeof s.ai_scores_json === "string"
+              ? JSON.parse(s.ai_scores_json || "{}")
+              : (s.ai_scores_json || {});
+
+          const seedHex = await sha256Hex(`${s.id}|${s.title}|${s.caption}|${s.judge_persona || "sports"}`);
+          const digest = [];
+          for (let i = 0; i < 32; i++) digest.push(parseInt(seedHex.slice(i * 2, i * 2 + 2), 16));
+
+          const newScores = {};
+          rubric.forEach((cat, idx) => {
+            const maxPts = Math.max(1, Number(cat.max_points));
+            if (oldScores[cat.key] !== undefined && oldScores[cat.key] !== null) {
+              newScores[cat.key] = Math.min(maxPts, Math.max(0, Number(oldScores[cat.key])));
+            } else {
+              const ratio = 0.56 + (digest[idx % digest.length] / 255) * 0.42;
+              newScores[cat.key] = Math.min(maxPts, Math.max(1, Math.round(maxPts * ratio)));
+            }
+          });
+
+          const newAiTotal = Object.values(newScores).reduce((a, b) => a + b, 0);
+          const newTotal =
+            newAiTotal +
+            Number(s.timing_bonus_points || 0) +
+            Number(s.streak_bonus_points || 0) +
+            Number(s.upvotes || 0) * upPts +
+            Number(s.golden_plungers || 0) * gpPts +
+            Number(s.battle_wins || 0) * 3;
+
+          await sbRest(`rf_submissions?id=eq.${s.id}`, {
+            method: "PATCH",
+            body: JSON.stringify({
+              ai_scores_json: newScores,
+              ai_total_score: newAiTotal,
+              total_points: newTotal,
+            }),
+          });
+          updatedCount++;
+        }
+        return jsonResp({ ok: true, updated_count: updatedCount });
+      }
+
       if (path === "/api/settings" && method === "POST") {
         const upserts = [];
         if (body.ai_mode) upserts.push({ key: "ai_mode", value: body.ai_mode });
