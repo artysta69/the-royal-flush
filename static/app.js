@@ -2240,4 +2240,29 @@ $("#restoreDemoBtn").addEventListener("click", async () => {
   }
 });
 
+// Startup Splash Animation + Royal Jingle (once per session)
+(function initStartupSplash() {
+  const overlay = $("#splashOverlay");
+  if (!overlay || sessionStorage.getItem("tr_splash_seen") === "1") return;
+
+  const isEs = state.lang === "es";
+  const taglines = isEs
+    ? ["Que Gane la Mejor Descarga 👑", "La Liga de Porcelana Más Seria del Mundo", "Preparando el Trono..."]
+    : ["May the Best Drop Win 👑", "The World's Most Serious Porcelain League", "Warming Up the Throne..."];
+  $("#splashTagline").textContent = taglines[Math.floor(Math.random() * taglines.length)];
+  $("#splashEnterBtn").textContent = isEs ? "🔊 Tocar para Entrar" : "🔊 Tap to Flush In";
+  overlay.classList.remove("hidden");
+
+  const dismissSplash = () => {
+    if (overlay.classList.contains("flushing-out")) return;
+    sessionStorage.setItem("tr_splash_seen", "1");
+    if (window.RoyalExtras) window.RoyalExtras.playStartupJingle();
+    overlay.classList.add("flushing-out");
+    setTimeout(() => overlay.classList.add("hidden"), 520);
+  };
+
+  $("#splashEnterBtn").addEventListener("click", dismissSplash);
+  overlay.addEventListener("click", dismissSplash);
+})();
+
 fetchState();

@@ -427,11 +427,57 @@ window.RoyalExtras = (() => {
     return str.length > n ? str.slice(0, n - 1) + "…" : str;
   }
 
+  // Funny Clash-Royale-style startup jingle: royal trumpet + comic cartoon "plop!" + quick flush
+  function playStartupJingle() {
+    if (!sfxEnabled) return;
+    const ctx = getCtx();
+    if (!ctx) return;
+
+    // 1) Crisp 3-note royal brass fanfare
+    const notes = [
+      [523.25, 0.0, 0.11],
+      [659.25, 0.11, 0.11],
+      [783.99, 0.22, 0.24],
+      [1046.5, 0.46, 0.34],
+    ];
+    notes.forEach(([freq, start, dur]) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + start);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime + start);
+      gain.gain.linearRampToValueAtTime(0.18, ctx.currentTime + start + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + start + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + start);
+      osc.stop(ctx.currentTime + start + dur + 0.02);
+    });
+
+    // 2) Comic water "PLOP!" sound at t=0.45s
+    const plop = ctx.createOscillator();
+    const plopGain = ctx.createGain();
+    plop.type = "sine";
+    plop.frequency.setValueAtTime(170, ctx.currentTime + 0.42);
+    plop.frequency.exponentialRampToValueAtTime(580, ctx.currentTime + 0.56);
+    plopGain.gain.setValueAtTime(0.001, ctx.currentTime + 0.42);
+    plopGain.gain.linearRampToValueAtTime(0.28, ctx.currentTime + 0.45);
+    plopGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.58);
+    plop.connect(plopGain);
+    plopGain.connect(ctx.destination);
+    plop.start(ctx.currentTime + 0.42);
+    plop.stop(ctx.currentTime + 0.6);
+
+    // 3) Quick playful flush whoosh at t=0.62s
+    setTimeout(() => playFlush(), 580);
+  }
+
   return {
     isSfxEnabled,
     toggleSfx,
     playFlush,
     playFanfare,
+    playStartupJingle,
     renderTradingCard,
   };
 })();
