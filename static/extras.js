@@ -196,27 +196,31 @@ window.RoyalExtras = (() => {
       ctx.stroke();
 
       const scores = sub.ai_scores || {};
-      (rubric || []).slice(0, 6).forEach((cat, i) => {
-        const y = fy + 26 + i * 28;
+      const items = (rubric || []).slice(0, 10);
+      const count = Math.max(1, items.length);
+      const rowStep = Math.min(28, Math.floor((fh - 14) / count));
+      const fontSize = count > 7 ? 10 : 11.5;
+      items.forEach((cat, i) => {
+        const y = fy + Math.round(rowStep * 0.85) + i * rowStep;
         const val = scores[cat.key] ?? 0;
         const label = cat.displayName || cat.name;
 
         ctx.fillStyle = "#cbd5e1";
-        ctx.font = "600 11.5px system-ui, sans-serif";
-        ctx.fillText(truncate(label, 19), rx + 10, y);
+        ctx.font = `600 ${fontSize}px system-ui, sans-serif`;
+        ctx.fillText(truncate(label, count > 7 ? 20 : 19), rx + 10, y);
 
         ctx.textAlign = "right";
         ctx.fillStyle = "#fbbf24";
-        ctx.font = "800 12px system-ui, sans-serif";
+        ctx.font = `800 ${fontSize + 0.5}px system-ui, sans-serif`;
         ctx.fillText(`${val}/${cat.max_points}`, rx + rw - 10, y);
         ctx.textAlign = "left";
 
-        if (i < 5) {
+        if (i < count - 1) {
           ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
           ctx.lineWidth = 1;
           ctx.beginPath();
-          ctx.moveTo(rx + 10, y + 9);
-          ctx.lineTo(rx + rw - 10, y + 9);
+          ctx.moveTo(rx + 10, y + Math.round(rowStep * 0.28));
+          ctx.lineTo(rx + rw - 10, y + Math.round(rowStep * 0.28));
           ctx.stroke();
         }
       });

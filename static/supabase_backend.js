@@ -20,6 +20,10 @@
     { key: "structural_integrity", name: "Structural Integrity", max_points: 15, description: "Cohesiveness, coil geometry, and splash resistance." },
     { key: "artistic_composition", name: "Artistic Composition", max_points: 15, description: "Bowl framing, symmetry, spiral aesthetics, or recognizable shapes." },
     { key: "x_factor", name: "X-Factor / Aura", max_points: 15, description: "Pure comedic, dramatic, or awe-inspiring presence." },
+    { key: "coil_geometry", name: "Coil & Swirl Geometry", max_points: 15, description: "Soft-serve spiral precision, Fibonacci curve, or accidental lookalike." },
+    { key: "buoyancy", name: "Buoyancy / Submersion", max_points: 10, description: "Sinker vs. floater drama and majestic waterline poise." },
+    { key: "cinematography", name: "Lighting & Cinematography", max_points: 10, description: "Framing, focus, dramatic shadows, and zero awkward foot-in-frame." },
+    { key: "plumbers_nightmare", name: "Plumber's Nightmare", max_points: 15, description: "How close this came to requiring the Golden Plunger." },
   ];
 
   const DEFAULT_FART_RUBRIC = [
@@ -29,6 +33,9 @@
     { key: "acoustic_clarity", name: "Acoustic Clarity", max_points: 15, description: "Crispness, room reverb, and clean audio capture." },
     { key: "comedic_timing", name: "Comedic Timing", max_points: 15, description: "Surprise factor, dramatic pause, or punchline finish." },
     { key: "shockwave_aura", name: "Shockwave / Aura", max_points: 10, description: "Pure legendary room-clearing presence." },
+    { key: "brass_realism", name: "Brass / Instrument Realism", max_points: 15, description: "How closely it mimics a trombone, tuba, motorcycle, or duck call." },
+    { key: "plot_twist", name: "Plot Twist / Two-Parter", max_points: 10, description: "Surprise pause followed by an unexpected encore squeak." },
+    { key: "risk_factor", name: "Risk Factor / Wetness Gamble", max_points: 10, description: "Dangerous acoustic texture that had the judges holding their breath." },
   ];
 
   const PERSONA_TAGS = {

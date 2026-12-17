@@ -53,6 +53,30 @@ DEFAULT_RUBRIC = [
         "max_points": 15,
         "description": "Pure comedic, dramatic, or awe-inspiring presence.",
     },
+    {
+        "key": "coil_geometry",
+        "name": "Coil & Swirl Geometry",
+        "max_points": 15,
+        "description": "Soft-serve spiral precision, Fibonacci curve, or accidental lookalike.",
+    },
+    {
+        "key": "buoyancy",
+        "name": "Buoyancy / Submersion",
+        "max_points": 10,
+        "description": "Sinker vs. floater drama and majestic waterline poise.",
+    },
+    {
+        "key": "cinematography",
+        "name": "Lighting & Cinematography",
+        "max_points": 10,
+        "description": "Framing, focus, dramatic shadows, and zero awkward foot-in-frame.",
+    },
+    {
+        "key": "plumbers_nightmare",
+        "name": "Plumber's Nightmare",
+        "max_points": 15,
+        "description": "How close this came to requiring the Golden Plunger.",
+    },
 ]
 
 DEFAULT_FART_RUBRIC = [
@@ -91,6 +115,24 @@ DEFAULT_FART_RUBRIC = [
         "name": "Shockwave / Aura",
         "max_points": 10,
         "description": "Pure legendary room-clearing presence.",
+    },
+    {
+        "key": "brass_realism",
+        "name": "Brass / Instrument Realism",
+        "max_points": 15,
+        "description": "How closely it mimics a trombone, tuba, motorcycle, or duck call.",
+    },
+    {
+        "key": "plot_twist",
+        "name": "Plot Twist / Two-Parter",
+        "max_points": 10,
+        "description": "Surprise pause followed by an unexpected encore squeak.",
+    },
+    {
+        "key": "risk_factor",
+        "name": "Risk Factor / Wetness Gamble",
+        "max_points": 10,
+        "description": "Dangerous acoustic texture that had the judges holding their breath.",
     },
 ]
 
