@@ -37,7 +37,9 @@ let recordStartTime = 0;
 
 function t(key) {
   const dict = (window.TRANSLATIONS && window.TRANSLATIONS[state.lang]) || window.TRANSLATIONS.en;
-  return dict[key] || window.TRANSLATIONS.en[key] || key;
+  if (key in dict) return dict[key];
+  if (key in window.TRANSLATIONS.en) return window.TRANSLATIONS.en[key];
+  return key;
 }
 
 function trSaved(text) {
@@ -74,13 +76,18 @@ function getFuelLabel(tag) {
 }
 
 function timeAgo(iso) {
-  const diff = Math.max(0, (Date.now() - new Date(iso).getTime()) / 1000);
+  const ts = new Date(iso).getTime();
+  if (isNaN(ts)) return "";
+  const diff = Math.max(0, (Date.now() - ts) / 1000);
   if (diff < 60) return t("justNow");
-  const pre = t("agoPrefix") || "";
-  const suf = t("agoSuffix") ? ` ${t("agoSuffix")}` : "";
-  if (diff < 3600) return `${pre}${Math.floor(diff / 60)}m${suf}`;
-  if (diff < 86400) return `${pre}${Math.floor(diff / 3600)}h${suf}`;
-  return `${pre}${Math.floor(diff / 86400)}d${suf}`;
+  const isEs = state.lang === "es";
+  const unit =
+    diff < 3600
+      ? `${Math.floor(diff / 60)}m`
+      : diff < 86400
+      ? `${Math.floor(diff / 3600)}h`
+      : `${Math.floor(diff / 86400)}d`;
+  return isEs ? `hace ${unit}` : `${unit} ago`;
 }
 
 function formatCountdown(seconds) {
