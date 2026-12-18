@@ -647,6 +647,8 @@
         const subPts = wSubs.reduce((a, s) => a + (s.total_points || 0), 0);
         const poopPts = wSubs.filter((s) => s.division === "poop").reduce((a, s) => a + (s.total_points || 0), 0);
         const fartPts = wSubs.filter((s) => s.division === "fart").reduce((a, s) => a + (s.total_points || 0), 0);
+        const allUserSubs = submissions.filter((s) => s.user_id === u.id);
+        const tpRolls = allUserSubs.reduce((a, s) => a + (s.upvotes || 0), 0);
         const best = wSubs.reduce((m, s) => Math.max(m, s.total_points || 0), 0);
         return {
           id: u.id,
@@ -662,6 +664,7 @@
           fart_points: fartPts,
           poop_uploads: wSubs.filter((s) => s.division === "poop").length,
           fart_uploads: wSubs.filter((s) => s.division === "fart").length,
+          tp_rolls: tpRolls,
           best_single_score: best,
           total_weekly_points: subPts + (u.bonus_points || 0),
           badges: badgesByUser[u.id] || [],
@@ -1153,6 +1156,7 @@
             ...usr,
             poop_uploads: uSubs.filter((s) => s.division === "poop").length,
             fart_uploads: uSubs.filter((s) => s.division === "fart").length,
+            tp_rolls: uSubs.reduce((a, s) => a + (s.upvotes || 0), 0),
             votes_cast: (allVotes || []).filter((v) => v.voter_user_id === usr.id).length,
             medals_count: lbEntry ? lbEntry.badges.length : 0,
             total_points: uSubs.reduce((a, s) => a + (s.total_points || 0), 0) + (usr.bonus_points || 0),

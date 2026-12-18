@@ -511,7 +511,7 @@ function renderHero() {
         <div style="font-size:2.4rem;">${leader.avatar_emoji}</div>
         <div>
           <h3 style="font-size:1.2rem;">${escapeHtml(leader.username)}</h3>
-          <div class="muted">${leader.weekly_uploads} ${t("drops")} • 🔥 ${leader.streak_days} ${t("dayStreak")}</div>
+          <div class="muted">${leader.weekly_uploads} ${t("drops")} • 🧻 ${leader.tp_rolls || 0} ${t("rollsWord")} • 🔥 ${leader.streak_days} ${t("dayStreak")}</div>
         </div>
       </div>
       <div style="font-size:1.8rem;font-weight:800;color:var(--gold);margin-bottom:8px;">
@@ -734,7 +734,7 @@ function renderFeed() {
 
             <div class="vote-bar">
               <button class="vote-btn ${upvoted ? "voted" : ""}" data-vote="upvote" data-id="${s.id}">
-                👍 ${t("upvote")} (${s.upvotes}) <small>+2</small>
+                🧻 ${t("upvote")} (${s.upvotes}) <small>+2</small>
               </button>
               <button class="vote-btn plunger ${plunged ? "voted" : ""}" data-vote="golden_plunger" data-id="${s.id}">
                 🪠 ${t("golden")} (${s.golden_plungers}) <small>+5</small>
@@ -818,7 +818,7 @@ function renderLeaderboard() {
         <strong>${escapeHtml(u.username)}</strong>
         <div style="margin-top:4px;">${formatAgeBracketBadge(u.age_bracket)}</div>
         <div class="podium-pts">${u.display_points} ${t("pts")}</div>
-        <div class="muted">${u.display_uploads} ${t("drops")} • ${t("bestWord")} ${u.best_single_score}</div>
+        <div class="muted">${u.display_uploads} ${t("drops")} • 🧻 ${u.tp_rolls || 0} ${t("rollsWord")}</div>
       </div>
     `
     )
@@ -832,7 +832,7 @@ function renderLeaderboard() {
         <strong>#${u.display_rank}</strong>
         <div>
           <strong>${u.avatar_emoji} ${escapeHtml(u.username)} ${formatAgeBracketBadge(u.age_bracket)}</strong>
-          <div class="muted">${u.display_uploads} ${t("weeklyDrops")} • 🔥 ${u.streak_days}d • +${u.bonus_points} ${t("badgePts")}</div>
+          <div class="muted">${u.display_uploads} ${t("weeklyDrops")} • 🧻 ${u.tp_rolls || 0} ${t("rollsWord")} • 🔥 ${u.streak_days}d • +${u.bonus_points} ${t("badgePts")}</div>
         </div>
         <div class="bonus-chips">
           ${(u.badges || []).map((b) => `<span class="bonus-chip" title="${escapeHtml(trMedal(b.badge_key, b.badge_name).name)}">${b.badge_emoji}</span>`).join("")}
@@ -961,6 +961,7 @@ function renderTrophies() {
   const bestElo = mySubs.reduce((m, s) => Math.max(m, s.elo_rating || 1200), 1200);
   const poopCount = mySubs.filter((s) => (s.division || "poop") === "poop").length;
   const fartCount = mySubs.filter((s) => s.division === "fart").length;
+  const totalTpRolls = mySubs.reduce((a, s) => a + (s.upvotes || 0), 0);
 
   $("#trophyProfileCard").innerHTML = `
     <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
@@ -975,6 +976,7 @@ function renderTrophies() {
     </div>
 
     <div class="trophy-stats-grid">
+      <div class="stat-tile"><div class="stat-val">🧻 ${totalTpRolls}</div><div class="stat-lbl">${t("statTpRolls")}</div></div>
       <div class="stat-tile"><div class="stat-val">${poopCount}</div><div class="stat-lbl">${t("statThroneDrops")}</div></div>
       <div class="stat-tile"><div class="stat-val">${fartCount}</div><div class="stat-lbl">${t("statWindDrops")}</div></div>
       <div class="stat-tile"><div class="stat-val">${me ? me.best_single_score : 0}</div><div class="stat-lbl">${t("statBestScore")}</div></div>
@@ -1108,7 +1110,7 @@ async function loadAdminUsers() {
             <div>
               <strong>${escapeHtml(u.username)} ${formatAgeBracketBadge(u.age_bracket)} ${u.age ? `<span class="muted">(${u.age})</span>` : ""}</strong>
               <div class="muted">
-                ⭐ ${u.total_points} ${t("pts")} • 💩 ${u.poop_uploads} / 💨 ${u.fart_uploads} • 👍 ${u.votes_cast} ${t("votesWord")} • 🏅 ${u.medals_count} • 🔥 ${u.streak_days}d
+                ⭐ ${u.total_points} ${t("pts")} • 💩 ${u.poop_uploads} / 💨 ${u.fart_uploads} • 🧻 ${u.tp_rolls || 0} ${t("rollsWord")} • 🏅 ${u.medals_count} • 🔥 ${u.streak_days}d
               </div>
             </div>
             <button type="button" class="btn-danger" data-admin-delete-user="${u.id}">${t("removeUserBtn")}</button>
@@ -1563,8 +1565,8 @@ document.addEventListener("click", async (e) => {
     }
     showToast(
       voteType === "golden_plunger"
-        ? "🪠 Golden Plunger awarded! (+5 pts)"
-        : "👍 Upvoted! (+2 pts)"
+        ? t("toastPlunger")
+        : t("toastUpvoted")
     );
     if (out.new_badge) {
       const m = trMedal(out.new_badge.badge_key, out.new_badge.badge_name);
