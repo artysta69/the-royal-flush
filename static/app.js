@@ -1,3 +1,12 @@
+function getOrCreateGuestName() {
+  let g = localStorage.getItem("tr_guest_name");
+  if (!g) {
+    g = "Guest" + Math.floor(1000 + Math.random() * 9000);
+    localStorage.setItem("tr_guest_name", g);
+  }
+  return g;
+}
+
 const state = {
   data: null,
   sort: "newest",
@@ -24,7 +33,7 @@ const state = {
   fartRubricDraft: [],
   lang: localStorage.getItem("tr_lang") || "en",
   profile: {
-    username: localStorage.getItem("tr_username") || "PlayerOne",
+    username: localStorage.getItem("tr_username") || getOrCreateGuestName(),
     avatar: localStorage.getItem("tr_avatar") || "🚽",
     age: localStorage.getItem("tr_age") || "",
   },
@@ -316,13 +325,13 @@ function renderProfileHeader() {
     $("#sfxToggleBtn").classList.toggle("active", on);
   }
   if ($("#profileHintText")) $("#profileHintText").textContent = t("profileHintText");
-  const needsName =
-    !localStorage.getItem("tr_username_set") &&
-    (!state.profile.username || state.profile.username === "PlayerOne");
+  const ageOk = localStorage.getItem("tr_age_ok") === "1";
+  const needsName = ageOk && !localStorage.getItem("tr_username_set");
   if ($("#profileHintBubble")) {
     $("#profileHintBubble").classList.toggle("hidden", !needsName);
   }
-  const showDropHint = !needsName && localStorage.getItem("tr_drop_hint_seen") !== "1";
+  document.body.classList.toggle("has-profile-hint", needsName);
+  const showDropHint = ageOk && !needsName && localStorage.getItem("tr_drop_hint_seen") !== "1";
   if ($("#dropHintText")) {
     $("#dropHintText").textContent = mobile ? t("dropHintMobile") : t("dropHintDesktop");
   }
@@ -1470,6 +1479,7 @@ $("#photoInput").addEventListener("change", (e) => handleFile(e.target.files[0])
 function switchToTab(tabName) {
   $$(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabName));
   $$(".tab-panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tabName}`));
+  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 // Paste with Cmd+V / Ctrl+V anywhere in the app
@@ -1924,7 +1934,7 @@ $("#testOllamaBtn").addEventListener("click", async () => {
 // Profile Modal
 let selectedEmoji = state.profile.avatar;
 $("#profileBtn").addEventListener("click", () => {
-  $("#profileUsernameInput").value = state.profile.username === "PlayerOne" ? "" : state.profile.username;
+  $("#profileUsernameInput").value = localStorage.getItem("tr_username_set") ? state.profile.username : "";
   $("#profileAgeInput").value = state.profile.age || "";
   $("#profilePinInput").value = "";
   selectedEmoji = state.profile.avatar;
@@ -1947,7 +1957,7 @@ $("#emojiPicker").addEventListener("click", (e) => {
 
 $("#closeProfileBtn").addEventListener("click", () => $("#profileModal").classList.add("hidden"));
 $("#saveProfileBtn").addEventListener("click", async () => {
-  const uname = $("#profileUsernameInput").value.trim() || "PlayerOne";
+  const uname = $("#profileUsernameInput").value.trim() || getOrCreateGuestName();
   const rawAge = $("#profileAgeInput").value.trim();
   const pin = $("#profilePinInput").value.trim();
   if (rawAge !== "" && Number(rawAge) < 18) {
@@ -2521,6 +2531,7 @@ if (localStorage.getItem("tr_age_ok") !== "1") {
 $("#acceptAgeGateBtn").addEventListener("click", () => {
   localStorage.setItem("tr_age_ok", "1");
   $("#ageGateModal").classList.add("hidden");
+  renderProfileHeader();
 });
 
 $("#resetCompetitionBtn").addEventListener("click", async () => {
