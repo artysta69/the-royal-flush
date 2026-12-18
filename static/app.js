@@ -204,8 +204,8 @@ function applyStaticTranslations() {
   if (fDivs[2]) fDivs[2].textContent = mobile ? t("divFartMini") : t("divFart");
 
   const uDivs = $$("#uploadDivisionBar .div-pill");
-  if (uDivs[0]) uDivs[0].textContent = mobile ? t("divPoopMini") : t("divPoop");
-  if (uDivs[1]) uDivs[1].textContent = mobile ? t("divFartMini") : t("divFart");
+  if (uDivs[0]) uDivs[0].textContent = t("uploadThroneBtn");
+  if (uDivs[1]) uDivs[1].textContent = t("uploadWindBtn");
 
   const lDivs = $$("#lbDivisionBar .div-pill");
   if (lDivs[0]) lDivs[0].textContent = t("divOverall");
