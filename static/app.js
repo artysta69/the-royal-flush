@@ -58,18 +58,35 @@ function trSaved(text) {
 }
 
 function trBonusChip(label) {
-  if (!label || state.lang !== "es") return label || "";
-  return String(label)
-    .replace("Early Bird", "Madrugador")
-    .replace("Midnight Drop", "Entrega de Medianoche")
-    .replace("Secret Company Bonus", "Bono Secreto de Oficina")
-    .replace("Company Time", "Horario Laboral")
-    .replace("Live Mic", "Micrófono en Vivo")
-    .replace("Secret Location Bonus", "Bono Secreto de Lugar")
-    .replace("Senior Wisdom", "Sabiduría Senior")
-    .replace("Out in the Wild", "En la Naturaleza")
-    .replace("ROYAL FLUSH COMBO", "COMBO ROYAL FLUSH")
-    .replace("Full House Combo", "Combo Full House");
+  if (!label) return "";
+  const s = String(label);
+  if (state.lang === "es") {
+    return s
+      .replace("Early Bird", "Madrugador")
+      .replace("Midnight Drop", "Entrega de Medianoche")
+      .replace("Secret Company Bonus", "Bono Secreto de Oficina")
+      .replace("Company Time", "Horario Laboral")
+      .replace("Live Mic", "Micrófono en Vivo")
+      .replace("Secret Location Bonus", "Bono Secreto de Lugar")
+      .replace("Senior Wisdom", "Sabiduría Senior")
+      .replace("Out in the Wild", "En la Naturaleza")
+      .replace("ROYAL FLUSH COMBO", "COMBO ROYAL FLUSH")
+      .replace("Full House Combo", "Combo Full House");
+  }
+  if (state.lang === "ru") {
+    return s
+      .replace("Early Bird", "Ранняя Пташка")
+      .replace("Midnight Drop", "Полуночник")
+      .replace("Secret Company Bonus", "Секретный Бонус Офиса")
+      .replace("Company Time", "Рабочее Время")
+      .replace("Live Mic", "Живой Микрофон")
+      .replace("Secret Location Bonus", "Секретный Бонус Места")
+      .replace("Senior Wisdom", "Мудрость Сеньора")
+      .replace("Out in the Wild", "На Природе")
+      .replace("ROYAL FLUSH COMBO", "КОМБО ROYAL FLUSH")
+      .replace("Full House Combo", "Комбо Full House");
+  }
+  return s;
 }
 
 const $ = (sel) => document.querySelector(sel);
@@ -107,13 +124,14 @@ function timeAgo(iso) {
   const diff = Math.max(0, (Date.now() - ts) / 1000);
   if (diff < 60) return t("justNow");
   const isEs = state.lang === "es";
+  const isRu = state.lang === "ru";
   const unit =
     diff < 3600
-      ? `${Math.floor(diff / 60)}m`
+      ? `${Math.floor(diff / 60)}${isRu ? "м" : "m"}`
       : diff < 86400
-      ? `${Math.floor(diff / 3600)}h`
-      : `${Math.floor(diff / 86400)}d`;
-  return isEs ? `hace ${unit}` : `${unit} ago`;
+      ? `${Math.floor(diff / 3600)}${isRu ? "ч" : "h"}`
+      : `${Math.floor(diff / 86400)}${isRu ? "д" : "d"}`;
+  return isEs ? `hace ${unit}` : isRu ? `${unit} назад` : `${unit} ago`;
 }
 
 function formatCountdown(seconds) {
@@ -2858,11 +2876,14 @@ $("#restoreDemoBtn").addEventListener("click", async () => {
   if (!overlay || sessionStorage.getItem("tr_splash_seen") === "1") return;
 
   const isEs = state.lang === "es";
+  const isRu = state.lang === "ru";
   const taglines = isEs
     ? ["Que Gane la Mejor Descarga 👑", "La Liga de Porcelana Más Seria del Mundo", "Preparando el Trono..."]
+    : isRu
+    ? ["Пусть Победит Лучший Смыв 👑", "Самая Серьёзная Фарфоровая Лига Мира", "Готовим Трон..."]
     : ["May the Best Drop Win 👑", "The World's Most Serious Porcelain League", "Warming Up the Throne..."];
   $("#splashTagline").textContent = taglines[Math.floor(Math.random() * taglines.length)];
-  $("#splashEnterBtn").textContent = isEs ? "🔊 Tocar para Entrar" : "🔊 Tap to Flush In";
+  $("#splashEnterBtn").textContent = isEs ? "🔊 Tocar para Entrar" : isRu ? "🔊 Нажми, чтобы Войти" : "🔊 Tap to Flush In";
   overlay.classList.remove("hidden");
 
   const dismissSplash = () => {

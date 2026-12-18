@@ -384,6 +384,12 @@ window.RoyalExtras = (() => {
       { paper: "The New York Flush", quote: "Un logro colosal del realismo cerámico. Cinco estrellas sin dudarlo." },
       { paper: "La Vanguardia del Trono", quote: "Los científicos están perplejos y los fontaneros aplauden de pie." },
     ],
+    ru: [
+      { paper: "Фарфоровая Правда", quote: "Монументальный триумф! Критики плачут, сантехники аплодируют стоя." },
+      { paper: "Комсомольская Смывка", quote: "Смело, дерзко и с неповторимой аурой. Главный хит сезона!" },
+      { paper: "Вестник Бристоля", quote: "Пять звёзд без сомнений — учёные до сих пор чешут затылки." },
+      { paper: "Ежедневный Вантуз", quote: "Исторический момент для мирового туалетного спорта." },
+    ],
   };
 
   function pickPressQuote(sub, lang) {
@@ -391,7 +397,7 @@ window.RoyalExtras = (() => {
   }
 
   function getPressQuotes(sub, lang, count = 3) {
-    const pool = PRESS_QUOTES[lang === "es" ? "es" : "en"] || PRESS_QUOTES.en;
+    const pool = PRESS_QUOTES[lang] || PRESS_QUOTES.en;
     const seedStr = `${sub.id || 0}:${sub.title || ""}`;
     let hash = 0;
     for (let i = 0; i < seedStr.length; i++) {
@@ -473,6 +479,22 @@ window.RoyalExtras = (() => {
         { who: "Gollum", emoji: "💍", quote: "Mi tesssoro... espera, ¡tíralo por el desagüe del Monte del Destino!" },
         { who: "Sherlock Holmes", emoji: "🔍", quote: "Elemental, mi querido Watson — claramente impulsado por tacos de medianoche." },
       ],
+      ru: [
+        { who: "Люк Скайуокер", emoji: "⚔️", quote: "Ты реально довёл эту штуку до финиша!" },
+        { who: "Дарт Вейдер", emoji: "🖤", quote: "Мне не нравится твоя нехватка клетчатки." },
+        { who: "Йода", emoji: "🟢", quote: "Смывать или не смывать. Пробовать — не существует." },
+        { who: "Бэтмен", emoji: "🦇", quote: "Это не тот шедевр, которого Готэм заслуживает, но тот, что нужен сейчас." },
+        { who: "Терминатор", emoji: "🤖", quote: "Я вернусь... сразу после второй чашки кофе." },
+        { who: "Гэндальф", emoji: "🧙", quote: "ТЫ НЕ ПРОЙДЁШЬ! ...Постой, как-то прошло." },
+        { who: "Тони Старк", emoji: "🦾", quote: "Я — Железный Кишечник." },
+        { who: "Танос", emoji: "🧤", quote: "Идеально сбалансировано, как и должно быть во Вселенной." },
+        { who: "Человек-Паук", emoji: "🕷️", quote: "С большой клетчаткой приходит большая ответственность." },
+        { who: "Халк", emoji: "💚", quote: "ХАЛК СМЫВАТЬ! ...Почему ручка сломалась?!" },
+        { who: "Дэдпул", emoji: "🗡️", quote: "Максимум усилий! Кажется, я потянул мышцу." },
+        { who: "Шрек", emoji: "🧅", quote: "Лучше наружу, чем внутри — я всегда так говорю!" },
+        { who: "Чак Норрис", emoji: "🥋", quote: "Я не смываю унитаз. Я смотрю на него, пока всё само не убежит." },
+        { who: "Вин Дизель", emoji: "🏎️", quote: "У меня нет друзей. У меня есть клетчатка." },
+      ],
     },
     wind: {
       en: [
@@ -531,13 +553,29 @@ window.RoyalExtras = (() => {
         { who: "Forrest Gump", emoji: "🏃", quote: "Mamá siempre decía que uno así despegaría la pintura de las paredes." },
         { who: "Morfeo", emoji: "🕶️", quote: "¿De verdad crees que eso que respiras ahora es aire?" },
       ],
+      ru: [
+        { who: "Вин Дизель", emoji: "🏎️", quote: "Вот это был настоящий Форсаж!" },
+        { who: "Люк Скайуокер", emoji: "⚔️", quote: "Ты реально разнёс эту комнату в пух и прах!" },
+        { who: "Дарт Вейдер", emoji: "🖤", quote: "Я чувствую великое возмущение в атмосфере." },
+        { who: "Йода", emoji: "🟢", quote: "Силён в газе этот воин. Окно открыть мы должны." },
+        { who: "Бэтмен", emoji: "🦇", quote: "Я герой, который нужен этой комнате, потому что дышать здесь невозможно." },
+        { who: "Терминатор", emoji: "🤖", quote: "Пойдём со мной, если хочешь дышать." },
+        { who: "Тони Старк", emoji: "🦾", quote: "ДЖАРВИС, включай максимальную вентиляцию и закрывай шлюзы!" },
+        { who: "Танос", emoji: "🧤", quote: "Один залп — и половина кислорода в комнате исчезла." },
+        { who: "Тор", emoji: "⚡", quote: "Клянусь бородой Одина! Этот гром затмил сам Мьёльнир!" },
+        { who: "Гэндальф", emoji: "🧙", quote: "Бегите, глупцы! Пока облако не дошло до коридора!" },
+        { who: "Шрек", emoji: "🧅", quote: "Ого! Даже моё болото так не пахнет — уважение!" },
+        { who: "Халк", emoji: "💚", quote: "ХАЛК ПРОБИТЬ... звуковой барьер!" },
+        { who: "Морфеус", emoji: "🕶️", quote: "Ты правда думаешь, что сейчас дышишь воздухом?" },
+        { who: "Арнольд (Хищник)", emoji: "🚁", quote: "БЕГОМ К ОКНУ!! НЕМЕДЛЕННО!!" },
+      ],
     },
   };
 
   function getCelebQuotes(sub, lang, count = 1) {
     const isFart = Boolean(sub && (sub.division === "fart" || sub.media_type === "audio"));
     const div = isFart ? "wind" : "poop";
-    const pool = (CELEB_QUOTES[div] && CELEB_QUOTES[div][lang === "es" ? "es" : "en"]) || CELEB_QUOTES[div].en;
+    const pool = (CELEB_QUOTES[div] && CELEB_QUOTES[div][lang]) || CELEB_QUOTES[div].en;
     const seedStr = `celeb:${sub.id || 0}:${sub.title || ""}:${sub.created_at || ""}`;
     let hash = 0;
     for (let i = 0; i < seedStr.length; i++) {
@@ -646,6 +684,20 @@ window.RoyalExtras = (() => {
         { artist: "Dolly Parton", line: "¡Evacuando de 9 a 5, qué forma de ganarse la vida!" },
         { artist: "Toto", line: "¡Bendigo las salpicaduras allá abajo en la porcelana!" },
       ],
+      ru: [
+        { artist: "Johnny Cash", line: "И оно жжёт, жжёт, жжёт... кольцо огня." },
+        { artist: "Queen", line: "Ещё один пошёл на дно унитаза!" },
+        { artist: "Snoop Dogg", line: "Сбрось это, пока горячо!" },
+        { artist: "AC/DC", line: "Тебя накрыло... ГРОМОСМЫВОМ!" },
+        { artist: "Europe", line: "Это финальный отсчёт... и смыв!" },
+        { artist: "Bon Jovi", line: "О-о, мы на полпути... молимся, чтобы смылось!" },
+        { artist: "Daft Punk", line: "Сильнее, Лучше, Быстрее, Плотнее." },
+        { artist: "Metallica", line: "Гасни свет, наступает момент истины..." },
+        { artist: "Whitney Houston", line: "И я всегда буду смывать за тобой!" },
+        { artist: "Frank Sinatra", line: "Я сделал это... по-своему. И в рабочее время." },
+        { artist: "Виктор Цой (Кино)", line: "Перемен требуют наши животы!" },
+        { artist: "Ленинград", line: "На фарфоре — как на троне!" },
+      ],
     },
     wind: {
       en: [
@@ -742,13 +794,27 @@ window.RoyalExtras = (() => {
         { artist: "Earth, Wind & Fire", line: "¿Recuerdas... el tronido número 21 de septiembre?" },
         { artist: "Bee Gees", line: "¡Ah, ja, ja, ja, aguantando el aire, aguantando el aire!" },
       ],
+      ru: [
+        { artist: "Phil Collins", line: "Я чувствую, как это витает в воздухе сегодня ночью..." },
+        { artist: "Nirvana", line: "Пахнет Духом Гороха." },
+        { artist: "Britney Spears", line: "Упс!... Я снова пустил газ." },
+        { artist: "Shaggy", line: "Это был не я." },
+        { artist: "Scorpions", line: "Ветер перемен... срочно откройте форточку!" },
+        { artist: "Queen", line: "Мы тебя... ПРОДУЕМ!" },
+        { artist: "The Police", line: "Каждый твой вдох... лучше задержи дыхание на минуту." },
+        { artist: "Kansas", line: "Всё, что мы есть — это газ на ветру." },
+        { artist: "Imagine Dragons", line: "Я просыпаюсь и вдыхаю химикаты..." },
+        { artist: "AC/DC", line: "Грязные дела — громко и дёшево!" },
+        { artist: "Linkin Park", line: "Я так долго держал в себе, но в конце оно вырвалось!" },
+        { artist: "Виктор Цой (Кино)", line: "А над городом плывут облака..." },
+      ],
     },
   };
 
   function getThemeSong(sub, lang) {
     const isFart = Boolean(sub && (sub.division === "fart" || sub.media_type === "audio"));
     const div = isFart ? "wind" : "poop";
-    const pool = (THEME_SONGS[div] && THEME_SONGS[div][lang === "es" ? "es" : "en"]) || THEME_SONGS[div].en;
+    const pool = (THEME_SONGS[div] && THEME_SONGS[div][lang]) || THEME_SONGS[div].en;
     const seedStr = `theme:${sub.id || 0}:${sub.title || ""}:${sub.created_at || ""}`;
     let hash = 0;
     for (let i = 0; i < seedStr.length; i++) {
@@ -757,15 +823,28 @@ window.RoyalExtras = (() => {
     const item = pool[hash % pool.length];
     return {
       ...item,
-      label: lang === "es" ? "🎵 Canción Oficial" : "🎵 Official Theme Song",
+      label: lang === "es" ? "🎵 Canción Oficial" : lang === "ru" ? "🎵 Официальный Гимн" : "🎵 Official Theme Song",
     };
   }
 
   function getChallengeText(sub, lang) {
     const isEs = lang === "es";
+    const isRu = lang === "ru";
     const isFart = Boolean(sub && (sub.division === "fart" || sub.media_type === "audio"));
     const pts = sub?.total_points ?? sub?.ai_total_score ?? 85;
     const url = "https://artysta69.github.io/the-royal-flush/";
+    if (isRu) {
+      const ruPool = isFart
+        ? [
+            `💨⚔️ ВЫЗОВ В THE ROYAL FLUSH: Мой залп в Лиге Ветра набрал ${pts} баллов! Сможешь побить? Запиши свой и пусть ИИ-судьи оценят 👉 ${url}`,
+            `🎺🔥 Я только что выдал симфонию на ${pts} баллов в The Royal Flush! Спорим, не переплюнешь? (100% анонимно) 👉 ${url}`,
+          ]
+        : [
+            `💩⚔️ ВЫЗОВ В THE ROYAL FLUSH: Мой шедевр в Лиге Трона набрал ${pts} баллов! Сможешь лучше? (100% анонимно, размытие ВКЛ) 👉 ${url}`,
+            `🏆🚽 ${pts} баллов в Фарфоровой Лиге с диагнозом от Доктора Смыва! Заходи и попробуй побить мой рекорд 👉 ${url}`,
+          ];
+      return ruPool[Math.floor(Math.random() * ruPool.length)];
+    }
     const pool = isFart
       ? isEs
         ? [
