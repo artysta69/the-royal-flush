@@ -24,10 +24,10 @@
   <meta name="twitter:title" content="👑 The Royal Flush — Competitive League" />
   <meta name="twitter:description" content="The Greatest Competition Game of the Century!" />
   <meta name="twitter:image" content="https://artysta69.github.io/the-royal-flush/static/og-logo.jpg" />
-  <link rel="manifest" href="static/manifest.webmanifest?v=2026.12.17.22" />
+  <link rel="manifest" href="static/manifest.webmanifest?v=2026.12.17.23" />
   <link rel="icon" type="image/jpeg" href="static/logo.jpg" />
   <link rel="apple-touch-icon" href="static/logo.jpg" />
-  <link rel="stylesheet" href="static/styles.css?v=2026.12.17.22" />
+  <link rel="stylesheet" href="static/styles.css?v=2026.12.17.23" />
 </head>
 <body>
   <!-- STARTUP SPLASH ANIMATION -->
@@ -484,7 +484,7 @@
         <small class="muted" id="profilePinHint">Set a PIN so nobody else can post or vote as you. Required if this username is already PIN-protected.</small>
       </label>
       <label class="field">
-        <span id="profileAgeLabel">Age (18+ • Optional, for Age Brackets)</span>
+        <span id="profileAgeLabel">Age (18+)</span>
         <input type="number" id="profileAgeInput" min="18" max="120" placeholder="e.g. 32" />
         <small class="muted" id="profileAgeHint">Just your age—no birthday needed. Places you in Rookie (18–24), Prime (25–39), Veteran (40–54), or Senior (55+).</small>
       </label>
@@ -560,16 +560,16 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="static/comedy_bank.js?v=2026.12.17.22"></script>
-  <script src="static/supabase_config.js?v=2026.12.17.22"></script>
-  <script src="static/supabase_backend.js?v=2026.12.17.22"></script>
-  <script src="static/i18n.js?v=2026.12.17.22"></script>
-  <script src="static/extras.js?v=2026.12.17.22"></script>
-  <script src="static/app.js?v=2026.12.17.22"></script>
+  <script src="static/comedy_bank.js?v=2026.12.17.23"></script>
+  <script src="static/supabase_config.js?v=2026.12.17.23"></script>
+  <script src="static/supabase_backend.js?v=2026.12.17.23"></script>
+  <script src="static/i18n.js?v=2026.12.17.23"></script>
+  <script src="static/extras.js?v=2026.12.17.23"></script>
+  <script src="static/app.js?v=2026.12.17.23"></script>
   <script>
     // Auto-update checker for iPhone / Android Home Screen PWAs
     (function checkForAppUpdate() {
-      const CURRENT = "2026.12.17.22";
+      const CURRENT = "2026.12.17.23";
       async function poll() {
         try {
           const res = await fetch("static/version.json?t=" + Date.now(), { cache: "no-store" });
