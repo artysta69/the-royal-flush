@@ -244,8 +244,8 @@ const TRANSLATIONS = {
     sendWord: "Send",
     noCommentsYet: "No comments yet. Be the first to roast!",
     profileHintText: "👆 TAP HERE TO SET YOUR NICK!",
-    dropHintMobile: "👇 Tap here to start playing!",
-    dropHintDesktop: "👆 Tap here to start playing!",
+    dropHintMobile: "👇 TAP HERE TO START PLAYING!",
+    dropHintDesktop: "👆 TAP HERE TO START PLAYING!",
     arenaAnyDiv: "🌐 Any Division",
   },
   es: {
@@ -493,8 +493,8 @@ const TRANSLATIONS = {
     sendWord: "Enviar",
     noCommentsYet: "Sin comentarios aún. ¡Sé el primero!",
     profileHintText: "👆 ¡TOCA AQUÍ PARA PONER TU APODO!",
-    dropHintMobile: "👇 ¡Toca aquí para empezar a jugar!",
-    dropHintDesktop: "👆 ¡Toca aquí para empezar a jugar!",
+    dropHintMobile: "👇 ¡TOCA AQUÍ PARA EMPEZAR A JUGAR!",
+    dropHintDesktop: "👆 ¡TOCA AQUÍ PARA EMPEZAR A JUGAR!",
     arenaAnyDiv: "🌐 Cualquier División",
   },
   fr: {
