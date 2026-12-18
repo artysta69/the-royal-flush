@@ -336,7 +336,11 @@ function renderProfileHeader() {
   if ($("#profileHintText")) $("#profileHintText").textContent = t("profileHintText");
   const ageOk = localStorage.getItem("tr_age_ok") === "1";
   const leagueChosen = Boolean(state.leagueMode);
-  const needsName = ageOk && leagueChosen && !localStorage.getItem("tr_username_set");
+  const savedUname = localStorage.getItem("tr_username") || "";
+  const hasRealName =
+    localStorage.getItem("tr_username_set") === "1" ||
+    (Boolean(savedUname) && savedUname !== "PlayerOne" && !/^Guest\d+$/.test(savedUname));
+  const needsName = ageOk && leagueChosen && !hasRealName;
   if ($("#profileHintBubble")) {
     $("#profileHintBubble").classList.toggle("hidden", !needsName);
   }
@@ -1989,7 +1993,9 @@ $("#testOllamaBtn").addEventListener("click", async () => {
 // Profile Modal
 let selectedEmoji = state.profile.avatar;
 $("#profileBtn").addEventListener("click", () => {
-  $("#profileUsernameInput").value = localStorage.getItem("tr_username_set") ? state.profile.username : "";
+  const savedU = localStorage.getItem("tr_username") || "";
+  const hasReal = localStorage.getItem("tr_username_set") === "1" || (Boolean(savedU) && savedU !== "PlayerOne" && !/^Guest\d+$/.test(savedU));
+  $("#profileUsernameInput").value = hasReal ? state.profile.username : "";
   $("#profileAgeInput").value = state.profile.age || "";
   $("#profilePinInput").value = "";
   selectedEmoji = state.profile.avatar;
