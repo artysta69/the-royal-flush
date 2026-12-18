@@ -422,6 +422,23 @@
     (rows || []).forEach((r) => (map[r.key] = r.value));
     map.rubric = map.rubric_json ? JSON.parse(map.rubric_json) : DEFAULT_RUBRIC;
     map.fart_rubric = map.fart_rubric_json ? JSON.parse(map.fart_rubric_json) : DEFAULT_FART_RUBRIC;
+    const defaultStats = {
+      total_visits: 0,
+      unique_visitors: 0,
+      today_date: "",
+      today_visits: 0,
+      mobile_visits: 0,
+      desktop_visits: 0,
+      last_visit_at: null,
+      recent: [],
+    };
+    try {
+      map.visitor_stats = map.visitor_stats_json
+        ? { ...defaultStats, ...JSON.parse(map.visitor_stats_json) }
+        : defaultStats;
+    } catch (e) {
+      map.visitor_stats = defaultStats;
+    }
     return map;
   }
 
@@ -1039,6 +1056,41 @@
         return jsonResp({ ok: true, winner_new_elo: rw + delta, elo_delta: delta });
       }
 
+      if (path === "/api/visit" && method === "POST") {
+        const settings = await getSettingsMap();
+        const stats = settings.visitor_stats;
+        const today = new Date().toISOString().slice(0, 10);
+        if (stats.today_date !== today) {
+          stats.today_date = today;
+          stats.today_visits = 0;
+        }
+        stats.total_visits = (stats.total_visits || 0) + 1;
+        stats.today_visits = (stats.today_visits || 0) + 1;
+        if (body && body.is_new_unique) {
+          stats.unique_visitors = (stats.unique_visitors || 0) + 1;
+        }
+        const dev = body && body.device === "Mobile" ? "Mobile" : "Desktop";
+        if (dev === "Mobile") stats.mobile_visits = (stats.mobile_visits || 0) + 1;
+        else stats.desktop_visits = (stats.desktop_visits || 0) + 1;
+        const nowIso = new Date().toISOString();
+        stats.last_visit_at = nowIso;
+        const recent = Array.isArray(stats.recent) ? stats.recent : [];
+        recent.unshift({
+          at: nowIso,
+          device: dev,
+          lang: (body && body.lang) || "en",
+          is_new: Boolean(body && body.is_new_unique),
+          ref: String((body && body.ref) || "").slice(0, 40),
+        });
+        stats.recent = recent.slice(0, 15);
+        await sbRest("rf_settings?on_conflict=key", {
+          method: "POST",
+          headers: { Prefer: "resolution=merge-duplicates" },
+          body: JSON.stringify({ key: "visitor_stats_json", value: JSON.stringify(stats) }),
+        });
+        return jsonResp({ ok: true });
+      }
+
       // --- ADMIN ROUTES ---
       if (path === "/api/admin/login" && method === "POST") {
         const settings = await getSettingsMap();
@@ -1073,7 +1125,27 @@
             total_points: uSubs.reduce((a, s) => a + (s.total_points || 0), 0) + (usr.bonus_points || 0),
           };
         });
-        return jsonResp({ users });
+        const settings = await getSettingsMap();
+        return jsonResp({ users, visitor_stats: settings.visitor_stats });
+      }
+
+      if (path === "/api/admin/reset-visitors" && method === "POST") {
+        const emptyStats = {
+          total_visits: 0,
+          unique_visitors: 0,
+          today_date: new Date().toISOString().slice(0, 10),
+          today_visits: 0,
+          mobile_visits: 0,
+          desktop_visits: 0,
+          last_visit_at: null,
+          recent: [],
+        };
+        await sbRest("rf_settings?on_conflict=key", {
+          method: "POST",
+          headers: { Prefer: "resolution=merge-duplicates" },
+          body: JSON.stringify({ key: "visitor_stats_json", value: JSON.stringify(emptyStats) }),
+        });
+        return jsonResp({ ok: true, visitor_stats: emptyStats });
       }
 
       if (path === "/api/admin/delete-submission" && method === "POST") {

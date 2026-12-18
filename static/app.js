@@ -985,6 +985,50 @@ function renderSettings() {
   if (state.adminToken) loadAdminUsers();
 }
 
+function renderVisitorStats(stats) {
+  const box = $("#adminVisitorStats");
+  const recentBox = $("#adminRecentVisits");
+  if (!box || !recentBox) return;
+  const s = stats || {
+    total_visits: 0,
+    unique_visitors: 0,
+    today_visits: 0,
+    mobile_visits: 0,
+    desktop_visits: 0,
+    last_visit_at: null,
+    recent: [],
+  };
+  const tile = (label, val, accent = "#f8fafc") => `
+    <div style="background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px;text-align:center;">
+      <div style="font-size:1.35rem;font-weight:800;color:${accent};">${val}</div>
+      <div class="muted" style="font-size:0.74rem;margin-top:2px;">${label}</div>
+    </div>
+  `;
+  box.innerHTML =
+    tile("👀 Total Visits", s.total_visits || 0, "#38bdf8") +
+    tile("🧑 Unique Visitors", s.unique_visitors || 0, "#fbbf24") +
+    tile("📅 Visits Today", s.today_visits || 0, "#34d399") +
+    tile("📱 Mobile / 💻 PC", `${s.mobile_visits || 0} / ${s.desktop_visits || 0}`, "#c084fc");
+
+  const rec = Array.isArray(s.recent) ? s.recent : [];
+  recentBox.innerHTML = rec.length
+    ? rec
+        .slice(0, 8)
+        .map(
+          (v) => `
+          <div class="mod-row" style="padding:7px 10px;font-size:0.78rem;">
+            <div style="font-size:1.1rem;">${v.device === "Mobile" ? "📱" : "💻"}</div>
+            <div>
+              <strong>${v.is_new ? "🆕 New Visitor" : "🔁 Returning"}</strong>
+              <span class="muted"> • ${escapeHtml(v.device || "Web")} • ${escapeHtml((v.lang || "en").toUpperCase())}${v.ref ? ` • from ${escapeHtml(v.ref)}` : ""}</span>
+            </div>
+            <span class="muted" style="font-size:0.72rem;white-space:nowrap;">${timeAgo(v.at)}</span>
+          </div>`
+        )
+        .join("")
+    : `<p class="muted" style="font-size:0.8rem;">No visits recorded yet since this counter was enabled.</p>`;
+}
+
 async function loadAdminUsers() {
   if (!state.adminToken) return;
   const res = await fetch("/api/admin/users", {
@@ -993,6 +1037,7 @@ async function loadAdminUsers() {
   if (!res.ok) return;
   const out = await res.json();
   const users = out.users || [];
+  renderVisitorStats(out.visitor_stats);
   $("#adminUsersCountBadge").textContent = `${users.length} users`;
   $("#adminUsersList").innerHTML = users.length
     ? users
@@ -2596,5 +2641,48 @@ $("#restoreDemoBtn").addEventListener("click", async () => {
   $("#splashEnterBtn").addEventListener("click", dismissSplash);
   overlay.addEventListener("click", dismissSplash);
 })();
+
+// Record anonymous visit once per browser session
+(function recordAppVisit() {
+  if (sessionStorage.getItem("tr_visit_logged") === "1") return;
+  sessionStorage.setItem("tr_visit_logged", "1");
+  const isNewUnique = !localStorage.getItem("tr_visitor_id");
+  if (isNewUnique) {
+    localStorage.setItem("tr_visitor_id", "v_" + Math.random().toString(36).slice(2) + Date.now().toString(36));
+  }
+  let ref = "";
+  try {
+    if (document.referrer) ref = new URL(document.referrer).hostname.replace(/^www\./, "");
+  } catch (e) {}
+  fetch("/api/visit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      is_new_unique: isNewUnique,
+      device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "Mobile" : "Desktop",
+      lang: state.lang,
+      ref,
+    }),
+  }).catch(() => {});
+})();
+
+if ($("#resetVisitorsBtn")) {
+  $("#resetVisitorsBtn").addEventListener("click", async () => {
+    if (!confirm("Reset the visitor counter back to 0?")) return;
+    const res = await fetch("/api/admin/reset-visitors", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Admin-Token": state.adminToken,
+      },
+      body: JSON.stringify({}),
+    });
+    if (res.ok) {
+      const out = await res.json();
+      renderVisitorStats(out.visitor_stats);
+      showToast("🧹 Visitor counter reset to 0!");
+    }
+  });
+}
 
 fetchState();
