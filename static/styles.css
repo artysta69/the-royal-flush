@@ -1288,6 +1288,40 @@ input:focus, textarea:focus, select:focus {
   }
 }
 
+.upload-card .card-header {
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.upload-card .card-header h2 {
+  width: 100%;
+  text-align: center;
+  letter-spacing: 0.04em;
+}
+
+#uploadDivisionBar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  width: calc(100% + 16px);
+  margin-left: -8px;
+  margin-right: -8px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+}
+
+#uploadDivisionBar .div-pill {
+  width: 100%;
+  padding: 13px 10px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  text-align: center;
+  justify-content: center;
+  border-radius: 14px;
+}
+
 .emoji-picker {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
