@@ -254,6 +254,9 @@ function applyStaticTranslations() {
   if ($("#leagueFartsDesc")) $("#leagueFartsDesc").textContent = t("leagueFartsDesc");
   if ($("#leagueBothTitle")) $("#leagueBothTitle").textContent = t("leagueBothTitle");
   if ($("#leagueBothDesc")) $("#leagueBothDesc").textContent = t("leagueBothDesc");
+  $$(".league-lang-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.setLang === state.lang);
+  });
   if ($("#waShareCardBtn")) $("#waShareCardBtn").textContent = t("waShareCardBtn");
   if ($("#waChallengeCardBtn")) $("#waChallengeCardBtn").textContent = t("waChallengeCardBtn");
   if ($("#wildTitle")) $("#wildTitle").textContent = t("wildTitle");
@@ -2697,6 +2700,15 @@ if ($("#openLeagueSwitchBtn")) {
     $("#leagueModeModal").classList.remove("hidden");
   });
 }
+$$(".league-lang-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const newLang = btn.dataset.setLang;
+    state.lang = newLang;
+    localStorage.setItem("tr_lang", newLang);
+    if ($("#langSelect")) $("#langSelect").value = newLang;
+    renderAll();
+  });
+});
 
 $("#resetCompetitionBtn").addEventListener("click", async () => {
   if (!confirm("⚠️ Wipe ALL entries, votes, users, and medals to start a brand-new competition? (Your AI settings, rubrics, and admin password will be kept.)")) {
