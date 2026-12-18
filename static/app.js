@@ -245,6 +245,7 @@ function applyStaticTranslations() {
   if ($("#medalsSub")) $("#medalsSub").textContent = t("medalsSub");
   if ($("#myDropsTitle")) $("#myDropsTitle").textContent = t("myDropsTitle");
   if ($("#copyCardBtn")) $("#copyCardBtn").textContent = t("copyCardBtn");
+  if ($("#logoutProfileBtn")) $("#logoutProfileBtn").textContent = t("logoutBtn");
   if ($("#waShareCardBtn")) $("#waShareCardBtn").textContent = t("waShareCardBtn");
   if ($("#waChallengeCardBtn")) $("#waChallengeCardBtn").textContent = t("waChallengeCardBtn");
   if ($("#wildTitle")) $("#wildTitle").textContent = t("wildTitle");
@@ -2001,6 +2002,27 @@ $("#emojiPicker").addEventListener("click", (e) => {
 });
 
 $("#closeProfileBtn").addEventListener("click", () => $("#profileModal").classList.add("hidden"));
+if ($("#logoutProfileBtn")) {
+  $("#logoutProfileBtn").addEventListener("click", async () => {
+    localStorage.removeItem("tr_username");
+    localStorage.removeItem("tr_username_set");
+    localStorage.removeItem("tr_avatar");
+    localStorage.removeItem("tr_age");
+    localStorage.removeItem("tr_player_token");
+    localStorage.removeItem("tr_guest_name");
+    localStorage.removeItem("tr_drop_hint_seen");
+    state.playerToken = "";
+    state.profile = {
+      username: getOrCreateGuestName(),
+      avatar: "🚽",
+      age: "",
+    };
+    $("#profileModal").classList.add("hidden");
+    renderProfileHeader();
+    showToast(t("loggedOutToast"));
+    await fetchState();
+  });
+}
 $("#saveProfileBtn").addEventListener("click", async () => {
   const uname = $("#profileUsernameInput").value.trim() || getOrCreateGuestName();
   const rawAge = $("#profileAgeInput").value.trim();
