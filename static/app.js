@@ -32,6 +32,7 @@ const state = {
   rubricDraft: [],
   fartRubricDraft: [],
   lang: localStorage.getItem("tr_lang") || "en",
+  leagueMode: localStorage.getItem("tr_league_mode") || "",
   profile: {
     username: localStorage.getItem("tr_username") || getOrCreateGuestName(),
     avatar: localStorage.getItem("tr_avatar") || "🚽",
@@ -246,6 +247,13 @@ function applyStaticTranslations() {
   if ($("#myDropsTitle")) $("#myDropsTitle").textContent = t("myDropsTitle");
   if ($("#copyCardBtn")) $("#copyCardBtn").textContent = t("copyCardBtn");
   if ($("#logoutProfileBtn")) $("#logoutProfileBtn").textContent = t("logoutBtn");
+  if ($("#openLeagueSwitchBtn")) $("#openLeagueSwitchBtn").textContent = t("switchLeagueBtn");
+  if ($("#leagueModalTitle")) $("#leagueModalTitle").textContent = t("leagueModalTitle");
+  if ($("#leagueModalSub")) $("#leagueModalSub").textContent = t("leagueModalSub");
+  if ($("#leagueFartsTitle")) $("#leagueFartsTitle").textContent = t("leagueFartsTitle");
+  if ($("#leagueFartsDesc")) $("#leagueFartsDesc").textContent = t("leagueFartsDesc");
+  if ($("#leagueBothTitle")) $("#leagueBothTitle").textContent = t("leagueBothTitle");
+  if ($("#leagueBothDesc")) $("#leagueBothDesc").textContent = t("leagueBothDesc");
   if ($("#waShareCardBtn")) $("#waShareCardBtn").textContent = t("waShareCardBtn");
   if ($("#waChallengeCardBtn")) $("#waChallengeCardBtn").textContent = t("waChallengeCardBtn");
   if ($("#wildTitle")) $("#wildTitle").textContent = t("wildTitle");
@@ -327,12 +335,13 @@ function renderProfileHeader() {
   }
   if ($("#profileHintText")) $("#profileHintText").textContent = t("profileHintText");
   const ageOk = localStorage.getItem("tr_age_ok") === "1";
-  const needsName = ageOk && !localStorage.getItem("tr_username_set");
+  const leagueChosen = Boolean(state.leagueMode);
+  const needsName = ageOk && leagueChosen && !localStorage.getItem("tr_username_set");
   if ($("#profileHintBubble")) {
     $("#profileHintBubble").classList.toggle("hidden", !needsName);
   }
   document.body.classList.toggle("has-profile-hint", needsName);
-  const showDropHint = ageOk && !needsName && localStorage.getItem("tr_drop_hint_seen") !== "1";
+  const showDropHint = ageOk && leagueChosen && !needsName && localStorage.getItem("tr_drop_hint_seen") !== "1";
   if ($("#dropHintText")) {
     $("#dropHintText").textContent = mobile ? t("dropHintMobile") : t("dropHintDesktop");
   }
@@ -2591,15 +2600,97 @@ $("#crownWeeklyBtn").addEventListener("click", async () => {
   }
 });
 
-// 18+ Welcome Gate on first visit
+// League Mode (Farts Only vs Farts & Poops)
+function applyLeagueMode(mode, notify = false) {
+  const m = mode === "fart" ? "fart" : "both";
+  state.leagueMode = m;
+  localStorage.setItem("tr_league_mode", m);
+  const fartsOnly = m === "fart";
+
+  if (fartsOnly) {
+    state.feedDivision = "fart";
+    state.uploadDivision = "fart";
+    state.arenaDivision = "fart";
+    state.lbDivision = "fart";
+  } else {
+    state.feedDivision = "all";
+    state.arenaDivision = "all";
+    state.lbDivision = "all";
+  }
+
+  // Toggle division filter pills across Feed, Upload, Arena, Leaderboard
+  $$("#feedDivisionBar .div-pill").forEach((b) => {
+    const d = b.dataset.feedDiv;
+    b.classList.toggle("hidden", fartsOnly && d !== "fart");
+    b.classList.toggle("active", d === state.feedDivision);
+  });
+  $$("#uploadDivisionBar .div-pill").forEach((b) => {
+    const d = b.dataset.uploadDiv;
+    b.classList.toggle("hidden", fartsOnly && d !== "fart");
+    b.classList.toggle("active", d === state.uploadDivision);
+  });
+  $$("#arenaDivisionBar .div-pill").forEach((b) => {
+    const d = b.dataset.arenaDiv;
+    b.classList.toggle("hidden", fartsOnly && d !== "fart");
+    b.classList.toggle("active", d === state.arenaDivision);
+  });
+  $$("#lbDivisionBar .div-pill").forEach((b) => {
+    const d = b.dataset.lbDiv;
+    b.classList.toggle("hidden", fartsOnly && d !== "fart");
+    b.classList.toggle("active", d === state.lbDivision);
+  });
+
+  if ($("#poopUploadBox")) $("#poopUploadBox").classList.toggle("hidden", state.uploadDivision !== "poop");
+  if ($("#fartUploadBox")) $("#fartUploadBox").classList.toggle("hidden", state.uploadDivision !== "fart");
+  if ($("#uploadDivisionBar")) {
+    $("#uploadDivisionBar").style.gridTemplateColumns = fartsOnly ? "1fr" : "";
+  }
+
+  if (notify) {
+    showToast(fartsOnly ? t("leagueSwitchedFarts") : t("leagueSwitchedBoth"));
+  }
+  renderAll();
+  if (state.data && typeof loadNextBattle === "function") loadNextBattle();
+}
+
+// 18+ Welcome Gate -> League Mode Picker on first visit
 if (localStorage.getItem("tr_age_ok") !== "1") {
   $("#ageGateModal").classList.remove("hidden");
+} else if (!state.leagueMode) {
+  $("#leagueModeModal").classList.remove("hidden");
+} else {
+  applyLeagueMode(state.leagueMode, false);
 }
+
 $("#acceptAgeGateBtn").addEventListener("click", () => {
   localStorage.setItem("tr_age_ok", "1");
   $("#ageGateModal").classList.add("hidden");
+  if (!state.leagueMode) {
+    $("#leagueModeModal").classList.remove("hidden");
+  }
   renderProfileHeader();
 });
+
+if ($("#chooseFartsOnlyBtn")) {
+  $("#chooseFartsOnlyBtn").addEventListener("click", () => {
+    $("#leagueModeModal").classList.add("hidden");
+    applyLeagueMode("fart", true);
+    renderProfileHeader();
+  });
+}
+if ($("#chooseBothLeaguesBtn")) {
+  $("#chooseBothLeaguesBtn").addEventListener("click", () => {
+    $("#leagueModeModal").classList.add("hidden");
+    applyLeagueMode("both", true);
+    renderProfileHeader();
+  });
+}
+if ($("#openLeagueSwitchBtn")) {
+  $("#openLeagueSwitchBtn").addEventListener("click", () => {
+    $("#profileModal").classList.add("hidden");
+    $("#leagueModeModal").classList.remove("hidden");
+  });
+}
 
 $("#resetCompetitionBtn").addEventListener("click", async () => {
   if (!confirm("⚠️ Wipe ALL entries, votes, users, and medals to start a brand-new competition? (Your AI settings, rubrics, and admin password will be kept.)")) {

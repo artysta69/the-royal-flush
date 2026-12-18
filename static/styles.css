@@ -1322,6 +1322,61 @@ input:focus, textarea:focus, select:focus {
   border-radius: 14px;
 }
 
+.league-choice-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.league-choice-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 16px 14px;
+  border-radius: 16px;
+  border: 2px solid var(--border);
+  background: var(--surface-2);
+  color: #f8fafc;
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.league-choice-btn.wind {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(16, 185, 129, 0.16));
+  border-color: rgba(56, 189, 248, 0.55);
+}
+
+.league-choice-btn.both {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(168, 85, 247, 0.2));
+  border-color: rgba(251, 191, 36, 0.6);
+}
+
+.league-choice-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.league-choice-icon {
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+.league-choice-btn strong {
+  font-size: 1.02rem;
+  color: #fff;
+}
+
+.league-choice-btn small {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  line-height: 1.35;
+}
+
 .emoji-picker {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
