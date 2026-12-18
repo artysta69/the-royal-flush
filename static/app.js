@@ -57,6 +57,21 @@ function trSaved(text) {
   return window.translateSavedText ? window.translateSavedText(text, state.lang) : text;
 }
 
+function trBonusChip(label) {
+  if (!label || state.lang !== "es") return label || "";
+  return String(label)
+    .replace("Early Bird", "Madrugador")
+    .replace("Midnight Drop", "Entrega de Medianoche")
+    .replace("Secret Company Bonus", "Bono Secreto de Oficina")
+    .replace("Company Time", "Horario Laboral")
+    .replace("Live Mic", "Micrófono en Vivo")
+    .replace("Secret Location Bonus", "Bono Secreto de Lugar")
+    .replace("Senior Wisdom", "Sabiduría Senior")
+    .replace("Out in the Wild", "En la Naturaleza")
+    .replace("ROYAL FLUSH COMBO", "COMBO ROYAL FLUSH")
+    .replace("Full House Combo", "Combo Full House");
+}
+
 const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
@@ -263,6 +278,17 @@ function applyStaticTranslations() {
   if ($("#leagueFartsDesc")) $("#leagueFartsDesc").textContent = t("leagueFartsDesc");
   if ($("#leagueBothTitle")) $("#leagueBothTitle").textContent = t("leagueBothTitle");
   if ($("#leagueBothDesc")) $("#leagueBothDesc").textContent = t("leagueBothDesc");
+  if ($("#adminVisitorsTitle")) $("#adminVisitorsTitle").textContent = t("adminVisitorsTitle");
+  if ($("#adminVisitorsSub")) $("#adminVisitorsSub").textContent = t("adminVisitorsSub");
+  if ($("#resetVisitorsBtn")) $("#resetVisitorsBtn").textContent = t("resetVisitorsBtn");
+  const adminH3 = $("#adminModal h3");
+  if (adminH3) adminH3.textContent = t("adminModalTitle");
+  const adminP = $("#adminModal p.muted");
+  if (adminP) adminP.textContent = t("adminModalSub");
+  const adminSpan = $("#adminModal .field span");
+  if (adminSpan) adminSpan.textContent = t("adminPwLabel");
+  if ($("#closeAdminModalBtn")) $("#closeAdminModalBtn").textContent = t("cancel");
+  if ($("#adminLoginBtn")) $("#adminLoginBtn").textContent = t("adminUnlockBtn");
   $$(".league-lang-btn").forEach((b) => {
     b.classList.toggle("active", b.dataset.setLang === state.lang);
   });
@@ -591,7 +617,7 @@ function renderFeed() {
       const upvoted = myVotes.includes("upvote");
       const plunged = myVotes.includes("golden_plunger");
       const bonusChips = [
-        ...(s.timing_bonus_labels || []).map((lbl) => trSaved(lbl)),
+        ...(s.timing_bonus_labels || []).map((lbl) => trBonusChip(trSaved(lbl))),
         s.streak_bonus_points > 0 ? `🔥 ${t("streakWord")} (+${s.streak_bonus_points})` : null,
         ...(s.fuel_tags || []).map((f) => getFuelLabel(f)),
         `⚔️ ELO ${s.elo_rating || 1200}`,
@@ -803,14 +829,14 @@ function renderLeaderboard() {
   const pts = state.data.settings.points;
   const maxAi = state.data.settings.rubric.reduce((s, c) => s + Number(c.max_points), 0);
   const guideItems = [
-    [t("guideAiTitle"), `Up to ${maxAi} ${t("pts")} (${state.data.settings.rubric.length} categories).`],
-    [t("guideComboTitle"), `+15 ${t("pts")} (Poop + Fart same day) • +50 ${t("pts")} (5-day streak + Full House!)`],
+    [t("guideAiTitle"), t("guideAiDesc").replace("{max}", maxAi).replace("{n}", state.data.settings.rubric.length)],
+    [t("guideComboTitle"), t("guideComboDesc")],
     [t("guideUpvoteTitle"), `+${pts.upvote} ${t("pts")}`],
-    [t("guidePlungerTitle"), `+${pts.golden_plunger} ${t("pts")} (1/day)`],
-    [t("guideStreakTitle"), `+${pts.streak_per_day} ${t("pts")}/day (max 7x)`],
+    [t("guidePlungerTitle"), `+${pts.golden_plunger} ${t("pts")} ${t("guidePerDay")}`],
+    [t("guideStreakTitle"), `+${pts.streak_per_day} ${t("pts")}${t("guideStreakDesc")}`],
     [t("guideTimingTitle"), `+${pts.early_bird} ${t("pts")} (5–8 AM / 12–3 AM)`],
     [t("guidePotdTitle"), `+${pts.pick_of_day} ${t("pts")} (24h #1)`],
-    [t("guideWeeklyTitle"), `+${pts.weekly_champion} ${t("pts")} (Monday #1)`],
+    [t("guideWeeklyTitle"), `+${pts.weekly_champion} ${t("pts")} ${t("guideMondayDesc")}`],
   ];
 
   $("#pointsGuideGrid").innerHTML = guideItems
@@ -972,8 +998,8 @@ function renderTrophies() {
             <div class="mod-row">
               ${thumb}
               <div>
-                <strong>${escapeHtml(s.title)}</strong>
-                <div class="muted">${isFart ? "💨 Wind" : `💩 Bristol ${s.ai_bristol_type}`} • ⭐ ${s.total_points} ${t("pts")} • ⚔️ ELO ${s.elo_rating || 1200} • ${timeAgo(s.created_at)}</div>
+                <strong>${escapeHtml(trSaved(s.title))}</strong>
+                <div class="muted">${isFart ? t("divFartMini") : `💩 Bristol ${s.ai_bristol_type}`} • ⭐ ${s.total_points} ${t("pts")} • ⚔️ ELO ${s.elo_rating || 1200} • ${timeAgo(s.created_at)}</div>
               </div>
               <button type="button" class="card-export-btn" data-card-id="${s.id}">${t("exportCard")}</button>
             </div>`;
@@ -1021,10 +1047,10 @@ function renderVisitorStats(stats) {
     </div>
   `;
   box.innerHTML =
-    tile("👀 Total Visits", s.total_visits || 0, "#38bdf8") +
-    tile("🧑 Unique Visitors", s.unique_visitors || 0, "#fbbf24") +
-    tile("📅 Visits Today", s.today_visits || 0, "#34d399") +
-    tile("📱 Mobile / 💻 PC", `${s.mobile_visits || 0} / ${s.desktop_visits || 0}`, "#c084fc");
+    tile(t("statTotalVisits"), s.total_visits || 0, "#38bdf8") +
+    tile(t("statUniqueVisitors"), s.unique_visitors || 0, "#fbbf24") +
+    tile(t("statVisitsToday"), s.today_visits || 0, "#34d399") +
+    tile(t("statMobilePc"), `${s.mobile_visits || 0} / ${s.desktop_visits || 0}`, "#c084fc");
 
   const rec = Array.isArray(s.recent) ? s.recent : [];
   recentBox.innerHTML = rec.length
@@ -1035,14 +1061,14 @@ function renderVisitorStats(stats) {
           <div class="mod-row" style="padding:7px 10px;font-size:0.78rem;">
             <div style="font-size:1.1rem;">${v.device === "Mobile" ? "📱" : "💻"}</div>
             <div>
-              <strong>${v.is_new ? "🆕 New Visitor" : "🔁 Returning"}</strong>
-              <span class="muted"> • ${escapeHtml(v.device || "Web")} • ${escapeHtml((v.lang || "en").toUpperCase())}${v.ref ? ` • from ${escapeHtml(v.ref)}` : ""}</span>
+              <strong>${v.is_new ? t("visitorNew") : t("visitorReturning")}</strong>
+              <span class="muted"> • ${escapeHtml(v.device || "Web")} • ${escapeHtml((v.lang || "en").toUpperCase())}${v.ref ? ` • ${t("visitorFrom")} ${escapeHtml(v.ref)}` : ""}</span>
             </div>
             <span class="muted" style="font-size:0.72rem;white-space:nowrap;">${timeAgo(v.at)}</span>
           </div>`
         )
         .join("")
-    : `<p class="muted" style="font-size:0.8rem;">No visits recorded yet since this counter was enabled.</p>`;
+    : `<p class="muted" style="font-size:0.8rem;">${t("noVisitsYet")}</p>`;
 }
 
 async function loadAdminUsers() {
@@ -1054,7 +1080,7 @@ async function loadAdminUsers() {
   const out = await res.json();
   const users = out.users || [];
   renderVisitorStats(out.visitor_stats);
-  $("#adminUsersCountBadge").textContent = `${users.length} users`;
+  $("#adminUsersCountBadge").textContent = `${users.length} ${t("usersWord")}`;
   $("#adminUsersList").innerHTML = users.length
     ? users
         .map(
@@ -1064,7 +1090,7 @@ async function loadAdminUsers() {
             <div>
               <strong>${escapeHtml(u.username)} ${formatAgeBracketBadge(u.age_bracket)} ${u.age ? `<span class="muted">(${u.age})</span>` : ""}</strong>
               <div class="muted">
-                ⭐ ${u.total_points} ${t("pts")} • 💩 ${u.poop_uploads} / 💨 ${u.fart_uploads} • 👍 ${u.votes_cast} votes • 🏅 ${u.medals_count} • 🔥 ${u.streak_days}d
+                ⭐ ${u.total_points} ${t("pts")} • 💩 ${u.poop_uploads} / 💨 ${u.fart_uploads} • 👍 ${u.votes_cast} ${t("votesWord")} • 🏅 ${u.medals_count} • 🔥 ${u.streak_days}d
               </div>
             </div>
             <button type="button" class="btn-danger" data-admin-delete-user="${u.id}">${t("removeUserBtn")}</button>
@@ -1080,8 +1106,8 @@ function renderAdminModList() {
   );
   const reportedCount = subs.filter((s) => (s.report_count || 0) > 0).length;
   $("#modCountBadge").textContent = reportedCount
-    ? `${subs.length} entries • 🚩 ${reportedCount} reported`
-    : `${subs.length} entries`;
+    ? `${subs.length} ${t("entriesWord")} • 🚩 ${reportedCount} ${t("reportedWord")}`
+    : `${subs.length} ${t("entriesWord")}`;
   $("#adminModList").innerHTML = subs.length
     ? subs
         .map((s) => {
@@ -1487,7 +1513,7 @@ document.addEventListener("click", async (e) => {
     const out = await res.json();
     if (res.ok) {
       if (window.RoyalExtras) window.RoyalExtras.playFanfare(true);
-      showToast(`⚔️ Winner crowned! +3 pts & +${out.elo_delta} ELO (now ${out.winner_new_elo})`);
+      showToast(t("arenaWinnerToast").replace("{delta}", out.elo_delta).replace("{elo}", out.winner_new_elo));
       await fetchState();
       await loadBattleMatchup();
     } else {
@@ -1523,8 +1549,9 @@ document.addEventListener("click", async (e) => {
         : "👍 Upvoted! (+2 pts)"
     );
     if (out.new_badge) {
+      const m = trMedal(out.new_badge.badge_key, out.new_badge.badge_name);
       setTimeout(
-        () => showToast(`🏅 Badge Unlocked: ${out.new_badge.badge_emoji} ${out.new_badge.badge_name}!`),
+        () => showToast(`${t("badgeUnlockedToast")} ${out.new_badge.badge_emoji} ${m.name}!`),
         1400
       );
     }
@@ -1833,7 +1860,7 @@ $("#uploadForm").addEventListener("submit", async (e) => {
         <span class="bonus-chip">${t("engineWord")} ${escapeHtml(sub.ai_engine)}</span>
         ${isFart ? `<span class="bonus-chip">${t("windBadge")}</span>` : `<span class="bonus-chip">${t("bristolWord")} ${sub.ai_bristol_type}</span>`}
         ${sub.streak_bonus_points ? `<span class="bonus-chip">🔥 ${t("streakWord")} +${sub.streak_bonus_points}</span>` : ""}
-        ${(sub.timing_bonus_labels || []).map((l) => `<span class="bonus-chip">${escapeHtml(l)}</span>`).join("")}
+        ${(sub.timing_bonus_labels || []).map((l) => `<span class="bonus-chip">${escapeHtml(trBonusChip(trSaved(l)))}</span>`).join("")}
         ${badgesHtml}
       </div>
     `;
