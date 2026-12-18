@@ -18,6 +18,7 @@ const state = {
   rubricDivision: "poop",
   judgePersona: "sports",
   selectedFuel: new Set(),
+  selectedFartLocs: new Set(),
   currentBattlePair: [],
   activeCardSub: null,
   adminToken: sessionStorage.getItem("tr_admin_token") || "",
@@ -160,6 +161,12 @@ function applyStaticTranslations() {
   if ($("#companyTimeQuestion")) $("#companyTimeQuestion").textContent = t("companyTimeTitle");
   if ($("#companyYesBtn")) $("#companyYesBtn").textContent = t("companyTimeYes");
   if ($("#companyNoBtn")) $("#companyNoBtn").textContent = t("companyTimeNo");
+  if ($("#fartLocLabel")) $("#fartLocLabel").textContent = t("fartLocLabel");
+  $$("[data-floc-lbl]").forEach((el) => {
+    const k = el.getAttribute("data-floc-lbl");
+    el.textContent = t(`floc_${k}`);
+  });
+  if (typeof updateFartLocSummary === "function") updateFartLocSummary();
   if (!$("#submitBtn").disabled) $("#submitBtn").textContent = t("submitBtn");
 
   const lbH2 = $("#tab-leaderboard .card-header h2");
@@ -801,7 +808,6 @@ function renderLeaderboard() {
     [t("guideUpvoteTitle"), `+${pts.upvote} ${t("pts")}`],
     [t("guidePlungerTitle"), `+${pts.golden_plunger} ${t("pts")} (1/day)`],
     [t("guideStreakTitle"), `+${pts.streak_per_day} ${t("pts")}/day (max 7x)`],
-    [t("guideCompanyTitle"), `+${pts.company_time} ${t("pts")}`],
     [t("guideTimingTitle"), `+${pts.early_bird} ${t("pts")} (5–8 AM / 12–3 AM)`],
     [t("guidePotdTitle"), `+${pts.pick_of_day} ${t("pts")} (24h #1)`],
     [t("guideWeeklyTitle"), `+${pts.weekly_champion} ${t("pts")} (Monday #1)`],
@@ -1607,6 +1613,8 @@ $$("#uploadDivisionBar .div-pill").forEach((btn) => {
     state.uploadDivision = btn.dataset.uploadDiv;
     $("#poopUploadBox").classList.toggle("hidden", state.uploadDivision !== "poop");
     $("#fartUploadBox").classList.toggle("hidden", state.uploadDivision !== "fart");
+    if ($("#companyTimeField")) $("#companyTimeField").classList.toggle("hidden", state.uploadDivision !== "poop");
+    if ($("#fartLocationField")) $("#fartLocationField").classList.toggle("hidden", state.uploadDivision !== "fart");
     const uploadH2 = $("#tab-upload .card-header h2");
     if (uploadH2) {
       uploadH2.textContent =
@@ -1785,9 +1793,10 @@ $("#uploadForm").addEventListener("submit", async (e) => {
         division: state.uploadDivision,
         judge_persona: state.judgePersona,
         fuel_tags: Array.from(state.selectedFuel),
+        fart_locations: isFart ? Array.from(state.selectedFartLocs) : [],
         title: $("#titleInput").value,
         caption: $("#captionInput").value,
-        on_company_time: $("#companyTimeInput").checked,
+        on_company_time: !isFart && $("#companyTimeInput").checked,
         image_data_url: isFart ? null : state.uploadDataUrl,
         audio_data_url: isFart ? state.audioDataUrl : null,
         recorded_live: isFart ? state.audioRecordedLive : false,
@@ -1846,6 +1855,10 @@ $("#uploadForm").addEventListener("submit", async (e) => {
     $$("#fuelDropdownMenu input[type='checkbox']").forEach((cb) => (cb.checked = false));
     $("#fuelDropdownMenu").classList.add("hidden");
     updateFuelSummary();
+    state.selectedFartLocs.clear();
+    $$("#fartLocDropdownMenu input[type='checkbox']").forEach((cb) => (cb.checked = false));
+    if ($("#fartLocDropdownMenu")) $("#fartLocDropdownMenu").classList.add("hidden");
+    updateFartLocSummary();
     if (window.RoyalExtras) {
       window.RoyalExtras.playFlush();
       if (sub.total_points >= 85) {
@@ -2344,6 +2357,32 @@ $$("#companyTimeToggle .yesno-btn").forEach((btn) => {
   });
 });
 
+function updateFartLocSummary() {
+  const el = $("#fartLocSummaryText");
+  if (!el) return;
+  if (state.selectedFartLocs.size === 0) {
+    el.textContent = t("fartLocSelectPlaceholder");
+  } else {
+    el.textContent = Array.from(state.selectedFartLocs)
+      .map((loc) => t(`floc_${loc}`))
+      .join(", ");
+  }
+}
+
+if ($("#fartLocDropdownBtn")) {
+  $("#fartLocDropdownBtn").addEventListener("click", () => {
+    $("#fartLocDropdownMenu").classList.toggle("hidden");
+  });
+}
+
+$$("#fartLocDropdownMenu input[type='checkbox']").forEach((cb) => {
+  cb.addEventListener("change", () => {
+    if (cb.checked) state.selectedFartLocs.add(cb.value);
+    else state.selectedFartLocs.delete(cb.value);
+    updateFartLocSummary();
+  });
+});
+
 // Battle Arena
 $$("#arenaDivisionBar .div-pill").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -2644,6 +2683,8 @@ function applyLeagueMode(mode, notify = false) {
 
   if ($("#poopUploadBox")) $("#poopUploadBox").classList.toggle("hidden", state.uploadDivision !== "poop");
   if ($("#fartUploadBox")) $("#fartUploadBox").classList.toggle("hidden", state.uploadDivision !== "fart");
+  if ($("#companyTimeField")) $("#companyTimeField").classList.toggle("hidden", state.uploadDivision !== "poop");
+  if ($("#fartLocationField")) $("#fartLocationField").classList.toggle("hidden", state.uploadDivision !== "fart");
   if ($("#uploadDivisionBar")) {
     $("#uploadDivisionBar").style.gridTemplateColumns = fartsOnly ? "1fr" : "";
   }

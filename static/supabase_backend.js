@@ -828,8 +828,31 @@
         const hr = now.getHours();
         if (hr >= 5 && hr < 8) { timingPts += 5; timingLabels.push("Early Bird (+5)"); }
         else if (hr >= 0 && hr < 3) { timingPts += 5; timingLabels.push("Midnight Drop (+5)"); }
-        if (body.on_company_time) { timingPts += 8; timingLabels.push("Company Time (+8)"); }
+        if (division === "poop" && body.on_company_time) { timingPts += 8; timingLabels.push("💼 Secret Company Bonus (+8)"); }
         if (division === "fart" && body.recorded_live) { timingPts += 5; timingLabels.push("🎙️ Live Mic (+5)"); }
+        const fartLocs = division === "fart" && Array.isArray(body.fart_locations) ? body.fart_locations.slice(0, 10) : [];
+        if (division === "fart" && fartLocs.length) {
+          const locPointsMap = {
+            elevator: 15,
+            crowd: 12,
+            car: 10,
+            office: 10,
+            grocery: 8,
+            mall: 8,
+            blankets: 8,
+            gym: 8,
+            public_bathroom: 5,
+            outdoors: 5,
+          };
+          let bestLocPts = 0;
+          fartLocs.forEach((loc) => {
+            if ((locPointsMap[loc] || 0) > bestLocPts) bestLocPts = locPointsMap[loc];
+          });
+          if (bestLocPts > 0) {
+            timingPts += bestLocPts;
+            timingLabels.push(`🕵️ Secret Location Bonus (+${bestLocPts})`);
+          }
+        }
         if (user.age_bracket === "senior") { timingPts += 5; timingLabels.push("👑 Senior Wisdom (+5)"); }
         const inTheWild = division === "poop" && ai.out_in_the_wild;
         if (inTheWild) { timingPts += 10; timingLabels.push("🏕️ Out in the Wild (+10)"); }
@@ -901,8 +924,18 @@
           if ((ai.scores.comedic_timing || 0) >= 14) await tryB("comedy_gold", "Stand-Up Legend", "🤡", 15);
           if (body.recorded_live) await tryB("live_mic", "Live Mic Legend", "🎤", 10);
           if (fuelTags.includes("cheese")) await tryB("lactose_gambler", "Lactose Gambler", "🧀", 10);
+          if (fartLocs.includes("elevator")) await tryB("fart_elevator", "Elevator Menace", "🛗", 20);
+          if (fartLocs.includes("crowd")) await tryB("fart_crowd", "Crowd Disperser", "👥", 20);
+          if (fartLocs.includes("car")) await tryB("fart_car", "Dutch Oven Driver", "🚗", 15);
+          if (fartLocs.includes("grocery")) await tryB("fart_grocery", "Aisle 7 Biohazard", "🛒", 15);
+          if (fartLocs.includes("mall")) await tryB("fart_mall", "Mall Echo Chamber", "🛍️", 15);
+          if (fartLocs.includes("public_bathroom")) await tryB("fart_public_bath", "Stall Symphony", "🚻", 10);
+          if (fartLocs.includes("outdoors")) await tryB("fart_outdoors", "Wind of the Wild", "🌲", 10);
+          if (fartLocs.includes("blankets")) await tryB("fart_blankets", "Dutch Oven Master", "🛏️", 15);
+          if (fartLocs.includes("office")) await tryB("fart_office", "Conference Room Menace", "🏢", 15);
+          if (fartLocs.includes("gym")) await tryB("fart_gym", "Squat Rack Thunder", "🏋️", 15);
         }
-        if (body.on_company_time) await tryB("paid_to_poop", "Boss Makes a Dollar", "💼", 10);
+        if (division === "poop" && body.on_company_time) await tryB("paid_to_poop", "Boss Makes a Dollar", "💼", 10);
         if (inTheWild) await tryB("call_of_the_wild", "Call of the Wild", "🏕️", 15);
         if (hr >= 5 && hr < 8) await tryB("early_riser", "Early Bird Champion", "🌅", 10);
         if (hr >= 0 && hr < 3) await tryB("midnight_owl", "Midnight Phantom", "🌙", 10);

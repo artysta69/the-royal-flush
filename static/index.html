@@ -24,10 +24,10 @@
   <meta name="twitter:title" content="👑 The Royal Flush — Competitive League" />
   <meta name="twitter:description" content="The Greatest Competition Game of the Century!" />
   <meta name="twitter:image" content="https://artysta69.github.io/the-royal-flush/static/og-logo.jpg" />
-  <link rel="manifest" href="static/manifest.webmanifest?v=2026.12.17.34" />
+  <link rel="manifest" href="static/manifest.webmanifest?v=2026.12.17.35" />
   <link rel="icon" type="image/jpeg" href="static/logo.jpg" />
   <link rel="apple-touch-icon" href="static/logo.jpg" />
-  <link rel="stylesheet" href="static/styles.css?v=2026.12.17.34" />
+  <link rel="stylesheet" href="static/styles.css?v=2026.12.17.35" />
 </head>
 <body>
   <!-- STARTUP SPLASH ANIMATION -->
@@ -237,13 +237,35 @@
               </div>
             </div>
 
-            <div class="field">
+            <div class="field" id="companyTimeField">
               <span id="companyTimeQuestion">💼 Did you shit on company time?</span>
               <div class="yesno-toggle" id="companyTimeToggle">
                 <button type="button" class="yesno-btn active" data-company-val="no" id="companyNoBtn">No</button>
-                <button type="button" class="yesno-btn" data-company-val="yes" id="companyYesBtn">Yes (+8 pts)</button>
+                <button type="button" class="yesno-btn" data-company-val="yes" id="companyYesBtn">Yes</button>
               </div>
               <input type="checkbox" id="companyTimeInput" hidden />
+            </div>
+
+            <div class="field hidden" id="fartLocationField">
+              <span id="fartLocLabel">📍 Where did you fart? (Select all that apply)</span>
+              <div class="multi-dropdown" id="fartLocDropdown">
+                <button type="button" id="fartLocDropdownBtn" class="multi-dropdown-btn">
+                  <span id="fartLocSummaryText">Select location(s)...</span>
+                  <span>▾</span>
+                </button>
+                <div id="fartLocDropdownMenu" class="multi-dropdown-menu hidden">
+                  <label class="multi-opt"><input type="checkbox" value="elevator" /> <span data-floc-lbl="elevator">🛗 Elevator</span></label>
+                  <label class="multi-opt"><input type="checkbox" value="car" /> <span data-floc-lbl="car">🚗 Car</span></label>
+                  <label class="multi-opt"><input type="checkbox" value="outdoors" /> <span data-floc-lbl="outdoors">🌲 Outdoors</span></label>
+                  <label class="multi-opt"><input type="checkbox" value="mall" /> <span data-floc-lbl="mall">🛍️ Shopping Mall</span></label>
+                  <label class="multi-opt"><input type="checkbox" value="crowd" /> <span data-floc-lbl="crowd">👥 In a Crowd</span></label>
+                  <label class="multi-opt"><input type="checkbox" value="grocery" /> <span data-floc-lbl="grocery">🛒 Grocery Store</span></label>
+                  <label class="multi-opt"><input type="checkbox" value="public_bathroom" /> <span data-floc-lbl="public_bathroom">🚻 Public Bathroom</span></label>
+                  <label class="multi-opt"><input type="checkbox" value="blankets" /> <span data-floc-lbl="blankets">🛏️ Under the Blankets</span></label>
+                  <label class="multi-opt"><input type="checkbox" value="office" /> <span data-floc-lbl="office">🏢 Office / Work</span></label>
+                  <label class="multi-opt"><input type="checkbox" value="gym" /> <span data-floc-lbl="gym">🏋️ Gym</span></label>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -637,16 +659,16 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="static/comedy_bank.js?v=2026.12.17.34"></script>
-  <script src="static/supabase_config.js?v=2026.12.17.34"></script>
-  <script src="static/supabase_backend.js?v=2026.12.17.34"></script>
-  <script src="static/i18n.js?v=2026.12.17.34"></script>
-  <script src="static/extras.js?v=2026.12.17.34"></script>
-  <script src="static/app.js?v=2026.12.17.34"></script>
+  <script src="static/comedy_bank.js?v=2026.12.17.35"></script>
+  <script src="static/supabase_config.js?v=2026.12.17.35"></script>
+  <script src="static/supabase_backend.js?v=2026.12.17.35"></script>
+  <script src="static/i18n.js?v=2026.12.17.35"></script>
+  <script src="static/extras.js?v=2026.12.17.35"></script>
+  <script src="static/app.js?v=2026.12.17.35"></script>
   <script>
     // Auto-update checker for iPhone / Android Home Screen PWAs
     (function checkForAppUpdate() {
-      const CURRENT = "2026.12.17.34";
+      const CURRENT = "2026.12.17.35";
       async function poll() {
         try {
           const res = await fetch("static/version.json?t=" + Date.now(), { cache: "no-store" });
