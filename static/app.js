@@ -261,9 +261,6 @@ function applyStaticTranslations() {
     $("#recordBtn").textContent = t("recordStart");
   }
   $("#chooseAudioBtn").textContent = t("uploadAudioBtn");
-  if ($("#quickFartShortcutBtn")) $("#quickFartShortcutBtn").textContent = t("quickFartShortcutBtn");
-  if ($("#qfTitle")) $("#qfTitle").textContent = t("qfTitle");
-  if ($("#qfCancelBtn")) $("#qfCancelBtn").textContent = t("qfCancel");
   $("#audioHint").textContent = t("audioHint");
 
   const ageBtns = $$("#lbAgeBar .div-pill");
@@ -2875,11 +2872,10 @@ $("#restoreDemoBtn").addEventListener("click", async () => {
   }
 });
 
-// Startup Splash Animation + Royal Jingle (once per session; skipped in ?quick=fart mode)
+// Startup Splash Animation + Royal Jingle (once per session)
 (function initStartupSplash() {
-  const isQuickFart = new URLSearchParams(window.location.search).get("quick") === "fart";
   const overlay = $("#splashOverlay");
-  if (isQuickFart || !overlay || sessionStorage.getItem("tr_splash_seen") === "1") return;
+  if (!overlay || sessionStorage.getItem("tr_splash_seen") === "1") return;
 
   const isEs = state.lang === "es";
   const isRu = state.lang === "ru";
@@ -2939,158 +2935,12 @@ if ($("#resetVisitorsBtn")) {
       },
       body: JSON.stringify({}),
     });
-      if (res.ok) {
-        const out = await res.json();
-        renderVisitorStats(out.visitor_stats);
-        showToast("🧹 Visitor counter reset to 0!");
-      }
-    });
-  }
-
-fetchState();
-
-// Instant Quick-Fart Recorder mode (?quick=fart from Home Screen icon or Drop button)
-(function initQuickFartMode() {
-  const params = new URLSearchParams(window.location.search);
-  if (params.get("quick") !== "fart") return;
-
-  localStorage.setItem("tr_age_ok", "1");
-  localStorage.setItem("tr_drop_hint_seen", "1");
-  if (!state.leagueMode) {
-    state.leagueMode = "both";
-    localStorage.setItem("tr_league_mode", "both");
-  }
-  if ($("#ageGateModal")) $("#ageGateModal").classList.add("hidden");
-  if ($("#leagueModeModal")) $("#leagueModeModal").classList.add("hidden");
-  if ($("#splashOverlay")) $("#splashOverlay").classList.add("hidden");
-  if ($("#dropHintBubble")) $("#dropHintBubble").classList.add("hidden");
-
-  switchToTab("upload");
-  state.uploadDivision = "fart";
-  applyStaticTranslations();
-  $$("#uploadDivisionBar .div-pill").forEach((b) =>
-    b.classList.toggle("active", b.dataset.uploadDiv === "fart")
-  );
-  if ($("#poopUploadBox")) $("#poopUploadBox").classList.add("hidden");
-  if ($("#fartUploadBox")) $("#fartUploadBox").classList.remove("hidden");
-  if ($("#companyTimeField")) $("#companyTimeField").classList.add("hidden");
-  if ($("#fartLocationField")) $("#fartLocationField").classList.remove("hidden");
-
-  const overlay = $("#quickFartOverlay");
-  const bigBtn = $("#qfBigRecordBtn");
-  const statusEl = $("#qfStatus");
-  const timerEl = $("#qfTimer");
-  const cancelBtn = $("#qfCancelBtn");
-  if (!overlay || !bigBtn) return;
-
-  let qfRecorder = null;
-  let qfChunks = [];
-  let qfInterval = null;
-  let qfStart = 0;
-  let qfCancelled = false;
-
-  function clearQuickParam() {
-    try {
-      const u = new URL(window.location.href);
-      u.searchParams.delete("quick");
-      window.history.replaceState({}, "", u.toString());
-    } catch (e) {}
-  }
-
-  function setIdleUi() {
-    bigBtn.classList.remove("recording");
-    bigBtn.textContent = t("qfTapStart");
-    statusEl.textContent = t("qfReady");
-    timerEl.textContent = "00:00";
-  }
-
-  async function startQf(isAutoAttempt) {
-    try {
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        throw new Error("getUserMedia unavailable");
-      }
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      qfChunks = [];
-      qfCancelled = false;
-      const mimeType =
-        window.MediaRecorder && MediaRecorder.isTypeSupported("audio/webm")
-          ? "audio/webm"
-          : window.MediaRecorder && MediaRecorder.isTypeSupported("audio/mp4")
-          ? "audio/mp4"
-          : "";
-      qfRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
-
-      qfRecorder.ondataavailable = (e) => {
-        if (e.data && e.data.size > 0) qfChunks.push(e.data);
-      };
-      qfRecorder.onstop = () => {
-        clearInterval(qfInterval);
-        stream.getTracks().forEach((tr) => tr.stop());
-        if (qfCancelled) return;
-        const elapsed = Math.max(0.5, (Date.now() - qfStart) / 1000);
-        const blob = new Blob(qfChunks, { type: qfRecorder.mimeType || "audio/webm" });
-        if (!qfChunks.length || blob.size === 0) {
-          setIdleUi();
-          showToast(t("qfMicBlocked"));
-          return;
-        }
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          setAudioPreview(ev.target.result, true, elapsed);
-          if ($("#titleInput") && !$("#titleInput").value.trim() && $("#randomBothBtn")) {
-            $("#randomBothBtn").click();
-          }
-          overlay.classList.add("hidden");
-          clearQuickParam();
-          showToast(t("qfReadyToast").replace("{sec}", elapsed.toFixed(1)));
-          if ($("#submitBtn")) {
-            setTimeout(() => $("#submitBtn").scrollIntoView({ behavior: "smooth", block: "center" }), 200);
-          }
-        };
-        reader.readAsDataURL(blob);
-      };
-
-      qfStart = Date.now();
-      qfRecorder.start();
-      bigBtn.classList.add("recording");
-      bigBtn.textContent = t("qfTapStop");
-      statusEl.textContent = t("qfRecording");
-      timerEl.textContent = "00:00";
-      qfInterval = setInterval(() => {
-        const sec = Math.floor((Date.now() - qfStart) / 1000);
-        const mm = String(Math.floor(sec / 60)).padStart(2, "0");
-        const ss = String(sec % 60).padStart(2, "0");
-        timerEl.textContent = `${mm}:${ss}`;
-      }, 200);
-    } catch (err) {
-      setIdleUi();
-      if (!isAutoAttempt) {
-        statusEl.textContent = t("qfMicBlocked");
-        showToast(t("toastMicDenied"));
-      }
-    }
-  }
-
-  overlay.classList.remove("hidden");
-  setIdleUi();
-  startQf(true);
-
-  bigBtn.addEventListener("click", () => {
-    if (qfRecorder && qfRecorder.state === "recording") {
-      qfRecorder.stop();
-    } else {
-      startQf(false);
+    if (res.ok) {
+      const out = await res.json();
+      renderVisitorStats(out.visitor_stats);
+      showToast("🧹 Visitor counter reset to 0!");
     }
   });
+}
 
-  if (cancelBtn) {
-    cancelBtn.addEventListener("click", () => {
-      if (qfRecorder && qfRecorder.state === "recording") {
-        qfCancelled = true;
-        qfRecorder.stop();
-      }
-      overlay.classList.add("hidden");
-      clearQuickParam();
-    });
-  }
-})();
+fetchState();
