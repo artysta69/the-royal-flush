@@ -13,5 +13,14 @@
       "type": "image/jpeg",
       "purpose": "any maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Quick Fart Recorder",
+      "short_name": "💨 Quick Fart",
+      "description": "Instantly open the live fart recorder and submit to The Royal Flush",
+      "url": "../?quick=fart",
+      "icons": [{ "src": "logo.jpg", "sizes": "512x512" }]
+    }
   ]
 }

@@ -24,10 +24,10 @@
   <meta name="twitter:title" content="👑 The Royal Flush — Competitive League" />
   <meta name="twitter:description" content="The Greatest Competition Game of the Century!" />
   <meta name="twitter:image" content="https://artysta69.github.io/the-royal-flush/static/og-logo.jpg" />
-  <link rel="manifest" href="static/manifest.webmanifest?v=2026.12.17.41" />
+  <link rel="manifest" href="static/manifest.webmanifest?v=2026.12.17.42" />
   <link rel="icon" type="image/jpeg" href="static/logo.jpg" />
   <link rel="apple-touch-icon" href="static/logo.jpg" />
-  <link rel="stylesheet" href="static/styles.css?v=2026.12.17.41" />
+  <link rel="stylesheet" href="static/styles.css?v=2026.12.17.42" />
 </head>
 <body>
   <!-- STARTUP SPLASH ANIMATION -->
@@ -173,7 +173,8 @@
             </div>
 
             <div class="upload-actions-row">
-              <button type="button" id="chooseAudioBtn" class="btn-secondary" style="grid-column:1 / -1;">📁 Upload Audio File</button>
+              <button type="button" id="chooseAudioBtn" class="btn-secondary">📁 Upload Audio File</button>
+              <a href="fart.html" id="quickFartShortcutBtn" class="btn-secondary" style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;">📲 Home Screen Fart Icon</a>
             </div>
           </div>
 
@@ -661,16 +662,29 @@
 
   <div id="toast" class="toast hidden"></div>
 
-  <script src="static/comedy_bank.js?v=2026.12.17.41"></script>
-  <script src="static/supabase_config.js?v=2026.12.17.41"></script>
-  <script src="static/supabase_backend.js?v=2026.12.17.41"></script>
-  <script src="static/i18n.js?v=2026.12.17.41"></script>
-  <script src="static/extras.js?v=2026.12.17.41"></script>
-  <script src="static/app.js?v=2026.12.17.41"></script>
+  <!-- INSTANT QUICK-FART RECORDER OVERLAY (?quick=fart) -->
+  <div id="quickFartOverlay" class="modal hidden" style="z-index:130;">
+    <div class="modal-backdrop" style="background:rgba(2,6,23,0.92);"></div>
+    <div class="modal-content" style="text-align:center;align-items:center;padding:24px 18px;">
+      <div style="font-size:2.4rem;">💨🎙️</div>
+      <h3 id="qfTitle" style="margin:0;">Instant Fart Recorder</h3>
+      <p class="muted" id="qfStatus" style="margin:0;">Tap the big red button to start recording immediately!</p>
+      <div id="qfTimer" style="font-size:1.8rem;font-weight:900;color:#f87171;font-variant-numeric:tabular-nums;">00:00</div>
+      <button type="button" id="qfBigRecordBtn" class="qf-big-btn">🔴 TAP TO RECORD</button>
+      <button type="button" id="qfCancelBtn" class="btn-ghost" style="margin-top:4px;">Back to App</button>
+    </div>
+  </div>
+
+  <script src="static/comedy_bank.js?v=2026.12.17.42"></script>
+  <script src="static/supabase_config.js?v=2026.12.17.42"></script>
+  <script src="static/supabase_backend.js?v=2026.12.17.42"></script>
+  <script src="static/i18n.js?v=2026.12.17.42"></script>
+  <script src="static/extras.js?v=2026.12.17.42"></script>
+  <script src="static/app.js?v=2026.12.17.42"></script>
   <script>
     // Auto-update checker for iPhone / Android Home Screen PWAs
     (function checkForAppUpdate() {
-      const CURRENT = "2026.12.17.41";
+      const CURRENT = "2026.12.17.42";
       async function poll() {
         try {
           const res = await fetch("static/version.json?t=" + Date.now(), { cache: "no-store" });

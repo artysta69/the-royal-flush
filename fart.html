@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>💨 Quick Fart — The Royal Flush</title>
+  <meta name="theme-color" content="#ef4444" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Quick Fart" />
+  <link rel="manifest" href="static/fart-manifest.webmanifest" />
+  <link rel="icon" type="image/jpeg" href="static/logo.jpg" />
+  <link rel="apple-touch-icon" href="static/logo.jpg" />
+  <script>
+    if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
+      window.location.replace("./?quick=fart");
+    }
+  </script>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #0b1120;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      text-align: center;
+      padding: 24px;
+      gap: 14px;
+      box-sizing: border-box;
+    }
+    .card {
+      background: #111827;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      border-radius: 20px;
+      padding: 24px 20px;
+      max-width: 360px;
+      width: 100%;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      box-sizing: border-box;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 14px 22px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #ef4444, #f97316);
+      color: #fff;
+      font-weight: 800;
+      font-size: 1rem;
+      text-decoration: none;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .back-link {
+      display: inline-block;
+      margin-top: 12px;
+      color: #94a3b8;
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .back-link:hover {
+      color: #f8fafc;
+    }
+    .steps {
+      text-align: left;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+      margin: 12px 0;
+      background: rgba(15, 23, 42, 0.7);
+      padding: 12px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div style="font-size:3rem;">💨🎙️</div>
+    <h2 id="qfShortcutTitle" style="margin:6px 0 4px;">Quick Fart Shortcut</h2>
+    <p id="qfShortcutSub" style="color:#94a3b8;font-size:0.86rem;margin:0 0 10px;">Put this icon on your phone's Home Screen for instant fart recording!</p>
+    <div id="qfShortcutSteps" class="steps">
+      <strong>📱 iPhone (Safari):</strong> Tap <strong>Share (⬆️)</strong> → <strong>Add to Home Screen</strong>. *(iPhone requires 1 tap on the red button to start recording.)*<br><br>
+      <strong>🤖 Android (Chrome):</strong> Tap <strong>Menu (⋮)</strong> → <strong>Add to Home Screen</strong>.<br><br>
+      Next time you tap the <strong>💨 Quick Fart</strong> icon, it jumps straight into the live recorder!
+    </div>
+    <a id="qfLaunchBtn" class="btn" href="./?quick=fart">🔴 Launch Instant Fart Recorder Now</a>
+    <a id="qfBackLink" class="back-link" href="./">← Back to App</a>
+  </div>
+  <script>
+    (function () {
+      var lang = "en";
+      try { lang = localStorage.getItem("tr_lang") || "en"; } catch (e) {}
+      var copy = {
+        es: {
+          title: "Acceso Rápido de Pedos",
+          sub: "¡Pon este icono en la pantalla de inicio de tu móvil para grabar pedos al instante!",
+          steps: "<strong>📱 iPhone (Safari):</strong> Toca <strong>Compartir (⬆️)</strong> → <strong>Añadir a pantalla de inicio</strong>. *(En iPhone hace falta 1 toque en el botón rojo para empezar a grabar.)*<br><br><strong>🤖 Android (Chrome):</strong> Toca <strong>Menú (⋮)</strong> → <strong>Añadir a pantalla de inicio</strong>.<br><br>¡La próxima vez que toques el icono <strong>💨 Quick Fart</strong>, irá directo al grabador en vivo!",
+          launch: "🔴 Abrir Grabador de Pedos Ahora",
+          back: "← Volver a la App"
+        },
+        ru: {
+          title: "Быстрый Ярлык Пука",
+          sub: "Добавь эту иконку на главный экран телефона для мгновенной записи!",
+          steps: "<strong>📱 iPhone (Safari):</strong> Нажми <strong>Поделиться (⬆️)</strong> → <strong>На экран «Домой»</strong>. *(На iPhone нужно 1 нажатие на красную кнопку для старта записи.)*<br><br><strong>🤖 Android (Chrome):</strong> Нажми <strong>Меню (⋮)</strong> → <strong>Добавить на главный экран</strong>.<br><br>В следующий раз иконка <strong>💨 Quick Fart</strong> откроет сразу живой рекордер!",
+          launch: "🔴 Запустить Запись Пука Сейчас",
+          back: "← Вернуться в Игру"
+        }
+      };
+      if (copy[lang]) {
+        document.getElementById("qfShortcutTitle").textContent = copy[lang].title;
+        document.getElementById("qfShortcutSub").textContent = copy[lang].sub;
+        document.getElementById("qfShortcutSteps").innerHTML = copy[lang].steps;
+        document.getElementById("qfLaunchBtn").textContent = copy[lang].launch;
+        document.getElementById("qfBackLink").textContent = copy[lang].back;
+      }
+    })();
+  </script>
+</body>
+</html>
