@@ -250,6 +250,8 @@ function applyStaticTranslations() {
   if ($("#openLeagueSwitchBtn")) $("#openLeagueSwitchBtn").textContent = t("switchLeagueBtn");
   if ($("#leagueModalTitle")) $("#leagueModalTitle").textContent = t("leagueModalTitle");
   if ($("#leagueModalSub")) $("#leagueModalSub").textContent = t("leagueModalSub");
+  if ($("#leagueNickLabel")) $("#leagueNickLabel").textContent = t("leagueNickLabel");
+  if ($("#leagueAgeLabel")) $("#leagueAgeLabel").textContent = t("leagueAgeLabel");
   if ($("#leagueFartsTitle")) $("#leagueFartsTitle").textContent = t("leagueFartsTitle");
   if ($("#leagueFartsDesc")) $("#leagueFartsDesc").textContent = t("leagueFartsDesc");
   if ($("#leagueBothTitle")) $("#leagueBothTitle").textContent = t("leagueBothTitle");
@@ -2680,23 +2682,66 @@ $("#acceptAgeGateBtn").addEventListener("click", () => {
   renderProfileHeader();
 });
 
+async function saveLeagueQuickProfile() {
+  const nick = ($("#leagueNickInput")?.value || "").trim().slice(0, 24);
+  const rawAge = ($("#leagueAgeInput")?.value || "").trim();
+  if (rawAge !== "" && Number(rawAge) < 18) {
+    showToast(t("ageMustBe18"));
+    return false;
+  }
+  if (!nick && !rawAge) return true;
+  const finalNick = nick || state.profile.username;
+  if (nick) {
+    state.profile.username = nick;
+    localStorage.setItem("tr_username", nick);
+    localStorage.setItem("tr_username_set", "1");
+  }
+  if (rawAge !== "") {
+    state.profile.age = rawAge;
+    localStorage.setItem("tr_age", rawAge);
+  }
+  try {
+    await fetch("/api/profile", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Player-Token": state.playerToken,
+      },
+      body: JSON.stringify({
+        username: finalNick,
+        avatar_emoji: state.profile.avatar || "🚽",
+        age: rawAge === "" ? null : Number(rawAge),
+      }),
+    });
+  } catch (e) {}
+  return true;
+}
+
 if ($("#chooseFartsOnlyBtn")) {
-  $("#chooseFartsOnlyBtn").addEventListener("click", () => {
+  $("#chooseFartsOnlyBtn").addEventListener("click", async () => {
+    if (!(await saveLeagueQuickProfile())) return;
     $("#leagueModeModal").classList.add("hidden");
     applyLeagueMode("fart", true);
     renderProfileHeader();
+    fetchState();
   });
 }
 if ($("#chooseBothLeaguesBtn")) {
-  $("#chooseBothLeaguesBtn").addEventListener("click", () => {
+  $("#chooseBothLeaguesBtn").addEventListener("click", async () => {
+    if (!(await saveLeagueQuickProfile())) return;
     $("#leagueModeModal").classList.add("hidden");
     applyLeagueMode("both", true);
     renderProfileHeader();
+    fetchState();
   });
 }
 if ($("#openLeagueSwitchBtn")) {
   $("#openLeagueSwitchBtn").addEventListener("click", () => {
     $("#profileModal").classList.add("hidden");
+    const savedU = localStorage.getItem("tr_username") || "";
+    const hasReal = localStorage.getItem("tr_username_set") === "1" || (Boolean(savedU) && savedU !== "PlayerOne" && !/^Guest\d+$/.test(savedU));
+    if ($("#leagueNickInput")) $("#leagueNickInput").value = hasReal ? state.profile.username : "";
+    if ($("#leagueAgeInput")) $("#leagueAgeInput").value = state.profile.age || "";
     $("#leagueModeModal").classList.remove("hidden");
   });
 }
