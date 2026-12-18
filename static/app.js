@@ -338,19 +338,10 @@ function renderProfileHeader() {
       : (on ? t("sfxOn") : t("sfxOff"));
     $("#sfxToggleBtn").classList.toggle("active", on);
   }
-  if ($("#profileHintText")) $("#profileHintText").textContent = t("profileHintText");
   const ageOk = localStorage.getItem("tr_age_ok") === "1";
   const leagueChosen = Boolean(state.leagueMode);
-  const savedUname = localStorage.getItem("tr_username") || "";
-  const hasRealName =
-    localStorage.getItem("tr_username_set") === "1" ||
-    (Boolean(savedUname) && savedUname !== "PlayerOne" && !/^Guest\d+$/.test(savedUname));
-  const needsName = ageOk && leagueChosen && !hasRealName;
-  if ($("#profileHintBubble")) {
-    $("#profileHintBubble").classList.toggle("hidden", !needsName);
-  }
-  document.body.classList.toggle("has-profile-hint", needsName);
-  const showDropHint = ageOk && leagueChosen && !needsName && localStorage.getItem("tr_drop_hint_seen") !== "1";
+  document.body.classList.remove("has-profile-hint");
+  const showDropHint = ageOk && leagueChosen && localStorage.getItem("tr_drop_hint_seen") !== "1";
   if ($("#dropHintText")) {
     $("#dropHintText").textContent = mobile ? t("dropHintMobile") : t("dropHintDesktop");
   }
