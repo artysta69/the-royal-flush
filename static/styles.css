@@ -1283,8 +1283,8 @@ input:focus, textarea:focus, select:focus {
 }
 
 @media (max-width: 768px) {
-  body.has-profile-hint .main-shell {
-    padding-top: 42px;
+  body.has-profile-hint .container {
+    padding-top: 44px;
   }
 }
 
